@@ -80,6 +80,14 @@ class PricingRate extends Model
     }
 
     /**
+     * Current one-way flat rate for an allowed resort city.
+     */
+    public static function rateFor(string $city): float
+    {
+        return (float) static::getResortDestinationsWithRates()[$city]['rate'];
+    }
+
+    /**
      * Allowed destination city names.
      */
     public static function allowedDestinationNames(): array

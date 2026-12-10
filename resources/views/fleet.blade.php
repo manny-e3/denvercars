@@ -6,7 +6,7 @@
 <!-- Hero Section -->
 <section class="relative h-[300px] md:h-[400px] w-full flex items-center justify-center overflow-hidden border-b border-outline/10">
     <div class="absolute inset-0 z-0">
-        <img alt="Luxury car lineup" class="w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC"/>
+        <img alt="Luxury car lineup" class="w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="{{ asset('images/fleet/cadillac-escalade.jpg') }}"/>
         <div class="absolute inset-0 image-overlay"></div>
     </div>
     <div class="relative z-10 text-center px-margin-mobile">
@@ -66,8 +66,8 @@
             <!-- Pricing & CTA -->
             <div class="flex items-center justify-between pt-4 border-t border-outline/10">
                 <div>
-                    <p class="font-label-sm text-label-sm text-on-surface-variant">Rates starting at</p>
-                    <p class="font-headline-md text-headline-md text-primary font-bold">${{ number_format($vehicle->hourly_rate) }} <span class="text-sm font-normal text-on-surface-variant">/ hr</span></p>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant">Resort trips from</p>
+                    <p class="font-headline-md text-headline-md text-primary font-bold">${{ number_format(min(array_column(\App\Models\PricingRate::getResortDestinationsWithRates(), 'rate'))) }} <span class="text-sm font-normal text-on-surface-variant">each way</span></p>
                 </div>
                 <a href="{{ url('/') }}?pickup=DEN+Airport&dropoff=Vail&passengers={{ $vehicle->passengers }}&luggage={{ $vehicle->luggage }}" class="bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded hover:bg-primary-fixed transition-colors shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
                     Reserve Now
@@ -76,5 +76,6 @@
         </div>
     </div>
     @endforeach
+    <div class="mt-8">@include('partials.fleet-photo-credits')</div>
 </section>
 @endsection

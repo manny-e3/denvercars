@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'DenverLimo Car Services LLC | Private Chauffeur in Aspen & Denver Mountain Transfers')
+@section('title', 'Colorado Mountain & Resorts Trips | Denver to Vail, Aspen, Breckenridge & More')
 
 @section('content')
 
@@ -37,7 +37,7 @@
     .widget-box  { max-width:100%; border-radius:12px; }
     .hero-inner  { min-height:420px; padding-top:80px; padding-bottom:32px; }
     .hero-text   { max-width:100%; }
-    #tab-airport, #tab-hourly { padding:12px 18px !important; font-size:.8rem !important; }
+    #tab-airport { padding:12px 18px !important; font-size:.8rem !important; }
     .widget-form { padding:16px !important; }
     /* Ensure button is tall enough to tap */
     .widget-btn  { padding:13px 20px !important; font-size:.85rem !important; }
@@ -64,16 +64,16 @@
     {{-- Hero content --}}
     <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-16 flex items-center hero-inner">
         <div class="hero-text" style="max-width:600px;">
-            <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Denver &bull; Aspen &bull; Colorado Mountains &bull; Winter 2026-27</p>
+            <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Vail &bull; Aspen &bull; Winter Park &bull; Breckenridge &bull; Beaver Creek &bull; Avon</p>
             <h1 class="font-serif font-bold leading-tight text-white"
                 style="font-size:clamp(2.2rem,5vw,3.6rem);font-family:'Playfair Display',serif;">
-                DenverLimo <span style="color:#c9a86a;">Car Services LLC</span>
+                Colorado Mountain <span style="color:#c9a86a;">&amp; Resorts Trips</span>
             </h1>
             <p class="mt-3 italic" style="color:#f5f0e6;font-size:1.15rem;font-family:'Playfair Display',serif;">
-                &ldquo;Wheels down at Aspen &mdash; fireside in ten minutes. One car, one chauffeur, all day.&rdquo;
+                &ldquo;Denver to the mountains, door to door &mdash; one flat price, each way.&rdquo;
             </p>
             <p class="mt-4 text-gray-300" style="font-size:.98rem;max-width:520px;font-family:Montserrat,sans-serif;line-height:1.6;">
-                Private chauffeur service in Aspen and Snowmass, and flat-rate mountain transfers from Denver to Colorado&rsquo;s ski resorts. Flight-tracked airport pickups, ski-day chauffeurs, ski-week packages, weddings and events.
+                Private resort trips from Denver to Vail, Aspen, Winter Park, Breckenridge, Beaver Creek and Avon. Each resort has its own flat price, and the return trip costs the same.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{{ url('/book') }}" style="padding:12px 26px;background:#c9a86a;color:#0d0d0f;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;text-decoration:none;">Book Now</a>
@@ -96,12 +96,7 @@
                 <button type="button" id="tab-airport"
                         onclick="setServiceMode('airport')"
                         style="padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#111;background:#fff;border:none;border-bottom:2px solid #c5a059;cursor:pointer;letter-spacing:.01em;">
-                    Mountain Transfer
-                </button>
-                <button type="button" id="tab-hourly"
-                        onclick="setServiceMode('hourly')"
-                        style="padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#9ca3af;background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.01em;">
-                    Aspen Hourly
+                    Book a Resort Trip
                 </button>
             </div>
 
@@ -150,26 +145,7 @@
                         </div>
                     </div>
 
-                    {{-- Duration (hourly mode only) --}}
-                    <div id="duration-wrapper" style="display:none;">
-                        <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Duration</label>
-                        <div style="position:relative;">
-                            <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">schedule</span>
-                            <select id="duration" name="duration"
-                                    style="width:100%;height:40px;padding:9px 32px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
-                                <option value="" disabled selected>Select Duration</option>
-                                <option value="3">3 Hours</option>
-                                <option value="4">4 Hours</option>
-                                <option value="5">5 Hours</option>
-                                <option value="6">6 Hours</option>
-                                <option value="8">8 Hours</option>
-                                <option value="12">12 Hours</option>
-                            </select>
-                            <span class="material-symbols-outlined" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:15px;color:#9ca3af;pointer-events:none;">expand_more</span>
-                        </div>
-                    </div>
-
-                    {{-- Luggage --}}
+                        {{-- Luggage --}}
                     <div>
                         <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Luggage</label>
                         <div style="position:relative;">
@@ -183,8 +159,7 @@
                                 <option value="4">4 Bags</option>
                                 <option value="5">5 Bags</option>
                                 <option value="6">6 Bags</option>
-                                <option value="10">7–10 Bags</option>
-                                <option value="14">10+ Bags</option>
+                                <option value="7">7 Bags</option>
                             </select>
                             <span class="material-symbols-outlined" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:15px;color:#9ca3af;pointer-events:none;">expand_more</span>
                         </div>
@@ -204,7 +179,6 @@
                                 <option value="5">5</option>
                                 <option value="6">6</option>
                                 <option value="7">7</option>
-                                <option value="14">8–14</option>
                             </select>
                             <span class="material-symbols-outlined" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:16px;color:#9ca3af;pointer-events:none;">expand_more</span>
                         </div>
@@ -263,23 +237,23 @@
 </div>
 
 {{-- ============================================================
-     WHY DENVERLIMO (4 POINTS) + SERVICES PREVIEW + HOW IT WORKS
+     WHY US (4 POINTS) + RESORT PRICE STRIP + HOW IT WORKS
      ============================================================ --}}
 <section class="bg-[#0d0d0f] py-20 border-b border-outline/10">
     <div class="max-w-6xl mx-auto px-6 md:px-16">
         <div class="text-center mb-12">
-            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Why DenverLimo</p>
-            <h2 class="font-bold text-white" style="font-size:2rem;font-family:'Playfair Display',serif;">Private Chauffeur &amp; Flat-Rate Mountain Service</h2>
+            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Why Colorado Mountain &amp; Resorts Trips</p>
+            <h2 class="font-bold text-white" style="font-size:2rem;font-family:'Playfair Display',serif;">Flat-Rate Trips from Denver to Six Colorado Resorts</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
-                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">All-In Aspen Rates</h3>
-                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Aspen chauffeur rates are quoted all-in &mdash; gratuity and tax included.</p>
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">A Price for Every Resort</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Each resort city has its own flat price, shown before you book.</p>
             </div>
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
-                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Flat Mountain Prices</h3>
-                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">One flat price per trip from Denver, each way. Return at the same price.</p>
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Return at the Same Price</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">One flat price per trip from Denver, each way. Your ride back costs exactly the same.</p>
             </div>
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
                 <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Built for Ski Trips</h3>
@@ -287,24 +261,19 @@
             </div>
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
                 <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Flight-Tracked Pickups</h3>
-                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">ASE &amp; Denver airport transfers for commercial and private jet arrivals, with name-sign welcome.</p>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Denver airport pickups for commercial and private jet arrivals, with name-sign welcome.</p>
             </div>
         </div>
 
-        {{-- Services Preview Strip --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
-            <a href="{{ url('/aspen-rates') }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a]" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
-                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Aspen Private Chauffeur</p>
-                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">From $150/hr &bull; Day from $870</p>
+        {{-- Resort Price Strip --}}
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-14">
+            @foreach($destinations as $city => $meta)
+            <a href="{{ url('/mountain-transfers') }}" class="p-4 rounded-lg border transition-colors hover:border-[#c9a86a] text-center" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
+                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">{{ $city }}</p>
+                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">${{ number_format($meta['rate'], 0) }}</p>
+                <p class="text-[10px] uppercase tracking-wider text-gray-400" style="font-family:Montserrat,sans-serif;">each way</p>
             </a>
-            <a href="{{ url('/mountain-transfers') }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a]" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
-                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Mountain Transfers from Denver</p>
-                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">From $500 each way</p>
-            </a>
-            <a href="{{ url('/aspen-rates') }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a]" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
-                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Ski-Week Chauffeur</p>
-                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">$7,500 / 7 Days &bull; ASE &amp; Events</p>
-            </a>
+            @endforeach
         </div>
 
         {{-- How It Works --}}
@@ -334,8 +303,8 @@
 <section class="bg-gray-50 py-20 border-b border-gray-100">
     <div class="max-w-6xl mx-auto px-6 md:px-16">
         <div class="text-center mb-12">
-            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c5a059;font-family:Montserrat,sans-serif;">Rate Card 2 &bull; Door to Door</p>
-            <h2 class="font-bold text-gray-900" style="font-size:2rem;font-family:'Playfair Display',serif;">Mountain Transfers from Denver</h2>
+            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c5a059;font-family:Montserrat,sans-serif;">Door to Door &bull; Winter 2026-27</p>
+            <h2 class="font-bold text-gray-900" style="font-size:2rem;font-family:'Playfair Display',serif;">Colorado Resort Trips from Denver</h2>
             <p class="text-gray-500 text-sm mt-2 max-w-2xl mx-auto" style="font-family:Montserrat,sans-serif;">
                 Denver to the mountains, door to door &mdash; one flat price, each way. Return trips are the exact same rate.
             </p>
@@ -399,6 +368,7 @@
             </div>
             @endforeach
         </div>
+        <div class="mt-6 text-center">@include('partials.fleet-photo-credits', ['class' => 'text-gray-500'])</div>
     </div>
 </section>
 
@@ -435,7 +405,7 @@
                 </svg>
                 <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">All-Season 4WD Luxury Fleet</h3>
                 <p class="text-gray-500 text-sm leading-relaxed" style="font-family:Montserrat,sans-serif;max-width:260px;">
-                    Winter-equipped SUVs and Sprinter vans with generous cargo space for skis, snowboards, and resort luggage.
+                    GMC Yukon, Cadillac Escalade, Chevrolet Suburban and Jeep Wagoneer, with generous cargo space for skis, snowboards, and resort luggage.
                 </p>
             </div>
 
@@ -537,34 +507,10 @@
 <script>
 $(document).ready(function () {
 
-    /* ---- Tab switching ---- */
-    window.setServiceMode = function(mode) {
-        const svcInput     = document.getElementById('service_type');
-        const dropoffWrap  = document.getElementById('dropoff-wrapper');
-        const durationWrap = document.getElementById('duration-wrapper');
-        const pickupInput  = document.getElementById('pickup');
-        const dropoffInput = document.getElementById('dropoff');
-
-        if (mode === 'airport') {
-            svcInput.value = 'airport';
-            document.getElementById('tab-airport').style.cssText = 'padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#111;background:#fff;border:none;border-bottom:2px solid #c5a059;cursor:pointer;letter-spacing:.01em;';
-            document.getElementById('tab-hourly').style.cssText  = 'padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#9ca3af;background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.01em;';
-            dropoffWrap.style.display  = '';
-            durationWrap.style.display = 'none';
-            if (pickupInput)  pickupInput.placeholder = 'DEN Airport or Pickup Address';
-            if (dropoffInput) { dropoffInput.required = true; }
-            updateResortDestination();
-        } else {
-            svcInput.value = 'hourly';
-            document.getElementById('tab-hourly').style.cssText  = 'padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#111;background:#fff;border:none;border-bottom:2px solid #c5a059;cursor:pointer;letter-spacing:.01em;';
-            document.getElementById('tab-airport').style.cssText = 'padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#9ca3af;background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.01em;';
-            dropoffWrap.style.display  = 'none';
-            durationWrap.style.display = '';
-            if (pickupInput)  pickupInput.placeholder = 'Pickup Location';
-            if (dropoffInput) { dropoffInput.required = false; }
-            // Clear distance when switching to hourly
-            clearDistance();
-        }
+    /* ---- Resort trips are the only service ---- */
+    window.setServiceMode = function() {
+        document.getElementById('service_type').value = 'airport';
+        updateResortDestination();
     };
 
     /* ---- Resort Destination Select Helper ---- */
@@ -660,12 +606,13 @@ $(document).ready(function () {
             $box.html(loadingHtml).removeClass('d-none').addClass('show');
 
             searchTimeout = setTimeout(function () {
-                // Soft location bias toward Denver, CO (lat/lon) — NOT a hard filter.
-                // Using bbox was blocking all results; lat/lon just ranks nearby results higher.
+                // Results limited to Colorado and ranked by distance from Denver.
+                // bbox is minLon,minLat,maxLon,maxLat (Colorado); lat/lon ranks Denver results higher.
                 const url = 'https://photon.komoot.io/api/'
                           + '?q='    + encodeURIComponent(term)
                           + '&limit=8&lang=en'
-                          + '&lat=39.7392&lon=-104.9903'; // Denver, CO center
+                          + '&lat=39.7392&lon=-104.9903&zoom=10'   // rank Denver-area results first
+                          + '&bbox=-109.06,36.99,-102.04,41.01'; // all trips start in Colorado
 
                 fetch(url)
                     .then(r => r.json())

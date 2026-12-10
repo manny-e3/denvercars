@@ -145,10 +145,10 @@
                 <div class="cursor-pointer group pb-4" onclick="toggleFaq(3)">
                     <h3 class="font-headline-md text-headline-md text-on-surface mb-3 flex items-start gap-4 group-hover:text-primary transition-colors">
                         <span class="text-primary-container mt-1 material-symbols-outlined transition-transform" id="faq-icon-3" style="font-size: 20px;">keyboard_arrow_down</span>
-                        Are itineraries flexible during the journey?
+                        Can we make a stop on the way to the resort?
                     </h3>
                     <p class="font-body-md text-body-md text-on-surface-variant pl-9 hidden transition-all duration-300" id="faq-ans-3">
-                        Absolutely. Our chauffeurs operate on an hourly retainer basis when requested, allowing for dynamic changes to your route, unexpected stops, and extended wait times at your discretion.
+                        Yes. Add a short stop, such as a grocery run, in the notes when you book and we will confirm it with your price.
                     </p>
                 </div>
                 

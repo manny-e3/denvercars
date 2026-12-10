@@ -126,9 +126,8 @@ Route::get('/services', function () {
     return view('services');
 });
 
-Route::get('/aspen-rates', function () {
-    return view('aspen-rates');
-});
+// Aspen hourly/package service retired — site sells resort trips only
+Route::redirect('/aspen-rates', '/mountain-transfers', 301);
 
 Route::get('/mountain-transfers', function () {
     $destinations = \App\Models\PricingRate::getResortDestinationsWithRates();

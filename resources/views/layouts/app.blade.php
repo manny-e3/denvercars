@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>@yield('title', 'DenverLimo Car Services LLC | Private Chauffeur in Aspen & Denver Mountain Transfers')</title>
+    <title>@yield('title', 'Colorado Mountain & Resorts Trips | Denver to Colorado Resort Trips')</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -140,19 +140,18 @@
     <nav style="background:rgba(0,0,0,.92);position:fixed;top:0;width:100%;z-index:50;border-bottom:1px solid rgba(197,160,89,.12);">
         <div class="flex justify-between items-center px-6 md:px-16 max-w-6xl mx-auto" style="height:68px;">
             
-            <!-- Brand Logo (DENVERLIMO / CAR SERVICES LLC) -->
+            <!-- Brand Logo (COLORADO MOUNTAIN / & RESORTS TRIPS) -->
             <a href="{{ url('/') }}" class="flex flex-col items-center leading-none text-center" style="text-decoration:none;">
-                <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:#c9a86a;letter-spacing:.18em;text-transform:uppercase;">DENVERLIMO</span>
-                <div style="width:136px;height:1px;background:#c9a86a;margin:3px 0;"></div>
-                <span style="font-family:Montserrat,sans-serif;font-size:.55rem;color:#f5f0e6;text-transform:uppercase;letter-spacing:.26em;font-weight:600;">CAR SERVICES LLC</span>
+                <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:#c9a86a;letter-spacing:.14em;text-transform:uppercase;">COLORADO MOUNTAIN</span>
+                <div style="width:170px;height:1px;background:#c9a86a;margin:3px 0;"></div>
+                <span style="font-family:Montserrat,sans-serif;font-size:.55rem;color:#f5f0e6;text-transform:uppercase;letter-spacing:.26em;font-weight:600;">&amp; RESORTS TRIPS</span>
             </a>
 
             <!-- Desktop Nav -->
             <div class="hidden lg:flex items-center" style="gap:1.5rem;">
                 <a href="{{ url('/') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('/') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('/') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('/') ? '#c9a86a' : '#f5f0e6' }}'">Home</a>
                 <a href="{{ url('/services') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('services') || request()->is('fleet') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('services') || request()->is('fleet') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('services') || request()->is('fleet') ? '#c9a86a' : '#f5f0e6' }}'">Services &amp; Fleet</a>
-                <a href="{{ url('/aspen-rates') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('aspen-rates') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('aspen-rates') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('aspen-rates') ? '#c9a86a' : '#f5f0e6' }}'">Aspen Rates</a>
-                <a href="{{ url('/mountain-transfers') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('mountain-transfers') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }}'">Mountain Transfers</a>
+                <a href="{{ url('/mountain-transfers') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('mountain-transfers') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }}'">Resort Trip Rates</a>
                 <a href="{{ url('/about') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('about') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('about') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('about') ? '#c9a86a' : '#f5f0e6' }}'">About</a>
                 <a href="{{ url('/faq') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('faq') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('faq') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('faq') ? '#c9a86a' : '#f5f0e6' }}'">FAQ</a>
                 <a href="{{ url('/book') }}" style="font-family:Montserrat,sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#c9a86a;color:#0d0d0f;padding:9px 18px;border-radius:3px;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">Book Now</a>
@@ -172,8 +171,7 @@
         <div id="mobile-menu" class="hidden lg:hidden" style="background:#0d0d0f;border-top:1px solid rgba(201,168,106,.15);">
             <a href="{{ url('/') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('/') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Home</a>
             <a href="{{ url('/services') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('services') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Services &amp; Fleet</a>
-            <a href="{{ url('/aspen-rates') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('aspen-rates') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Aspen Rates</a>
-            <a href="{{ url('/mountain-transfers') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Mountain Transfers</a>
+            <a href="{{ url('/mountain-transfers') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Resort Trip Rates</a>
             <a href="{{ url('/about') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('about') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">About</a>
             <a href="{{ url('/faq') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('faq') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">FAQ</a>
             <a href="{{ url('/book') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:#c9a86a;padding:13px 24px;font-weight:700;">Book Now</a>
@@ -203,7 +201,7 @@
                     </li>
                     <li class="flex items-center gap-3">
                         <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
-                        <span>Denver &bull; Aspen &bull; Snowmass &bull; Vail &bull; Beaver Creek &bull; Avon &bull; Breckenridge &bull; Winter Park</span>
+                        <span>Denver to Vail &bull; Aspen &bull; Winter Park &bull; Breckenridge &bull; Beaver Creek &bull; Avon</span>
                     </li>
                 </ul>
             </div>
@@ -213,8 +211,7 @@
                 <h3 class="font-label-lg text-label-lg text-primary uppercase tracking-widest font-bold">Quick Links</h3>
                 <ul class="space-y-2 text-on-surface-variant opacity-85">
                     <li><a href="{{ url('/services') }}" class="hover:text-primary transition-colors">Services &amp; Fleet</a></li>
-                    <li><a href="{{ url('/aspen-rates') }}" class="hover:text-primary transition-colors">Aspen Rates</a></li>
-                    <li><a href="{{ url('/mountain-transfers') }}" class="hover:text-primary transition-colors">Mountain Transfers</a></li>
+                    <li><a href="{{ url('/mountain-transfers') }}" class="hover:text-primary transition-colors">Resort Trip Rates</a></li>
                     <li><a href="{{ url('/about') }}" class="hover:text-primary transition-colors">About</a></li>
                     <li><a href="{{ url('/faq') }}" class="hover:text-primary transition-colors">FAQ</a></li>
                     <li><a href="{{ url('/book') }}" class="hover:text-primary transition-colors">Book Now</a></li>
@@ -243,7 +240,7 @@
         </div>
         
         <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-12 pt-8 border-t border-outline/5 text-center text-xs text-on-surface-variant opacity-60">
-            &copy; {{ date('Y') }} DenverLimo Car Services LLC. Rates effective Winter 2026-27 and subject to availability.
+            &copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips. Rates effective Winter 2026-27 and subject to availability.
         </div>
     </footer>
 
@@ -256,8 +253,8 @@
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
             </span>
             <div class="flex flex-col">
-                <span class="font-bold text-[#c5a059] uppercase tracking-wider text-[9px] mb-0.5">DenverLimo Car Services LLC</span>
-                <span class="font-body-md text-gray-200">Aspen Chauffeur &amp; Mountain Transfers — How can we help?</span>
+                <span class="font-bold text-[#c5a059] uppercase tracking-wider text-[9px] mb-0.5">Colorado Mountain &amp; Resorts Trips</span>
+                <span class="font-body-md text-gray-200">Resort trips from Denver — How can we help?</span>
             </div>
             <!-- Close Button for Bubble -->
             <button onclick="closeWhatsappBubble(event)" class="absolute -top-1.5 -right-1.5 bg-neutral-900 border border-[#c5a059]/20 hover:border-[#c5a059] rounded-full w-4 h-4 flex items-center justify-center text-[10px] text-gray-400 hover:text-white transition-colors pointer-events-auto" aria-label="Close message">

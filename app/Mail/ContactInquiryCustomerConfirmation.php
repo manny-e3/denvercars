@@ -30,7 +30,7 @@ class ContactInquiryCustomerConfirmation extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'We have received your inquiry - Denver Limo Cars',
+            subject: 'We have received your inquiry - Colorado Mountain & Resorts Trips',
         );
     }
 

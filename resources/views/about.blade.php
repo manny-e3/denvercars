@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About | DenverLimo Car Services LLC')
+@section('title', 'About | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <!-- Hero Section -->
@@ -8,9 +8,9 @@
     <img alt="Colorado Mountain & Resorts Trips Hero" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC"/>
     <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
     <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto translate-y-4">
-        <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">DenverLimo Car Services LLC</p>
+        <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">Colorado Mountain &amp; Resorts Trips</p>
         <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background max-w-4xl mx-auto leading-tight">
-            Private Chauffeur Service for Denver, Aspen &amp; the Colorado Mountains.
+            Private Trips from Denver to Colorado&rsquo;s Mountain Resorts.
         </h1>
     </div>
 </header>
@@ -30,11 +30,11 @@
                 <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Est. 2014</span>
             </div>
             <h2 class="font-headline-lg text-headline-lg text-on-background">Our Story</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">DenverLimo Car Services LLC is a Colorado luxury transportation company serving Denver, Aspen, Snowmass and the mountain resorts. We provide private chauffeurs by the hour, by the day and by the ski week, and flat-rate transfers from Denver to the resorts.</p>
-            <p class="font-body-md text-body-md text-on-surface-variant">Our standard vehicle is the luxury SUV &mdash; room for skis, boots and luggage in all winter conditions &mdash; with executive sedan, Mercedes S-Class and Sprinter van options for couples, VIP arrivals and groups.</p>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Colorado Mountain &amp; Resorts Trips is a Colorado luxury transportation company running private trips from Denver to six mountain resorts: Vail, Aspen, Winter Park, Breckenridge, Beaver Creek and Avon. Each resort has its own flat price, each way, and the return costs the same.</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Our standard vehicle is the luxury SUV &mdash; room for skis, boots and luggage in all winter conditions &mdash; from a fleet of GMC Yukon, Cadillac Escalade, Chevrolet Suburban and Jeep Wagoneer, each seating up to 6 or 7 passengers.</p>
             <div class="p-4 rounded border border-primary/30 bg-surface-container">
                 <p class="font-label-sm text-xs text-primary uppercase tracking-widest mb-1">Service Area</p>
-                <p class="text-sm text-on-surface-variant">Denver &bull; Aspen &bull; Snowmass &bull; Vail &bull; Beaver Creek &bull; Avon &bull; Breckenridge &bull; Winter Park &bull; Resorts within 120 miles of Denver &bull; ASE and Denver airports.</p>
+                <p class="text-sm text-on-surface-variant">Pickups in Denver and at Denver International (DEN) &bull; Drop-offs in Vail, Aspen, Winter Park, Breckenridge, Beaver Creek and Avon.</p>
             </div>
         </div>
     </div>
@@ -45,7 +45,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
         <!-- Fleet Card -->
         <div class="bg-surface border border-outline/20 p-unit-xl flex flex-col justify-end min-h-[500px] relative overflow-hidden group">
-            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwdQOl_gEikFr8S56LY87vmh4n4T8Os96QusQHy_xCw3e_FGw-AKH_9_HDQkXuHRIoeUKPb3R5W1duTKCiRHfkfuttg8Co3muxab46pIDiDk3EZzUpb6mo6AGoX8wqlwLM1jZrInNnZ_3I4pUNDeZ5JX-x5guIDlXsknVGldwFcpiz__GkBWfv5z1JVAlsOJBicn7YKUeeYJjp2cIcrGgBz4nygltAm9o94StJ9rg-nexFOFU51pLi-Zs9rXSrS_txEOscFDJPEL5c" alt="Denver Limo Cars luxury SUV"/>
+            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="{{ asset('images/fleet/gmc-yukon.jpg') }}" alt="Colorado Mountain & Resorts Trips luxury SUV"/>
             <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
             <div class="relative z-10 transform transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
                 <h3 class="font-headline-md text-headline-md text-primary mb-unit-sm flex items-center gap-2">
@@ -58,7 +58,7 @@
         </div>
         <!-- Chauffeurs Card -->
         <div class="bg-surface border border-outline/20 p-unit-xl flex flex-col justify-end min-h-[500px] relative overflow-hidden group">
-            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAogFEebYJY9v29FtddMqli3oerqS_vRnj0lSRITgCbtUzht6g-jXGvoTdQ0X3W2xd6hiM1kvC7Xl7Hh9efhcg43NO_cGvlPLU8v9wZTs4XiWb9WKY3LPEuK-Op5QEQAA_V8YT_9-1MfkFIE8PEtsmszbBjrAU2lT1xw2AXgwxdPuQMaZCl0-4VmzkoEnofH8SXb66JSjLza5TLYvYsosAyWIFN03llBo6TZXUI1-ESBYg_lunZVa0nrAvL_iQstGfqxsTJfM_XjKUK" alt="Denver Limo Cars Chauffeur"/>
+            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAogFEebYJY9v29FtddMqli3oerqS_vRnj0lSRITgCbtUzht6g-jXGvoTdQ0X3W2xd6hiM1kvC7Xl7Hh9efhcg43NO_cGvlPLU8v9wZTs4XiWb9WKY3LPEuK-Op5QEQAA_V8YT_9-1MfkFIE8PEtsmszbBjrAU2lT1xw2AXgwxdPuQMaZCl0-4VmzkoEnofH8SXb66JSjLza5TLYvYsosAyWIFN03llBo6TZXUI1-ESBYg_lunZVa0nrAvL_iQstGfqxsTJfM_XjKUK" alt="Colorado Mountain & Resorts Trips chauffeur"/>
             <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
             <div class="relative z-10 transform transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
                 <h3 class="font-headline-md text-headline-md text-primary mb-unit-sm flex items-center gap-2">
@@ -70,6 +70,7 @@
             </div>
         </div>
     </div>
+    <div class="mt-6">@include('partials.fleet-photo-credits')</div>
 </section>
 
 <!-- Commitment Section -->

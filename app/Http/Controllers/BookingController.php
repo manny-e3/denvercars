@@ -23,25 +23,23 @@ class BookingController extends Controller
         $allowedCities = PricingRate::allowedDestinationNames();
 
         $search = $request->validate([
-            'service_type'   => 'required|in:airport,hourly',
+            'service_type'   => 'required|in:airport',
             'pickup'         => 'required|string',
-            'dropoff'        => ['nullable', 'required_if:service_type,airport', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
-            'duration'       => 'nullable|integer|min:3|max:12',
+            'dropoff'        => ['required', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
             'date'           => 'required|date',
             'time'           => 'required|string',
-            'passengers'     => 'required|integer|min:1|max:14',
-            'luggage'        => 'required|integer|min:0|max:14',
+            'passengers'     => 'required|integer|min:1|max:7',
+            'luggage'        => 'required|integer|min:0|max:7',
             'distance_miles' => 'nullable|numeric|min:0',
         ]);
 
         $destinations = PricingRate::getResortDestinationsWithRates();
-        $rates = PricingRate::all()->pluck('value', 'key');
 
-        if ($search['service_type'] === 'airport' && empty($search['distance_miles']) && isset($destinations[$search['dropoff']])) {
+        if (empty($search['distance_miles'])) {
             $search['distance_miles'] = $destinations[$search['dropoff']]['miles'];
         }
 
-        $vehicles = Vehicle::where('status', 'Active')->get()->map(function ($vehicle) use ($search, $rates, $destinations) {
+        $vehicles = Vehicle::where('status', 'Active')->get()->map(function ($vehicle) use ($search, $destinations) {
             $reqPassengers = (int) $search['passengers'];
             $reqLuggage    = (int) ($search['luggage'] ?? 0);
 
@@ -61,89 +59,15 @@ class BookingController extends Controller
                 }
             }
 
-            $getRate = function($key, $default) use ($rates) {
-                return isset($rates[$key]) ? (float)$rates[$key] : (float)$default;
-            };
-
-            // Fare Calculation
-            $flatRate        = (float) $vehicle->airport_rate;
-            $destinationRate = 0.0;
-
-            // 1. Base rate (Flat-rate Mountain Transfer per city, or Hourly Chauffeur)
+            // Flat per-city resort rate — the only fare; same price for every vehicle
             $milesAllowed = null;
-            if ($search['service_type'] === 'airport') {
-                $destMeta = $destinations[$search['dropoff']] ?? null;
-                $destinationRate = $destMeta ? (float) $destMeta['rate'] : 500.0;
-                $flatRate = 0.0;
-                $baseRate = $destinationRate;
-
-                $luggageSurcharge = 0;
-                $passengerSurcharge = 0;
-                $fee = 0;
-                $peakSurcharge = 0;
-            } else {
-                $duration = (int) ($search['duration'] ?? 3);
-                $minHours = (int) $getRate('hourly_minimum_hours', 2);
-                $extraHourDiscountPercent = $getRate('hourly_extra_hour_discount', 40.00);
-                $milesPerHour = $getRate('hourly_miles_per_hour', 25);
-                $maxMilesCapped = (int) $getRate('hourly_max_miles_capped', 1);
-
-                $hourlyFlatRate = $vehicle->hourly_rate * $minHours;
-
-                if ($duration <= $minHours) {
-                    $baseRate = $hourlyFlatRate;
-                    $milesAllowed = $minHours * $milesPerHour;
-                } else {
-                    $extraHours = $duration - $minHours;
-                    $discountFactor = 1 - ($extraHourDiscountPercent / 100);
-                    $extraHourlyRate = round($vehicle->hourly_rate * $discountFactor, 2);
-                    $extraFare = $extraHourlyRate * $extraHours;
-                    $baseRate = $hourlyFlatRate + $extraFare;
-                    
-                    if ($maxMilesCapped == 1) {
-                        $milesAllowed = $minHours * $milesPerHour;
-                    } else {
-                        $milesAllowed = $duration * $milesPerHour;
-                    }
-                }
-
-                // 2. Luggage surcharge
-                $luggageSurchargeRate = $getRate('luggage_surcharge_per_bag', 4.00);
-                $luggageFreeLimit = (int) $getRate('luggage_free_limit', 2);
-                $luggageSurcharge = max(0, $reqLuggage - $luggageFreeLimit) * $luggageSurchargeRate;
-
-                // 3. Passenger surcharge
-                $passengerSurchargeRate = $getRate('passenger_surcharge_per_person', 3.00);
-                $passengerFreeLimit = (int) $getRate('passenger_free_limit', 2);
-                $passengerSurcharge = max(0, $reqPassengers - $passengerFreeLimit) * $passengerSurchargeRate;
-
-                $fee = $getRate('airport_gate_fee', 15.00);
-
-                // 4. Peak-Hour Surcharge
-                $peakSurcharge = 0;
-                if ($getRate('peak_surcharge_enabled', 0) == 1) {
-                    $peakStart = (int) $getRate('peak_start_time', 17);
-                    $peakEnd   = (int) $getRate('peak_end_time', 20);
-                    $bookingHour = (int) date('H', strtotime($search['time']));
-
-                    $isPeak = false;
-                    if ($peakStart <= $peakEnd) {
-                        $isPeak = ($bookingHour >= $peakStart && $bookingHour < $peakEnd);
-                    } else {
-                        $isPeak = ($bookingHour >= $peakStart || $bookingHour < $peakEnd);
-                    }
-
-                    if ($isPeak) {
-                        $surchargeVal = $getRate('peak_surcharge_value', 0.00);
-                        $isPercent = (int) $getRate('peak_surcharge_is_percent', 0);
-                        if ($isPercent == 1) {
-                            $peakSurcharge = round($baseRate * ($surchargeVal / 100), 2);
-                        } else {
-                            $peakSurcharge = $surchargeVal;
-                        }
-                    }
-                }
-            }
+            $destinationRate = (float) $destinations[$search['dropoff']]['rate'];
+            $flatRate = 0.0;
+            $baseRate = $destinationRate;
+            $luggageSurcharge = 0;
+            $passengerSurcharge = 0;
+            $fee = 0;
+            $peakSurcharge = 0;
 
             $total = $baseRate + $luggageSurcharge + $passengerSurcharge + $fee + $peakSurcharge;
 
@@ -178,17 +102,20 @@ class BookingController extends Controller
         $search = $request->validate([
             'vehicle' => 'required|string',
             'pickup' => 'required|string',
-            'dropoff' => ['nullable', 'required_if:service_type,airport', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
+            'dropoff' => ['required', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
             'duration' => 'nullable|integer',
             'date' => 'required|date',
             'time' => 'required|string',
             'passengers' => 'required|integer',
             'luggage' => 'required|integer',
-            'service_type' => 'required|string',
+            'service_type' => 'required|in:airport',
             'total' => 'required|numeric'
         ]);
 
         $vehicle = Vehicle::where('key', $search['vehicle'])->where('status', 'Active')->firstOrFail();
+
+        // Never trust the client-supplied total: the price is the city's flat rate
+        $search['total'] = PricingRate::rateFor($search['dropoff']);
 
         return view('checkout', [
             'search' => $search,
@@ -206,13 +133,13 @@ class BookingController extends Controller
         $validated = $request->validate([
             'vehicle' => 'required|string',
             'pickup' => 'required|string',
-            'dropoff' => ['nullable', 'required_if:service_type,airport', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
+            'dropoff' => ['required', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
             'duration' => 'nullable|integer',
             'date' => 'required|date',
             'time' => 'required|string',
             'passengers' => 'required|integer',
             'luggage' => 'required|integer',
-            'service_type' => 'required|string',
+            'service_type' => 'required|in:airport',
             'total' => 'required|numeric',
             
             // Passenger details
@@ -223,6 +150,9 @@ class BookingController extends Controller
             'flight_number' => 'nullable|string|max:255',
             'notes' => 'nullable|string|max:1000',
         ]);
+
+        // Never trust the client-supplied total: the price is the city's flat rate
+        $validated['total'] = PricingRate::rateFor($validated['dropoff']);
 
         // Fetch vehicle name to display it nicely
         $vehicle = Vehicle::where('key', $validated['vehicle'])->where('status', 'Active')->first();
@@ -288,7 +218,7 @@ class BookingController extends Controller
         $trips[] = [
             'id' => $newId,
             'pickup' => $pendingBooking['pickup'],
-            'dropoff' => $pendingBooking['dropoff'] ?: 'As-Directed Hourly Chauffeur',
+            'dropoff' => $pendingBooking['dropoff'],
             'date' => $pendingBooking['date'],
             'time' => $pendingBooking['time'],
             'vehicle' => $pendingBooking['vehicle_name'] ?? $pendingBooking['vehicle']
@@ -384,7 +314,7 @@ class BookingController extends Controller
                 'name' => $pendingBooking['first_name'] . ' ' . $pendingBooking['last_name'],
                 'email' => $pendingBooking['email'],
                 'phone_number' => $pendingBooking['phone'] ?? '',
-                'book_title' => 'Ride from ' . $pendingBooking['pickup'] . ' to ' . ($pendingBooking['dropoff'] ?: 'As-Directed Hourly Chauffeur'),
+                'book_title' => 'Resort trip from ' . $pendingBooking['pickup'] . ' to ' . $pendingBooking['dropoff'],
                 'genre' => 'Transportation',
                 'stage_of_manuscript' => 'Completed',
                 'number_of_words' => 0,

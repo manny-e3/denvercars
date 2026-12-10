@@ -23,7 +23,7 @@ class AdminBookingNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '🚗 NEW BOOKING ' . $this->booking->reference . ' — Denver Limo Cars',
+            subject: '🚗 NEW BOOKING ' . $this->booking->reference . ' — Colorado Mountain & Resorts Trips',
         );
     }
 

@@ -145,14 +145,6 @@
                             <p class="font-body-md text-body-md text-white">{{ $search['dropoff'] }}</p>
                         </div>
                     </div>
-                @else
-                    <div class="flex gap-3">
-                        <span class="material-symbols-outlined text-primary text-xl">schedule</span>
-                        <div>
-                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Duration</p>
-                            <p class="font-body-md text-body-md text-white">{{ $search['duration'] }} Hours (As-Directed)</p>
-                        </div>
-                    </div>
                 @endif
                 
                 <div class="flex gap-3">
@@ -166,23 +158,11 @@
 
             <!-- Cost Breakdown -->
             <div class="space-y-3 font-body-md">
-                @php
-                    $rate = $search['service_type'] === 'airport' ? $vehicle['airport_rate'] : ($vehicle['hourly_rate'] * $search['duration']);
-                    $tax = $rate * 0.0825;
-                    $fee = 15.00;
-                @endphp
                 <div class="flex justify-between text-on-surface-variant">
-                    <span>Base Ride Fare</span>
-                    <span class="text-white">${{ number_format($rate, 2) }}</span>
+                    <span>Flat Resort Rate &mdash; Denver to {{ $search['dropoff'] }} (one way)</span>
+                    <span class="text-white">${{ number_format($total, 2) }}</span>
                 </div>
-                <div class="flex justify-between text-on-surface-variant">
-                    <span>Local Taxes (8.25%)</span>
-                    <span class="text-white">${{ number_format($tax, 2) }}</span>
-                </div>
-                <div class="flex justify-between text-on-surface-variant font-body-sm">
-                    <span>Airport Gate / Admin Fee</span>
-                    <span class="text-white">${{ number_format($fee, 2) }}</span>
-                </div>
+                <p class="text-xs text-on-surface-variant">One flat price per trip. Return trips are booked at the same price.</p>
                 
                 <div class="flex justify-between border-t border-outline/20 pt-4 font-headline-md text-headline-md">
                     <span class="text-white font-semibold">Total Cost</span>

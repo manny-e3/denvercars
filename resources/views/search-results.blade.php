@@ -30,8 +30,6 @@
                     @if(!empty($search['distance_miles']) && $search['distance_miles'] > 0)
                         <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">route</span> <span class="font-medium text-on-surface">Distance:</span> ~{{ number_format($search['distance_miles'], 1) }} miles</p>
                     @endif
-                @else
-                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">schedule</span> <span class="font-medium text-on-surface">Duration:</span> {{ $search['duration'] }} Hours</p>
                 @endif
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">calendar_month</span> {{ \Carbon\Carbon::parse($search['date'])->format('M d, Y') }} at {{ $search['time'] }}</p>
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">group</span> {{ $search['passengers'] }} passenger(s)</p>
@@ -69,9 +67,6 @@
                     <div class="flex gap-x-6 text-on-surface-variant text-label-sm font-label-sm flex-wrap gap-y-2">
                         <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">group</span> {{ $vehicle['passengers'] }} Max Passengers</span>
                         <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">work</span> {{ $vehicle['luggage'] }} Max Bags</span>
-                        @if($search['service_type'] === 'hourly' && isset($vehicle['miles_allowed']))
-                            <span class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[18px]">route</span> {{ $vehicle['miles_allowed'] }} Miles Included</span>
-                        @endif
                     </div>
 
                     <div class="flex items-center gap-4 text-on-surface-variant text-body-sm font-body-sm">
@@ -110,7 +105,7 @@
 
                     @if($vehicle['eligible'])
                         @php $shownCount++; @endphp
-                        <a href="{{ url('/checkout') }}?vehicle={{ $vehicle['key'] }}&pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}&service_type={{ $search['service_type'] }}&duration={{ $search['duration'] ?? '' }}&distance_miles={{ $search['distance_miles'] ?? 0 }}&total={{ $vehicle['total_fare'] }}" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 px-6 rounded-md hover:bg-primary-fixed transition-all duration-300 text-center shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
+                        <a href="{{ url('/checkout') }}?vehicle={{ $vehicle['key'] }}&pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}&service_type={{ $search['service_type'] }}&distance_miles={{ $search['distance_miles'] ?? 0 }}&total={{ $vehicle['total_fare'] }}" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 px-6 rounded-md hover:bg-primary-fixed transition-all duration-300 text-center shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
                             Select &amp; Continue
                         </a>
                     @else

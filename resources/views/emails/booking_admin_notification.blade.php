@@ -50,7 +50,7 @@
 <table class="detail-table">
     <tr>
         <td>Service Type</td>
-        <td>{{ $booking->service_type === 'airport' ? '✈ Airport Transfer' : '⏱ Hourly Directed' }}</td>
+        <td>Resort Trip</td>
     </tr>
     <tr>
         <td>Vehicle</td>
@@ -62,7 +62,7 @@
     </tr>
     <tr>
         <td>Drop-off Location</td>
-        <td>{{ $booking->dropoff ?? 'As-Directed Hourly' }}</td>
+        <td>{{ $booking->dropoff }}</td>
     </tr>
     <tr>
         <td>Date &amp; Time</td>

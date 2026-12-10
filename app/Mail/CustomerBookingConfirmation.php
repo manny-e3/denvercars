@@ -23,7 +23,7 @@ class CustomerBookingConfirmation extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Ride is Confirmed — ' . $this->booking->reference . ' | Denver Limo Cars',
+            subject: 'Your Ride is Confirmed — ' . $this->booking->reference . ' | Colorado Mountain & Resorts Trips',
         );
     }
 

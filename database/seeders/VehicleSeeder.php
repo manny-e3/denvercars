@@ -61,46 +61,12 @@ class VehicleSeeder extends Seeder
                 'status' => 'Active',
                 'image' => asset('images/fleet/jeep-wagoneer.jpg'),
             ],
-            [
-                'key' => 'sedan',
-                'name' => 'Executive Sedan',
-                'class' => 'Executive Sedan',
-                'description' => 'Ideal for airport runs, business travel, and couples seeking quiet comfort.',
-                'passengers' => 3,
-                'luggage' => 3,
-                'hourly_rate' => 120,
-                'airport_rate' => 500,
-                'status' => 'Active',
-                'image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC',
-            ],
-            [
-                'key' => 'sclass',
-                'name' => 'Mercedes-Benz S-Class',
-                'class' => 'Mercedes S-Class',
-                'description' => 'Special occasions and VIP arrivals with acoustic isolation and executive rear seating.',
-                'passengers' => 3,
-                'luggage' => 3,
-                'hourly_rate' => 230,
-                'airport_rate' => 500,
-                'status' => 'Active',
-                'image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC',
-            ],
-            [
-                'key' => 'sprinter',
-                'name' => 'Sprinter Van — Groups',
-                'class' => 'Sprinter Van',
-                'description' => 'Groups, weddings, and event shuttles with exceptional headroom and large ski/luggage capacity.',
-                'passengers' => 14,
-                'luggage' => 14,
-                'hourly_rate' => 240,
-                'airport_rate' => 500,
-                'status' => 'Active',
-                'image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuAH0Gru2JVDtgOYteoO8yQTTURBBLcatQbfZFs-fSyJjsuit7XekJGIqa86OLaZDUC_CRdr1csFeAjg-7A7CLBat7IqeXIQ9kkyk8NYKL8yJSz_1HQyeBGZriU55fSCdVPwgmsWYMjgGc-PR6aJ03aEDhuk8j9dRZoRbz6EFAGfr7_0pIhWpUkw1SuwJpakjbkZOwj3Tio4rZmMuEVs0Xq7kEbqr_GXe7MnrXfEVf-lSVi5FPcZ3jTljm2RTsTxhEIM-qvmLXHBs64o',
-            ],
         ];
 
         $keys = array_column($vehicles, 'key');
-        Vehicle::whereNotIn('key', $keys)->update(['status' => 'Inactive']);
+        // Fleet is the four SUVs from the website template only; remove anything else.
+        // Past ride_bookings keep vehicle_name; their vehicle_id is set to null by the FK.
+        Vehicle::whereNotIn('key', $keys)->delete();
 
         foreach ($vehicles as $vehicle) {
             Vehicle::updateOrCreate(['key' => $vehicle['key']], $vehicle);
