@@ -100,19 +100,6 @@ class AuthService
         return $user;
     }
 
-    /**
-     * Reset user password.
-     */
-    public function resetPassword(string $email, string $password): bool
-    {
-        $user = User::where('email', $email)->first();
-        if ($user) {
-            $user->password = Hash::make($password);
-            $user->save();
-            return true;
-        }
-        return false;
-    }
 
     /**
      * Determine the redirect route based on user role.

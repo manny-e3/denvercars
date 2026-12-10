@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use App\Services\AuthService;
 
 class AuthController extends Controller
@@ -101,7 +105,20 @@ class AuthController extends Controller
     public function sendResetLink(Request $request)
     {
         $request->validate(['email' => 'required|email']);
-        return back()->with('success', 'A secure recovery link has been sent to your email.');
+
+        try {
+            $status = Password::sendResetLink($request->only('email'));
+        } catch (\Throwable $e) {
+            Log::error('Password reset email failed: ' . $e->getMessage());
+            return back()->withInput()->withErrors(['email' => 'We could not send the reset email right now. Please try again shortly.']);
+        }
+
+        if ($status === Password::RESET_THROTTLED) {
+            return back()->withInput()->withErrors(['email' => 'Please wait a minute before requesting another link.']);
+        }
+
+        // Same message whether or not the account exists, so the form can't be used to discover emails.
+        return back()->with('success', 'If an account exists for that email, a reset link is on its way. The link expires in 60 minutes.');
     }
 
     public function showResetPassword(Request $request, $token)
@@ -116,11 +133,22 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required|min:8|confirmed',
         ]);
-        
-        if ($this->authService->resetPassword($request->email, $request->password)) {
-            return redirect()->route('login')->with('success', 'Your password has been reset successfully.');
+
+        // The broker checks the token belongs to this email, is unexpired, and deletes it after use.
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, string $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password),
+                    'remember_token' => Str::random(60),
+                ])->save();
+            }
+        );
+
+        if ($status === Password::PASSWORD_RESET) {
+            return redirect()->route('login')->with('success', 'Your password has been reset. You can now log in.');
         }
 
-        return back()->withErrors(['email' => 'User not found.']);
+        return back()->withErrors(['email' => 'This reset link is invalid or has expired. Please request a new one.']);
     }
 }

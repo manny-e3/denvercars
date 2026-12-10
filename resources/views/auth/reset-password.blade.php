@@ -33,6 +33,8 @@
                 </div>
             </div>
             
+            @include('auth.partials.status')
+            @error('email') <div class="alert alert-danger mt-3 fs-14px" role="alert">{{ $message }} <a href="{{ route('password.request') }}">Request a new link</a></div> @enderror
             <form action="{{ route('password.update') }}" method="POST" class="mt-4">
                 @csrf
                 <input type="hidden" name="token" value="{{ $request->route('token') }}">

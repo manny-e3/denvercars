@@ -23,6 +23,7 @@
                 </div>
             </div>
             
+            @include('auth.partials.status')
             <form id="login-form" action="{{ route('login.post') }}" method="POST" class="mt-5">
                 @csrf
                 <div class="form-group mb-4">

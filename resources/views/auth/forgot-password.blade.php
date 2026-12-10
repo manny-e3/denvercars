@@ -19,6 +19,7 @@
                     </div>
                 </div>
             </div>
+            @include('auth.partials.status')
             <form action="{{ route('password.email') }}" method="POST" class="mt-4">
                 @csrf
                 <div class="form-group">
