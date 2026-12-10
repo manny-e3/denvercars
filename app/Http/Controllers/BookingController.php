@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Vehicle;
 use App\Models\PaymentGateway;
 use App\Models\Customer;
+use App\Models\PricingRate;
 use App\Models\RideBooking;
 use App\Mail\AdminBookingNotification;
 use App\Mail\CustomerBookingConfirmation;
@@ -19,10 +20,12 @@ class BookingController extends Controller
      */
     public function search(Request $request)
     {
+        $allowedCities = PricingRate::allowedDestinationNames();
+
         $search = $request->validate([
             'service_type'   => 'required|in:airport,hourly',
             'pickup'         => 'required|string',
-            'dropoff'        => 'nullable|string',
+            'dropoff'        => ['nullable', 'required_if:service_type,airport', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
             'duration'       => 'nullable|integer|min:3|max:12',
             'date'           => 'required|date',
             'time'           => 'required|string',
@@ -31,7 +34,14 @@ class BookingController extends Controller
             'distance_miles' => 'nullable|numeric|min:0',
         ]);
 
-        $vehicles = Vehicle::where('status', 'Active')->get()->map(function ($vehicle) use ($search) {
+        $destinations = PricingRate::getResortDestinationsWithRates();
+        $rates = PricingRate::all()->pluck('value', 'key');
+
+        if ($search['service_type'] === 'airport' && empty($search['distance_miles']) && isset($destinations[$search['dropoff']])) {
+            $search['distance_miles'] = $destinations[$search['dropoff']]['miles'];
+        }
+
+        $vehicles = Vehicle::where('status', 'Active')->get()->map(function ($vehicle) use ($search, $rates, $destinations) {
             $reqPassengers = (int) $search['passengers'];
             $reqLuggage    = (int) ($search['luggage'] ?? 0);
 
@@ -51,29 +61,26 @@ class BookingController extends Controller
                 }
             }
 
-            // Fetch pricing rates from DB
-            $rates = \App\Models\PricingRate::all()->pluck('value', 'key');
             $getRate = function($key, $default) use ($rates) {
                 return isset($rates[$key]) ? (float)$rates[$key] : (float)$default;
             };
 
             // Fare Calculation
-            $distanceMiles   = (float) ($search['distance_miles'] ?? 0);
-            $flatRate        = $vehicle->airport_rate;
+            $flatRate        = (float) $vehicle->airport_rate;
+            $destinationRate = 0.0;
 
-            // 1. Base rate
+            // 1. Base rate (Flat-rate Mountain Transfer per city, or Hourly Chauffeur)
             $milesAllowed = null;
             if ($search['service_type'] === 'airport') {
-                $baseDistanceThreshold = $getRate('airport_base_distance', 20);
-                $extraMileRate = $getRate('airport_extra_mile_rate', 5.00);
+                $destMeta = $destinations[$search['dropoff']] ?? null;
+                $destinationRate = $destMeta ? (float) $destMeta['rate'] : 500.0;
+                $flatRate = 0.0;
+                $baseRate = $destinationRate;
 
-                if ($distanceMiles > 0) {
-                    $baseRate = ($distanceMiles <= $baseDistanceThreshold)
-                        ? $flatRate
-                        : $flatRate + ($distanceMiles - $baseDistanceThreshold) * $extraMileRate;
-                } else {
-                    $baseRate = $flatRate;
-                }
+                $luggageSurcharge = 0;
+                $passengerSurcharge = 0;
+                $fee = 0;
+                $peakSurcharge = 0;
             } else {
                 $duration = (int) ($search['duration'] ?? 3);
                 $minHours = (int) $getRate('hourly_minimum_hours', 2);
@@ -99,41 +106,41 @@ class BookingController extends Controller
                         $milesAllowed = $duration * $milesPerHour;
                     }
                 }
-            }
 
-            // 2. Luggage surcharge
-            $luggageSurchargeRate = $getRate('luggage_surcharge_per_bag', 4.00);
-            $luggageFreeLimit = (int) $getRate('luggage_free_limit', 2);
-            $luggageSurcharge = max(0, $reqLuggage - $luggageFreeLimit) * $luggageSurchargeRate;
+                // 2. Luggage surcharge
+                $luggageSurchargeRate = $getRate('luggage_surcharge_per_bag', 4.00);
+                $luggageFreeLimit = (int) $getRate('luggage_free_limit', 2);
+                $luggageSurcharge = max(0, $reqLuggage - $luggageFreeLimit) * $luggageSurchargeRate;
 
-            // 3. Passenger surcharge
-            $passengerSurchargeRate = $getRate('passenger_surcharge_per_person', 3.00);
-            $passengerFreeLimit = (int) $getRate('passenger_free_limit', 2);
-            $passengerSurcharge = max(0, $reqPassengers - $passengerFreeLimit) * $passengerSurchargeRate;
+                // 3. Passenger surcharge
+                $passengerSurchargeRate = $getRate('passenger_surcharge_per_person', 3.00);
+                $passengerFreeLimit = (int) $getRate('passenger_free_limit', 2);
+                $passengerSurcharge = max(0, $reqPassengers - $passengerFreeLimit) * $passengerSurchargeRate;
 
-            $fee = $getRate('airport_gate_fee', 15.00);
+                $fee = $getRate('airport_gate_fee', 15.00);
 
-            // 4. Peak-Hour Surcharge
-            $peakSurcharge = 0;
-            if ($getRate('peak_surcharge_enabled', 0) == 1) {
-                $peakStart = (int) $getRate('peak_start_time', 17);
-                $peakEnd   = (int) $getRate('peak_end_time', 20);
-                $bookingHour = (int) date('H', strtotime($search['time']));
+                // 4. Peak-Hour Surcharge
+                $peakSurcharge = 0;
+                if ($getRate('peak_surcharge_enabled', 0) == 1) {
+                    $peakStart = (int) $getRate('peak_start_time', 17);
+                    $peakEnd   = (int) $getRate('peak_end_time', 20);
+                    $bookingHour = (int) date('H', strtotime($search['time']));
 
-                $isPeak = false;
-                if ($peakStart <= $peakEnd) {
-                    $isPeak = ($bookingHour >= $peakStart && $bookingHour < $peakEnd);
-                } else {
-                    $isPeak = ($bookingHour >= $peakStart || $bookingHour < $peakEnd);
-                }
-
-                if ($isPeak) {
-                    $surchargeVal = $getRate('peak_surcharge_value', 0.00);
-                    $isPercent = (int) $getRate('peak_surcharge_is_percent', 0);
-                    if ($isPercent == 1) {
-                        $peakSurcharge = round($baseRate * ($surchargeVal / 100), 2);
+                    $isPeak = false;
+                    if ($peakStart <= $peakEnd) {
+                        $isPeak = ($bookingHour >= $peakStart && $bookingHour < $peakEnd);
                     } else {
-                        $peakSurcharge = $surchargeVal;
+                        $isPeak = ($bookingHour >= $peakStart || $bookingHour < $peakEnd);
+                    }
+
+                    if ($isPeak) {
+                        $surchargeVal = $getRate('peak_surcharge_value', 0.00);
+                        $isPercent = (int) $getRate('peak_surcharge_is_percent', 0);
+                        if ($isPercent == 1) {
+                            $peakSurcharge = round($baseRate * ($surchargeVal / 100), 2);
+                        } else {
+                            $peakSurcharge = $surchargeVal;
+                        }
                     }
                 }
             }
@@ -143,6 +150,8 @@ class BookingController extends Controller
             // Inject attributes
             $vehicle->setAttribute('eligible', $eligible);
             $vehicle->setAttribute('ineligible_reason', $ineligibleReason);
+            $vehicle->setAttribute('vehicle_base_rate', $flatRate);
+            $vehicle->setAttribute('destination_rate', $destinationRate);
             $vehicle->setAttribute('base_rate', $baseRate);
             $vehicle->setAttribute('luggage_surcharge', $luggageSurcharge);
             $vehicle->setAttribute('passenger_surcharge', $passengerSurcharge);
@@ -165,10 +174,11 @@ class BookingController extends Controller
      */
     public function checkout(Request $request)
     {
+        $allowedCities = PricingRate::allowedDestinationNames();
         $search = $request->validate([
             'vehicle' => 'required|string',
             'pickup' => 'required|string',
-            'dropoff' => 'nullable|string',
+            'dropoff' => ['nullable', 'required_if:service_type,airport', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
             'duration' => 'nullable|integer',
             'date' => 'required|date',
             'time' => 'required|string',
@@ -192,10 +202,11 @@ class BookingController extends Controller
      */
     public function passenger(Request $request)
     {
+        $allowedCities = PricingRate::allowedDestinationNames();
         $validated = $request->validate([
             'vehicle' => 'required|string',
             'pickup' => 'required|string',
-            'dropoff' => 'nullable|string',
+            'dropoff' => ['nullable', 'required_if:service_type,airport', 'string', \Illuminate\Validation\Rule::in($allowedCities)],
             'duration' => 'nullable|integer',
             'date' => 'required|date',
             'time' => 'required|string',
@@ -261,9 +272,9 @@ class BookingController extends Controller
         // Get existing trips or instantiate with default trip
         $trips = session()->get('trips', [
             [
-                'id' => '#DEN-8821',
+                'id' => '#CMR-8821',
                 'pickup' => 'DEN Airport (Terminal West)',
-                'dropoff' => 'The Brown Palace Hotel',
+                'dropoff' => 'Vail',
                 'date' => '2026-10-24',
                 'time' => '14:30',
                 'vehicle' => 'Executive SUV (Cadillac Escalade)'
@@ -271,7 +282,7 @@ class BookingController extends Controller
         ]);
 
         // Generate unique ride ID
-        $newId = '#DEN-' . rand(1000, 9999);
+        $newId = '#CMR-' . rand(1000, 9999);
 
         // Add new trip to array
         $trips[] = [
@@ -335,7 +346,7 @@ class BookingController extends Controller
                 // 1. Admin notification → all admin-role users
                 $adminEmails = \App\Models\User::role('admin')->pluck('email')->unique();
                 if ($adminEmails->isEmpty()) {
-                    $adminEmails = collect(['admin@denverlimocars.com']);
+                    $adminEmails = collect(['admin@coloradomountainresorts.com']);
                 }
                 foreach ($adminEmails as $adminEmail) {
                     Mail::to($adminEmail)->send(new AdminBookingNotification($savedBooking));
@@ -411,9 +422,9 @@ class BookingController extends Controller
         if (is_null($trips)) {
             $trips = [
                 [
-                    'id' => '#DEN-8821',
+                    'id' => '#CMR-8821',
                     'pickup' => 'DEN Airport (Terminal West)',
-                    'dropoff' => 'The Brown Palace Hotel',
+                    'dropoff' => 'Vail',
                     'date' => '2026-10-24',
                     'time' => '14:30',
                     'vehicle' => 'Executive SUV (Cadillac Escalade)'

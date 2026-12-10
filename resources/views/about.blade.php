@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'About Us | Denver Limo Cars')
+@section('title', 'About | DenverLimo Car Services LLC')
 
 @section('content')
 <!-- Hero Section -->
 <header class="relative w-full h-[500px] flex items-center justify-center overflow-hidden border-b border-outline/10">
-    <img alt="Denver Limo Cars Hero" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC"/>
+    <img alt="Colorado Mountain & Resorts Trips Hero" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC"/>
     <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
     <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto translate-y-4">
-        <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">The Denver Limo Cars Story</p>
+        <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">DenverLimo Car Services LLC</p>
         <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background max-w-4xl mx-auto leading-tight">
-            Excellence in Motion.
+            Private Chauffeur Service for Denver, Aspen &amp; the Colorado Mountains.
         </h1>
     </div>
 </header>
@@ -29,9 +29,13 @@
                 <div class="w-8 h-[1px] bg-primary"></div>
                 <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Est. 2014</span>
             </div>
-            <h2 class="font-headline-lg text-headline-lg text-on-background">Our Heritage</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">For over a decade, Denver Limo Cars has redefined luxury transportation in the heart of Colorado. Born from a vision of uncompromising quality, we have meticulously grown from a boutique car service into Denver's premier executive transport provider.</p>
-            <p class="font-body-md text-body-md text-on-surface-variant">We understand that we don't just move people; we curate seamless transitions. Whether navigating rugged mountain passes to Aspen or gliding through bustling city avenues, our legacy is built on unyielding punctuality, absolute discretion, and a profound commitment to our clients' serenity.</p>
+            <h2 class="font-headline-lg text-headline-lg text-on-background">Our Story</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">DenverLimo Car Services LLC is a Colorado luxury transportation company serving Denver, Aspen, Snowmass and the mountain resorts. We provide private chauffeurs by the hour, by the day and by the ski week, and flat-rate transfers from Denver to the resorts.</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Our standard vehicle is the luxury SUV &mdash; room for skis, boots and luggage in all winter conditions &mdash; with executive sedan, Mercedes S-Class and Sprinter van options for couples, VIP arrivals and groups.</p>
+            <div class="p-4 rounded border border-primary/30 bg-surface-container">
+                <p class="font-label-sm text-xs text-primary uppercase tracking-widest mb-1">Service Area</p>
+                <p class="text-sm text-on-surface-variant">Denver &bull; Aspen &bull; Snowmass &bull; Vail &bull; Beaver Creek &bull; Avon &bull; Breckenridge &bull; Winter Park &bull; Resorts within 120 miles of Denver &bull; ASE and Denver airports.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -49,7 +53,7 @@
                     Our Fleet
                 </h3>
                 <p class="font-body-md text-body-md text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">An impeccable collection of late-model luxury vehicles, meticulously maintained to ensure flawless performance. From elegant executive sedans to spacious commanding SUVs, our fleet represents the absolute pinnacle of modern automotive comfort.</p>
-                <a href="/fleet" class="inline-block mt-4 text-primary hover:text-primary-fixed font-semibold transition-colors duration-300">View Fleet details &rarr;</a>
+                <a href="{{ url('/fleet') }}" class="inline-block mt-4 text-primary hover:text-primary-fixed font-semibold transition-colors duration-300">View Fleet details &rarr;</a>
             </div>
         </div>
         <!-- Chauffeurs Card -->
@@ -62,7 +66,7 @@
                     Our Chauffeurs
                 </h3>
                 <p class="font-body-md text-body-md text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">More than mere drivers, they are dedicated concierges of the road. Vetted for supreme safety, trained in advanced defensive driving, and possessing profound local expertise, our professionals guarantee a journey that is as secure as it is serene.</p>
-                <a href="/contact" class="inline-block mt-4 text-primary hover:text-primary-fixed font-semibold transition-colors duration-300">Speak with our Concierge &rarr;</a>
+                <a href="{{ url('/contact') }}" class="inline-block mt-4 text-primary hover:text-primary-fixed font-semibold transition-colors duration-300">Speak with our Concierge &rarr;</a>
             </div>
         </div>
     </div>
@@ -73,9 +77,9 @@
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
     <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center max-w-4xl relative z-10 font-body-md">
         <span class="material-symbols-outlined text-primary mb-unit-lg text-[48px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
-        <h2 class="font-headline-lg text-headline-lg text-on-background mb-unit-lg">Commitment to Excellence</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-xl max-w-3xl mx-auto">At Denver Limo Cars, good is never enough. We hold ourselves to the most rigorous quality standards in the industry. Reliability is merely our baseline; perfection is our daily pursuit. Every ride, every route, every interaction is a testament to our dedication to delivering an unparalleled luxury experience.</p>
-        <a href="/contact" class="inline-block bg-primary text-on-primary px-10 py-4 font-label-lg text-label-lg hover:bg-primary-fixed transition-colors duration-300">
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-unit-lg">Commitment to Mountain Excellence</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-xl max-w-3xl mx-auto">At Colorado Mountain &amp; Resorts Trips, every alpine transfer is held to the highest safety and hospitality standards. From Vail and Aspen to Winter Park, Breckenridge, Beaver Creek, and Avon, we turn every mountain drive into part of your vacation.</p>
+        <a href="{{ url('/contact') }}" class="inline-block bg-primary text-on-primary px-10 py-4 font-label-lg text-label-lg hover:bg-primary-fixed transition-colors duration-300">
             Experience the Difference
         </a>
     </div>

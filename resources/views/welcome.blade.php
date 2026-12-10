@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Elevate Your Colorado Journey | Denver Limo Cars')
+@section('title', 'DenverLimo Car Services LLC | Private Chauffeur in Aspen & Denver Mountain Transfers')
 
 @section('content')
 
@@ -9,7 +9,7 @@
      ============================================================ --}}
 <style>
 /* ---- Widget grids ---- */
-.widget-row1 { display:grid; grid-template-columns:2fr 1.1fr 120px 120px; gap:10px; margin-bottom:10px; align-items:end; }
+.widget-row1 { display:grid; grid-template-columns:1.55fr 1.55fr 115px 115px; gap:10px; margin-bottom:10px; align-items:start; }
 .widget-row2 { display:grid; grid-template-columns:185px 1fr 1.1fr; gap:10px; align-items:end; }
 
 /* ---- Hero ---- */
@@ -63,15 +63,22 @@
 
     {{-- Hero content --}}
     <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-16 flex items-center hero-inner">
-        <div class="hero-text">
+        <div class="hero-text" style="max-width:600px;">
+            <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Denver &bull; Aspen &bull; Colorado Mountains &bull; Winter 2026-27</p>
             <h1 class="font-serif font-bold leading-tight text-white"
-                style="font-size:clamp(2.6rem,6vw,4.2rem);font-family:'Playfair Display',serif;">
-                <span style="color:#c5a059;font-style:italic;">Elevate</span> Your<br>
-                <span style="color:#c5a059;">Colorado</span> Journey
+                style="font-size:clamp(2.2rem,5vw,3.6rem);font-family:'Playfair Display',serif;">
+                DenverLimo <span style="color:#c9a86a;">Car Services LLC</span>
             </h1>
-            <p class="mt-5 text-gray-300" style="font-size:1.05rem;max-width:380px;font-family:Montserrat,sans-serif;">
-                Experience premium transportation with professional chauffeurs.
+            <p class="mt-3 italic" style="color:#f5f0e6;font-size:1.15rem;font-family:'Playfair Display',serif;">
+                &ldquo;Wheels down at Aspen &mdash; fireside in ten minutes. One car, one chauffeur, all day.&rdquo;
             </p>
+            <p class="mt-4 text-gray-300" style="font-size:.98rem;max-width:520px;font-family:Montserrat,sans-serif;line-height:1.6;">
+                Private chauffeur service in Aspen and Snowmass, and flat-rate mountain transfers from Denver to Colorado&rsquo;s ski resorts. Flight-tracked airport pickups, ski-day chauffeurs, ski-week packages, weddings and events.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ url('/book') }}" style="padding:12px 26px;background:#c9a86a;color:#0d0d0f;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;text-decoration:none;">Book Now</a>
+                <a href="tel:+17206714118" style="padding:12px 26px;background:#0d0d0f;color:#f5f0e6;border:1px solid rgba(201,168,106,.5);font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;text-decoration:none;">Call +1-720-671-4118</a>
+            </div>
         </div>
     </div>
 
@@ -89,17 +96,17 @@
                 <button type="button" id="tab-airport"
                         onclick="setServiceMode('airport')"
                         style="padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#111;background:#fff;border:none;border-bottom:2px solid #c5a059;cursor:pointer;letter-spacing:.01em;">
-                    Airport Transfer
+                    Mountain Transfer
                 </button>
                 <button type="button" id="tab-hourly"
                         onclick="setServiceMode('hourly')"
                         style="padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#9ca3af;background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.01em;">
-                    Hourly Service
+                    Aspen Hourly
                 </button>
             </div>
 
             {{-- Form --}}
-            <form action="/search-results" method="GET" class="widget-form" style="padding:20px 24px 22px;">
+            <form action="{{ url('/search-results') }}" method="GET" class="widget-form" style="padding:20px 24px 22px;">
                 <input type="hidden" id="service_type" name="service_type" value="airport">
                 {{-- Distance hidden field — populated by JS before submit --}}
                 <input type="hidden" id="distance_miles" name="distance_miles" value="0">
@@ -113,30 +120,33 @@
                         <div style="position:relative;">
                             <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">my_location</span>
                             <input type="text" id="pickup" name="pickup" required
-                                   placeholder="Pickup Location"
+                                   placeholder="DEN Airport or Pickup Address"
                                    autocomplete="off"
-                                   value=""
-                                   style="width:100%;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
+                                   value="{{ request('pickup', '') }}"
+                                   style="width:100%;height:40px;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
                             <div id="pickup-suggestions" class="dv-suggestions d-none" role="listbox"></div>
                         </div>
                     </div>
 
-                    {{-- Drop-Off Location --}}
+                    {{-- Drop-Off Resort Destination (Restricted to 6 Colorado Resort Cities) --}}
                     <div id="dropoff-wrapper">
-                        <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Drop-Off Location</label>
+                        <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Resort Destination</label>
                         <div style="position:relative;">
-                            <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">location_on</span>
-                            <input type="text" id="dropoff" name="dropoff"
-                                   placeholder="Drop-Off Location"
-                                   autocomplete="off"
-                                   value=""
-                                   style="width:100%;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
-                            <div id="dropoff-suggestions" class="dv-suggestions d-none" role="listbox"></div>
-                        </div>
-                        {{-- Distance badge shown after both fields are filled --}}
-                        <div id="distance-badge" style="display:none;margin-top:5px;font-family:Montserrat,sans-serif;font-size:.72rem;color:#c5a059;font-weight:600;display:flex;align-items:center;gap:4px;">
-                            <span class="material-symbols-outlined" style="font-size:13px;">route</span>
-                            <span id="distance-text"></span>
+                            <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">landscape</span>
+                            <select id="dropoff" name="dropoff" required
+                                    style="width:100%;height:40px;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                <option value="" disabled {{ request('dropoff') ? '' : 'selected' }}>Select Resort City</option>
+                                @foreach($destinations as $city => $meta)
+                                    <option value="{{ $city }}"
+                                            data-miles="{{ $meta['miles'] }}"
+                                            data-rate="{{ $meta['rate'] }}"
+                                            data-time="{{ $meta['drive_time'] }}"
+                                            {{ request('dropoff') === $city ? 'selected' : '' }}>
+                                        {{ $city }} &mdash; ${{ number_format($meta['rate'], 0) }} each way
+                                    </option>
+                                @endforeach
+                            </select>
+                            <span class="material-symbols-outlined" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:15px;color:#9ca3af;pointer-events:none;">expand_more</span>
                         </div>
                     </div>
 
@@ -146,7 +156,7 @@
                         <div style="position:relative;">
                             <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">schedule</span>
                             <select id="duration" name="duration"
-                                    style="width:100%;padding:9px 32px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                    style="width:100%;height:40px;padding:9px 32px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
                                 <option value="" disabled selected>Select Duration</option>
                                 <option value="3">3 Hours</option>
                                 <option value="4">4 Hours</option>
@@ -165,7 +175,7 @@
                         <div style="position:relative;">
                             <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">luggage</span>
                             <select id="luggage" name="luggage"
-                                    style="width:100%;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                    style="width:100%;height:40px;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
                                 <option value="0">0 Bags</option>
                                 <option value="1">1 Bag</option>
                                 <option value="2" selected>2 Bags</option>
@@ -186,7 +196,7 @@
                         <div style="position:relative;">
                             <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">group</span>
                             <select id="passengers" name="passengers"
-                                    style="width:100%;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                    style="width:100%;height:40px;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
                                 <option value="1">1</option>
                                 <option value="2" selected>2</option>
                                 <option value="3">3</option>
@@ -201,6 +211,12 @@
                     </div>
                 </div>
 
+                {{-- Route & Resort Rate Summary Bar (shown below Row 1 so inputs never shift) --}}
+                <div id="distance-badge" style="display:none;margin-bottom:10px;padding:7px 12px;background:#fffbf2;border:1px solid rgba(197,160,89,0.35);border-radius:4px;font-family:Montserrat,sans-serif;font-size:.75rem;color:#9a7632;font-weight:600;align-items:center;gap:6px;">
+                    <span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">route</span>
+                    <span id="distance-text"></span>
+                </div>
+
                 {{-- Row 2: Date | Time | Reserve Now --}}
                 <div class="widget-row2">
 
@@ -210,8 +226,9 @@
                         <div style="position:relative;">
                             <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">calendar_month</span>
                             <input type="date" id="date" name="date" required
+                                   value="{{ request('date', '') }}"
                                    placeholder="Centre. Date"
-                                   style="width:100%;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#9ca3af;outline:none;box-sizing:border-box;">
+                                   style="width:100%;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
                         </div>
                     </div>
 
@@ -244,6 +261,118 @@
         </div>
     </div>
 </div>
+
+{{-- ============================================================
+     WHY DENVERLIMO (4 POINTS) + SERVICES PREVIEW + HOW IT WORKS
+     ============================================================ --}}
+<section class="bg-[#0d0d0f] py-20 border-b border-outline/10">
+    <div class="max-w-6xl mx-auto px-6 md:px-16">
+        <div class="text-center mb-12">
+            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Why DenverLimo</p>
+            <h2 class="font-bold text-white" style="font-size:2rem;font-family:'Playfair Display',serif;">Private Chauffeur &amp; Flat-Rate Mountain Service</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">All-In Aspen Rates</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Aspen chauffeur rates are quoted all-in &mdash; gratuity and tax included.</p>
+            </div>
+            <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Flat Mountain Prices</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">One flat price per trip from Denver, each way. Return at the same price.</p>
+            </div>
+            <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Built for Ski Trips</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Room for skis, boots and luggage, in all winter conditions. Car warmed, skis handled.</p>
+            </div>
+            <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Flight-Tracked Pickups</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">ASE &amp; Denver airport transfers for commercial and private jet arrivals, with name-sign welcome.</p>
+            </div>
+        </div>
+
+        {{-- Services Preview Strip --}}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+            <a href="{{ url('/aspen-rates') }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a]" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
+                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Aspen Private Chauffeur</p>
+                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">From $150/hr &bull; Day from $870</p>
+            </a>
+            <a href="{{ url('/mountain-transfers') }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a]" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
+                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Mountain Transfers from Denver</p>
+                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">From $500 each way</p>
+            </a>
+            <a href="{{ url('/aspen-rates') }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a]" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
+                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Ski-Week Chauffeur</p>
+                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">$7,500 / 7 Days &bull; ASE &amp; Events</p>
+            </a>
+        </div>
+
+        {{-- How It Works --}}
+        <div class="p-8 rounded-xl border" style="background:#151518;border-color:rgba(201,168,106,.3);">
+            <p class="text-xs font-bold uppercase tracking-widest mb-4 text-center" style="color:#c9a86a;font-family:Montserrat,sans-serif;">How It Works</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background:rgba(201,168,106,.15);color:#c9a86a;">1. Book</span>
+                    <p class="text-sm text-gray-300 mt-3" style="font-family:Montserrat,sans-serif;">Call, text, or use the booking form.</p>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background:rgba(201,168,106,.15);color:#c9a86a;">2. We Confirm</span>
+                    <p class="text-sm text-gray-300 mt-3" style="font-family:Montserrat,sans-serif;">Vehicle, chauffeur, pickup time, and flat price confirmed before your trip.</p>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background:rgba(201,168,106,.15);color:#c9a86a;">3. Ride</span>
+                    <p class="text-sm text-gray-300 mt-3" style="font-family:Montserrat,sans-serif;">Your chauffeur tracks your flight, waits with a name sign, and handles skis and luggage.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ============================================================
+     MOUNTAIN TRANSFERS FROM DENVER (FLAT RATES)
+     ============================================================ --}}
+<section class="bg-gray-50 py-20 border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-6 md:px-16">
+        <div class="text-center mb-12">
+            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c5a059;font-family:Montserrat,sans-serif;">Rate Card 2 &bull; Door to Door</p>
+            <h2 class="font-bold text-gray-900" style="font-size:2rem;font-family:'Playfair Display',serif;">Mountain Transfers from Denver</h2>
+            <p class="text-gray-500 text-sm mt-2 max-w-2xl mx-auto" style="font-family:Montserrat,sans-serif;">
+                Denver to the mountains, door to door &mdash; one flat price, each way. Return trips are the exact same rate.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($destinations as $city => $meta)
+            <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <h3 class="font-bold text-gray-900 text-lg" style="font-family:'Playfair Display',serif;">Denver to {{ $city }}</h3>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded" style="background:rgba(197,160,89,0.14);color:#9a7632;font-family:Montserrat,sans-serif;">
+                            Flat Rate
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-3" style="font-family:Montserrat,sans-serif;">{{ $meta['tagline'] }}</p>
+                    <div class="flex items-center gap-4 text-xs text-gray-600 mb-4" style="font-family:Montserrat,sans-serif;">
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">route</span> ~{{ $meta['miles'] }} mi</span>
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">sync_alt</span> Round trip ${{ number_format($meta['rate'] * 2, 0) }}</span>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-wider text-gray-400" style="font-family:Montserrat,sans-serif;">One Way / Return</span>
+                        <span class="text-lg font-bold text-gray-900" style="font-family:Montserrat,sans-serif;">${{ number_format($meta['rate'], 0) }}</span>
+                    </div>
+                    <button type="button" onclick="selectResortDestination('{{ $city }}')"
+                            class="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
+                            style="background:#c5a059;font-family:Montserrat,sans-serif;border:none;cursor:pointer;">
+                        Book {{ $city }}
+                    </button>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
 
 {{-- ============================================================
      OUR FLEET
@@ -292,9 +421,9 @@
                     <path d="M22 24l-4 6h20l-4-6" stroke="#c5a059" stroke-width="1.5" stroke-linecap="round"/>
                     <circle cx="28" cy="8" r="3" stroke="#c5a059" stroke-width="1.5"/>
                 </svg>
-                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Professional Chauffeurs</h3>
+                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Mountain-Certified Chauffeurs</h3>
                 <p class="text-gray-500 text-sm leading-relaxed" style="font-family:Montserrat,sans-serif;max-width:260px;">
-                    Rigorous vetting, ongoing safety training, and advanced driver monitoring ensure a secure, premium journey.
+                    Experienced I-70 and alpine pass specialists trained in winter mountain driving for a safe, serene resort transfer.
                 </p>
             </div>
 
@@ -304,9 +433,9 @@
                     <circle cx="28" cy="28" r="18" stroke="#c5a059" stroke-width="2"/>
                     <path d="M20 28l5.5 5.5L37 22" stroke="#c5a059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Reliable Service</h3>
+                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">All-Season 4WD Luxury Fleet</h3>
                 <p class="text-gray-500 text-sm leading-relaxed" style="font-family:Montserrat,sans-serif;max-width:260px;">
-                    Real-time tracking, guaranteed arrival times, and meticulous vehicle maintenance ensure absolute dependability.
+                    Winter-equipped SUVs and Sprinter vans with generous cargo space for skis, snowboards, and resort luggage.
                 </p>
             </div>
 
@@ -318,11 +447,25 @@
                     <circle cx="38" cy="38" r="7" fill="white" stroke="#c5a059" stroke-width="1.5"/>
                     <path d="M35 38l2 2 4-4" stroke="#c5a059" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Effortless Booking</h3>
+                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Transparent Resort Pricing</h3>
                 <p class="text-gray-500 text-sm leading-relaxed" style="font-family:Montserrat,sans-serif;max-width:260px;">
-                    Streamlined search, transparent receipts, and dynamic traveler dashboards make scheduling effortless.
+                    City-specific flat resort rates for Vail, Aspen, Winter Park, Breckenridge, Beaver Creek, and Avon with instant confirmation.
                 </p>
             </div>
+        </div>
+    </div>
+</section>
+
+{{-- ============================================================
+     PEAK SEASON BOOKING BANNER
+     ============================================================ --}}
+<section class="py-14 px-6 md:px-16 text-center" style="background:#0d0d0f;border-top:1px solid rgba(201,168,106,.25);">
+    <div class="max-w-4xl mx-auto space-y-4">
+        <p class="text-xl md:text-2xl text-white font-bold" style="font-family:'Playfair Display',serif;">
+            &ldquo;Christmas &ndash; New Year and Presidents&rsquo; Week sell out first &mdash; please book early.&rdquo;
+        </p>
+        <div>
+            <a href="{{ url('/book') }}" class="inline-block px-8 py-3 rounded text-xs font-bold uppercase tracking-widest" style="background:#c9a86a;color:#0d0d0f;font-family:Montserrat,sans-serif;text-decoration:none;">Book Now</a>
         </div>
     </div>
 </section>
@@ -408,8 +551,9 @@ $(document).ready(function () {
             document.getElementById('tab-hourly').style.cssText  = 'padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#9ca3af;background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.01em;';
             dropoffWrap.style.display  = '';
             durationWrap.style.display = 'none';
-            if (pickupInput)  pickupInput.placeholder = 'Pickup Location';
-            if (dropoffInput) { dropoffInput.required = true; dropoffInput.placeholder = 'Drop-Off Location'; }
+            if (pickupInput)  pickupInput.placeholder = 'DEN Airport or Pickup Address';
+            if (dropoffInput) { dropoffInput.required = true; }
+            updateResortDestination();
         } else {
             svcInput.value = 'hourly';
             document.getElementById('tab-hourly').style.cssText  = 'padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#111;background:#fff;border:none;border-bottom:2px solid #c5a059;cursor:pointer;letter-spacing:.01em;';
@@ -423,28 +567,11 @@ $(document).ready(function () {
         }
     };
 
-    /* ================================================================
-       PHOTON (Komoot/OSM) — POI Autocomplete
-       ✅ Free, no API key — finds airports, hotels, addresses, venues
-       ✅ Returns lat/lon per result → distance computed instantly
-       ================================================================ */
-
-    // Stored coords from the last-selected suggestion for each field
-    const coords = { '#pickup': null, '#dropoff': null };
-
+    /* ---- Resort Destination Select Helper ---- */
     const $distanceInput = $('#distance_miles');
     const $distanceBadge = $('#distance-badge');
     const $distanceText  = $('#distance-text');
-
-    function haversineDistance(lat1, lon1, lat2, lon2) {
-        const R    = 3958.8;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a    = Math.sin(dLat/2) * Math.sin(dLat/2)
-                   + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180)
-                   * Math.sin(dLon/2) * Math.sin(dLon/2);
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    }
+    const $dropoffSelect = $('#dropoff');
 
     function clearDistance() {
         $distanceInput.val(0);
@@ -452,16 +579,39 @@ $(document).ready(function () {
         $distanceText.text('');
     }
 
-    /** Called after a suggestion is selected — uses stored coords, no extra API call. */
-    function tryComputeDistance() {
-        const from = coords['#pickup'];
-        const to   = coords['#dropoff'];
-        if (!from || !to) { clearDistance(); return; }
-        const roadMiles = haversineDistance(from.lat, from.lon, to.lat, to.lon) * 1.15;
-        $distanceInput.val(roadMiles.toFixed(2));
-        $distanceText.text('~' + roadMiles.toFixed(1) + ' miles drive');
-        $distanceBadge.show();
+    function updateResortDestination() {
+        const $opt = $dropoffSelect.find('option:selected');
+        const miles = parseFloat($opt.data('miles'));
+        const time  = $opt.data('time');
+        const rate  = parseFloat($opt.data('rate'));
+        if (!isNaN(miles) && miles > 0) {
+            $distanceInput.val(miles);
+            $distanceText.text('~' + miles + ' mi • ' + time + ' • $' + rate + ' flat each way');
+            $distanceBadge.css('display', 'flex');
+        } else {
+            clearDistance();
+        }
     }
+
+    $dropoffSelect.on('change', updateResortDestination);
+    updateResortDestination();
+
+    window.selectResortDestination = function(cityName) {
+        setServiceMode('airport');
+        $dropoffSelect.val(cityName).trigger('change');
+        const widget = document.querySelector('.widget-wrap');
+        if (widget) {
+            widget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        setTimeout(function() {
+            const pickupEl = document.getElementById('pickup');
+            if (pickupEl && !pickupEl.value) pickupEl.focus();
+        }, 450);
+    };
+
+    /* ================================================================
+       PHOTON (Komoot/OSM) — Pickup Location Autocomplete
+       ================================================================ */
 
     /** Map Photon OSM type to a Material icon + label for the dropdown row. */
     function placeIcon(feature) {
@@ -501,8 +651,6 @@ $(document).ready(function () {
         $input.on('input', function () {
             const term = $(this).val().trim();
             clearTimeout(searchTimeout);
-            coords[inputId] = null; // coords are stale when user types again
-            clearDistance();
 
             if (term.length < 2) {
                 $box.removeClass('show').addClass('d-none').html('');
@@ -566,8 +714,6 @@ $(document).ready(function () {
             if (!text) return;
             $input.val(text);
             $box.removeClass('show').addClass('d-none').html('');
-            coords[inputId] = { lat, lon };
-            tryComputeDistance();
         });
 
         // Block form submit on Enter while dropdown is visible
@@ -602,8 +748,6 @@ $(document).ready(function () {
                     const lon  = parseFloat($active.data('lon'));
                     $input.val(text);
                     $box.removeClass('show').addClass('d-none').html('');
-                    coords[inputId] = { lat, lon };
-                    tryComputeDistance();
                 }
             } else if (e.key === 'Escape') {
                 $box.removeClass('show').addClass('d-none').html('');
@@ -619,7 +763,6 @@ $(document).ready(function () {
     }
 
     setupLocationSearch('#pickup',  '#pickup-suggestions');
-    setupLocationSearch('#dropoff', '#dropoff-suggestions');
 
 });
 </script>

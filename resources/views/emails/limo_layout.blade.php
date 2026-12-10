@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Denver Limo Cars' }}</title>
+    <title>{{ $title ?? 'Colorado Mountain & Resorts Trips' }}</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Georgia', 'Times New Roman', serif; background-color: #0d0d0d; color: #c9a84c; }
@@ -38,17 +38,17 @@
     <div class="wrapper">
         <div class="main">
             <div class="header">
-                <div class="header-wordmark">Denver Limo Cars</div>
-                <div class="header-tagline">Premium Chauffeured Transportation · Colorado</div>
+                <div class="header-wordmark">Colorado Mountain &amp; Resorts Trips</div>
+                <div class="header-tagline">Luxury Alpine Transportation · Vail · Aspen · Breckenridge</div>
             </div>
             <div class="content">
                 @yield('content')
             </div>
             <div class="footer">
                 <p>
-                    &copy; {{ date('Y') }} Denver Limo Cars. All rights reserved.<br>
-                    Denver International Airport &amp; Greater Colorado Area<br>
-                    <a href="mailto:hello@denverlimocars.com">hello@denverlimocars.com</a>
+                    &copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips. All rights reserved.<br>
+                    Vail · Aspen · Winter Park · Breckenridge · Beaver Creek · Avon<br>
+                    <a href="mailto:info@coloradomountainresorts.com">info@coloradomountainresorts.com</a>
                 </p>
             </div>
         </div>

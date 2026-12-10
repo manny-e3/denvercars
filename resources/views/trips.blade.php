@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Trip Management | Denver Limo Cars')
+@section('title', 'Trip Management | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-unit-xl grid grid-cols-1 md:grid-cols-12 gap-gutter">
@@ -115,7 +115,7 @@
                                 Modify
                             </button>
                             <!-- Cancel Form -->
-                            <form action="/trips/cancel/{{ $index }}" method="POST" class="flex-1 md:flex-none">
+                            <form action="{{ url('/trips/cancel/' . $index) }}" method="POST" class="flex-1 md:flex-none">
                                 @csrf
                                 <button type="submit" onclick="return confirm('Are you sure you want to cancel this booking?')" class="w-full font-label-lg text-label-lg border border-outline/50 text-on-surface py-3 px-6 rounded-md hover:bg-surface-variant transition-colors text-center">
                                     Cancel
@@ -126,7 +126,7 @@
                 @empty
                     <div class="bg-surface p-unit-lg rounded-xl border border-outline/20 text-center">
                         <p class="font-body-lg text-body-lg text-on-surface-variant">No upcoming reservations found.</p>
-                        <a href="/" class="inline-block mt-4 bg-primary text-on-primary px-6 py-2 rounded font-label-lg text-label-lg">Book a Ride</a>
+                        <a href="{{ url('/') }}" class="inline-block mt-4 bg-primary text-on-primary px-6 py-2 rounded font-label-lg text-label-lg">Book a Ride</a>
                     </div>
                 @endforelse
             </div>

@@ -5,7 +5,7 @@
     Dear {{ $name }},
 </p>
 <p style="font-size:15px; margin-bottom:28px; line-height:1.8;">
-    Thank you for contacting <strong style="color:#c9a84c">Denver Limo Cars</strong>. We have received your message and our concierge team is currently reviewing your inquiry.
+    Thank you for contacting <strong style="color:#c9a84c">Colorado Mountain &amp; Resorts Trips</strong>. We have received your message and our concierge team is currently reviewing your inquiry.
 </p>
 
 <div class="alert-banner">
@@ -24,6 +24,6 @@
 <hr style="border:none; border-top:1px solid #1e1e1e; margin:28px 0;">
 <p style="font-size:13px; color:#888; text-align:center; line-height:1.8;">
     Questions or updates?<br>
-    Reply to this email or contact us at <a href="mailto:hello@denverlimocars.com" style="color:#c9a84c; text-decoration:none;">hello@denverlimocars.com</a>.
+    Reply to this email or contact us at <a href="mailto:info@coloradomountainresorts.com" style="color:#c9a84c; text-decoration:none;">info@coloradomountainresorts.com</a>.
 </p>
 @endsection

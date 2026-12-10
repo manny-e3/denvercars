@@ -19,7 +19,7 @@
                 <div class="nk-sidebar-element nk-sidebar-head">
                     <div class="nk-sidebar-brand">
                         <a href="{{ route('admin.dashboard') }}" class="logo-link nk-sidebar-logo">
-                            <span class="text-white font-bold" style="font-size:1.25rem; font-family: serif;">Denver Limo Cars</span>
+                            <span class="text-white font-bold" style="font-size:1.1rem; font-family: serif;">Colorado Mountain &amp; Resorts</span>
                         </a>
                     </div>
                 </div>
@@ -144,7 +144,7 @@
                         <div class="nk-header-wrap">
                             <div class="nk-header-brand d-xl-none">
                                 <a href="{{ route('admin.dashboard') }}" class="logo-link">
-                                    <span class="font-bold text-lg">Denver Limo Cars</span>
+                                    <span class="font-bold text-lg">Colorado Mountain &amp; Resorts</span>
                                 </a>
                             </div>
                             <div class="nk-header-tools">
@@ -177,7 +177,7 @@
                 <div class="nk-footer">
                     <div class="container-fluid">
                         <div class="nk-footer-wrap">
-                            <div class="nk-footer-copyright"> &copy; {{ date('Y') }} Denver Limo Cars.</div>
+                            <div class="nk-footer-copyright"> &copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips.</div>
                         </div>
                     </div>
                 </div>

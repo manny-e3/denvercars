@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Luxury Fleet Details | Denver Limo Cars')
+@section('title', 'Luxury Mountain Fleet | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <!-- Hero Section -->
@@ -10,8 +10,8 @@
         <div class="absolute inset-0 image-overlay"></div>
     </div>
     <div class="relative z-10 text-center px-margin-mobile">
-        <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Our Selection</span>
-        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mt-4 tracking-tight">The Denver Limo Cars Fleet</h1>
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">All-Season Mountain Selection</span>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mt-4 tracking-tight">Colorado Mountain &amp; Resorts Fleet</h1>
     </div>
 </section>
 
@@ -69,7 +69,7 @@
                     <p class="font-label-sm text-label-sm text-on-surface-variant">Rates starting at</p>
                     <p class="font-headline-md text-headline-md text-primary font-bold">${{ number_format($vehicle->hourly_rate) }} <span class="text-sm font-normal text-on-surface-variant">/ hr</span></p>
                 </div>
-                <a href="/?pickup=DEN+Airport&dropoff=The+Brown+Palace+Hotel&passengers={{ $vehicle->passengers }}&luggage={{ $vehicle->luggage }}" class="bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded hover:bg-primary-fixed transition-colors shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
+                <a href="{{ url('/') }}?pickup=DEN+Airport&dropoff=Vail&passengers={{ $vehicle->passengers }}&luggage={{ $vehicle->luggage }}" class="bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded hover:bg-primary-fixed transition-colors shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
                     Reserve Now
                 </a>
             </div>

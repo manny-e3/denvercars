@@ -109,6 +109,16 @@ class PricingRatesTransportationSeeder extends Seeder
             ],
         ];
 
+        // Colorado Mountain & Resort Destination Rates
+        foreach (\App\Models\PricingRate::resortDestinations() as $city => $meta) {
+            $rates[] = [
+                'key' => $meta['key'],
+                'label' => $city . ' Resort Destination Rate ($)',
+                'value' => $meta['rate'],
+                'category' => 'destinations',
+            ];
+        }
+
         // Clear existing editorial/publishing rates to avoid confusion
         DB::table('pricing_rates')->whereIn('category', ['general', 'editorial', 'design', 'printing'])->delete();
 

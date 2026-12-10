@@ -7,7 +7,7 @@
     Dear {{ $booking->customer->first_name }},
 </p>
 <p style="font-size:15px; margin-bottom:28px; line-height:1.8;">
-    Thank you for choosing <strong style="color:#c9a84c">Denver Limo Cars</strong>. Your reservation has been received and is now being processed. Below are the full details of your upcoming journey.
+    Thank you for choosing <strong style="color:#c9a84c">Colorado Mountain &amp; Resorts Trips</strong>. Your reservation has been received and is now being processed. Below are the full details of your upcoming mountain trip.
 </p>
 
 {{-- Reference & Status --}}
@@ -138,7 +138,7 @@
 <hr style="border:none; border-top:1px solid #1e1e1e; margin:28px 0;">
 <p style="font-size:13px; color:#888; text-align:center; line-height:1.8;">
     Questions about your reservation?<br>
-    Contact us at <a href="mailto:hello@denverlimocars.com" style="color:#c9a84c; text-decoration:none;">hello@denverlimocars.com</a><br>
+    Contact us at <a href="mailto:info@coloradomountainresorts.com" style="color:#c9a84c; text-decoration:none;">info@coloradomountainresorts.com</a><br>
     or call us anytime — we're available 24/7.
 </p>
 

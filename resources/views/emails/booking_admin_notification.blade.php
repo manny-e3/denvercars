@@ -10,7 +10,7 @@
 {{-- Greeting --}}
 <p style="font-size:15px; margin-bottom:24px;">
     Hello Admin,<br><br>
-    A new booking has been submitted on <strong style="color:#c9a84c">Denver Limo Cars</strong>. Full reservation details are listed below.
+    A new booking has been submitted on <strong style="color:#c9a84c">Colorado Mountain &amp; Resorts Trips</strong>. Full reservation details are listed below.
 </p>
 
 {{-- Reference & Status --}}

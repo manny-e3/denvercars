@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us & FAQ | Denver Limo Cars')
+@section('title', 'Contact Us & FAQ | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <!-- Hero Section -->
@@ -13,7 +13,7 @@
             We're At Your Service.
         </h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-            Experience unparalleled luxury and precision. Reach out to coordinate your next journey.
+            Luxury alpine transportation to Vail, Aspen, Winter Park, Breckenridge, Beaver Creek, and Avon. Reach out to coordinate your resort trip.
         </p>
     </div>
 </section>
@@ -31,7 +31,7 @@
         <!-- Left Column: Contact Form -->
         <div class="bg-surface-container-low p-unit-lg rounded-DEFAULT border border-outline/10 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.4)]">
             <h2 class="font-headline-md text-headline-md text-primary mb-8">Send an Inquiry</h2>
-            <form action="/contact/submit" method="POST" class="space-y-6">
+            <form action="{{ url('/contact/submit') }}" method="POST" class="space-y-6">
                 @csrf
                 <div>
                     <label class="sr-only" for="name">Full Name</label>
@@ -76,7 +76,7 @@
                     <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">mail</span>
                     <div>
                         <h3 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1">Inquiries</h3>
-                        <p class="font-body-md text-body-md text-on-surface">info@denvercars.com</p>
+                        <p class="font-body-md text-body-md text-on-surface">info@coloradomountainresorts.com</p>
                     </div>
                 </div>
             </div>

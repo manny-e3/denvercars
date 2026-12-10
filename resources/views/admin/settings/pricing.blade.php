@@ -53,6 +53,8 @@
                                                         <em class="icon ni ni-plus-circle-fill mr-1"></em> Extra Capacity Surcharges
                                                     @elseif($category === 'peak_hour')
                                                         <em class="icon ni ni-alarm-alt-fill mr-1"></em> Peak-Hour Rules
+                                                    @elseif($category === 'destinations')
+                                                        <em class="icon ni ni-map-pin-fill mr-1"></em> Colorado Resort Destination Rates
                                                     @else
                                                         {{ str_replace('_', ' ', $category) }} Rules
                                                     @endif

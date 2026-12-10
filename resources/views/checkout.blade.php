@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Secure Checkout | Denver Limo Cars')
+@section('title', 'Secure Checkout | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
@@ -21,7 +21,7 @@
         
         <!-- Left: Forms -->
         <div class="lg:col-span-8 space-y-8">
-            <form action="/checkout/passenger" method="POST" class="space-y-8">
+            <form action="{{ url('/checkout/passenger') }}" method="POST" class="space-y-8">
                 @csrf
                 
                 <!-- Hidden fields to pass booking criteria -->

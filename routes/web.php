@@ -126,9 +126,25 @@ Route::get('/services', function () {
     return view('services');
 });
 
+Route::get('/aspen-rates', function () {
+    return view('aspen-rates');
+});
+
+Route::get('/mountain-transfers', function () {
+    $destinations = \App\Models\PricingRate::getResortDestinationsWithRates();
+    return view('mountain-transfers', compact('destinations'));
+});
+
 Route::get('/about', function () {
     return view('about');
 });
+
+Route::get('/faq', function () {
+    return view('faq');
+});
+
+Route::get('/book', [ContactController::class, 'book'])->name('book.show');
+Route::post('/book/submit', [ContactController::class, 'submitBook'])->name('book.submit');
 
 Route::get('/fleet', function () {
     $vehicles = \App\Models\Vehicle::where('status', 'Active')->get();

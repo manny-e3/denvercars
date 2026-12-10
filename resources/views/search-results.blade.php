@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Available Vehicles | Denver Limo Cars')
+@section('title', 'Available Vehicles | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
@@ -38,7 +38,7 @@
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">luggage</span> {{ $search['luggage'] }} bag(s)</p>
             </div>
         </div>
-        <a href="/?pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}" class="border border-primary text-primary px-5 py-3 rounded-md hover:bg-surface-variant text-label-lg font-label-lg transition-colors whitespace-nowrap">
+        <a href="{{ url('/') }}?pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}" class="border border-primary text-primary px-5 py-3 rounded-md hover:bg-surface-variant text-label-lg font-label-lg transition-colors whitespace-nowrap">
             Modify Search
         </a>
     </div>
@@ -87,7 +87,12 @@
                         <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Estimated Total Fare</p>
                         <p class="font-headline-lg text-headline-lg text-primary font-bold">${{ number_format($vehicle['total_fare'], 2) }}</p>
                         <div class="font-body-sm text-body-sm text-on-surface-variant opacity-60 space-y-0.5 mt-1">
-                            <p>${{ number_format($vehicle['base_rate'], 2) }} base fare</p>
+                            @if($search['service_type'] === 'airport' && isset($vehicle['destination_rate']) && $vehicle['destination_rate'] > 0)
+                                <p class="text-primary/90 font-medium">${{ number_format($vehicle['destination_rate'], 2) }} flat one-way ({{ $search['dropoff'] }})</p>
+                                <p>Return at the same rate</p>
+                            @else
+                                <p>${{ number_format($vehicle['base_rate'], 2) }} base fare</p>
+                            @endif
                             @if($vehicle['luggage_surcharge'] > 0)
                                 <p>+${{ number_format($vehicle['luggage_surcharge'], 2) }} luggage ({{ max(0, (int)($search['luggage'] ?? 0) - 2) }} extra bag{{ max(0, (int)($search['luggage'] ?? 0) - 2) > 1 ? 's' : '' }})</p>
                             @endif
@@ -97,13 +102,15 @@
                             @if(isset($vehicle['peak_surcharge']) && $vehicle['peak_surcharge'] > 0)
                                 <p class="text-primary font-medium">+${{ number_format($vehicle['peak_surcharge'], 2) }} peak surcharge</p>
                             @endif
-                            <p>+${{ number_format($vehicle['gate_fee'], 2) }} gate fee</p>
+                            @if(($vehicle['gate_fee'] ?? 0) > 0)
+                                <p>+${{ number_format($vehicle['gate_fee'], 2) }} gate fee</p>
+                            @endif
                         </div>
                     </div>
 
                     @if($vehicle['eligible'])
                         @php $shownCount++; @endphp
-                        <a href="/checkout?vehicle={{ $vehicle['key'] }}&pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}&service_type={{ $search['service_type'] }}&duration={{ $search['duration'] ?? '' }}&distance_miles={{ $search['distance_miles'] ?? 0 }}&total={{ $vehicle['total_fare'] }}" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 px-6 rounded-md hover:bg-primary-fixed transition-all duration-300 text-center shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
+                        <a href="{{ url('/checkout') }}?vehicle={{ $vehicle['key'] }}&pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}&service_type={{ $search['service_type'] }}&duration={{ $search['duration'] ?? '' }}&distance_miles={{ $search['distance_miles'] ?? 0 }}&total={{ $vehicle['total_fare'] }}" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 px-6 rounded-md hover:bg-primary-fixed transition-all duration-300 text-center shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
                             Select &amp; Continue
                         </a>
                     @else
@@ -120,7 +127,7 @@
                 <span class="material-symbols-outlined text-primary text-6xl">warning</span>
                 <h2 class="font-headline-lg text-headline-lg text-white">No Vehicles Match Your Requirements</h2>
                 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">No vehicle in our fleet can accommodate {{ $search['passengers'] }} passenger(s) with {{ $search['luggage'] }} bag(s). Please reduce your counts or contact us to arrange custom transportation.</p>
-                <a href="/" class="inline-block bg-primary text-on-primary px-8 py-3 rounded text-label-lg font-label-lg">Modify Booking Details</a>
+                <a href="{{ url('/') }}" class="inline-block bg-primary text-on-primary px-8 py-3 rounded text-label-lg font-label-lg">Modify Booking Details</a>
             </div>
         @endif
     </div>

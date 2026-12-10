@@ -1,231 +1,138 @@
 @extends('layouts.app')
 
-@section('title', 'Our Services | Denver Limo Cars')
+@section('title', 'Services & Fleet | DenverLimo Car Services LLC')
 
 @section('content')
 <!-- Hero Section -->
-<section class="relative h-[450px] min-h-[400px] w-full flex items-center justify-center">
+<section class="relative h-[380px] min-h-[340px] w-full flex items-center justify-center border-b border-outline/10">
     <div class="absolute inset-0 z-0">
-        <img alt="Chauffeur opening car door" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJhwzBg-WczzW0abEPVE-barK5nJ6FD-EBK2SmbpO85B3at13HzRuJ4nJaUJFzzW523KR7Pafqg6I5UJ4A4TwHowTy9bw2lJAovFAIqimDo4gidHHay7lKjNYwh6Zme7S7zqKJhJZE2Rmffmr3A-fo2nb5aG7muYFvKXbkubwHR_AH_wwcKLoy1FmenzmO4qsjimnNEzF9IEch3IDpSDLGvFxNw3v5HQsR3v_uLZkehSjfyROhi6SBnGIEflQ0mX9HworMsC6fpThZ"/>
-        <div class="absolute inset-0 image-overlay"></div>
+        <img alt="DenverLimo Services & Fleet" class="w-full h-full object-cover opacity-35" src="{{ asset('images/hero.png') }}"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f] via-[#0d0d0f]/70 to-black/50"></div>
     </div>
     <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-unit-lg tracking-tight">Our Premium Services</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Impeccable timing, unmatched comfort, and absolute discretion for every journey.</p>
+        <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3">DenverLimo Car Services LLC</p>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-4 tracking-tight">Services &amp; Fleet</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Winter-equipped luxury SUVs, executive sedans, and Sprinter vans for Aspen private chauffeur service and flat-rate Denver mountain transfers.</p>
     </div>
 </section>
 
-<!-- Services Grid - Bento Style -->
-<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-        
-        <!-- Airport Transfers (Large Feature) -->
-        <div class="md:col-span-12 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col md:flex-row h-auto md:h-[500px]">
-            <div class="md:w-1/2 relative h-[300px] md:h-full overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtCUbxB6cFUyNwNpTxJaKGlY7LQPMbsfYMIFa4BiW8-2IoHxGKjZBbacVzpSkNuTfAx_VaYeSGeYSLLtBB0qmkda1_EcFwMSce7D5FM6YSNAMbutl71LQPUZIx6fcYJ2GGwTDMPIAxXyOTETpgxTFc8jad3QfTBr78NLKk7ZPn3JK_yNtNCwfmwWh7IT-Iu2_iucjIvIyfeBM2ju3YvSA15A5z7SIY-7D0g_ySs1I3lWkMXEPTgJ3SpefDqs4BPDhQ0LGa4h7f6V_F" alt="Private jet on tarmac"/>
-                <div class="absolute inset-0 bg-black/30"></div>
+<!-- The Fleet — One Photo Per SUV -->
+<section class="py-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="mb-10">
+        <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">The Fleet &mdash; One Photo Per SUV</p>
+        <h2 class="font-headline-lg text-headline-lg text-white">Winter-Ready Luxury Vehicles</h2>
+    </div>
+
+    @php
+        $fleetVehicles = \App\Models\Vehicle::where('status', 'Active')->get();
+    @endphp
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        @foreach($fleetVehicles as $v)
+        <div class="rounded-lg overflow-hidden bg-surface-container border border-outline/20 flex flex-col">
+            <div class="h-44 overflow-hidden">
+                <img src="{{ $v->image }}" alt="{{ $v->name }}" class="w-full h-full object-cover">
             </div>
-            <div class="md:w-1/2 p-unit-xl flex flex-col justify-center bg-surface-container relative z-10">
-                <h2 class="font-headline-lg text-headline-lg text-primary mb-unit-sm">Airport Transfers</h2>
-                <h3 class="font-label-lg text-label-lg text-on-surface-variant mb-unit-md uppercase tracking-wider">DIA &amp; Private Terminals</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg">
-                    Seamless transitions from air to ground. Our chauffeurs track your flight in real-time, ensuring we are waiting curbside or at the private terminal exactly when you need us. Experience stress-free departures and arrivals with our white-glove luggage service.
-                </p>
+            <div class="p-4 flex-grow flex flex-col justify-between">
                 <div>
-                    <a href="/?service=airport" class="inline-block bg-primary-container text-on-primary-container font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-primary-fixed-dim transition-colors duration-300">
-                        Book Transfer
-                    </a>
+                    <h3 class="font-headline-md text-lg text-white font-bold">{{ $v->name }}</h3>
+                    <p class="text-xs text-primary uppercase tracking-wider mt-1">{{ $v->class }} &bull; ${{ number_format($v->hourly_rate, 0) }}/hr</p>
+                    <p class="text-xs text-on-surface-variant mt-2">{{ $v->description }}</p>
+                    <p class="text-[11px] text-on-surface-variant/75 mt-2">{{ $v->passengers }} passengers &bull; {{ $v->luggage }} bags</p>
                 </div>
+                <a href="{{ url('/book') }}?vehicle={{ urlencode($v->name) }}" class="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-primary hover:text-primary-fixed">Reserve Vehicle &rarr;</a>
             </div>
         </div>
-        
-     
-        
-        <!-- Special Events (Wide Feature) -->
-        <div class="md:col-span-12 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 h-auto md:h-[400px]">
-            <div class="absolute inset-0 z-0">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"  src="{{ asset('assets/img/weddingytan.jpg') }}" alt="Wedding Transportation"/>
-                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/30"></div>
-            </div>
-            <div class="relative z-10 p-unit-xl flex flex-col justify-center h-full w-full md:w-2/3">
-                <h2 class="font-headline-lg text-headline-lg text-primary mb-unit-sm">Wedding Transportation</h2>
-                <h3 class="font-label-lg text-label-lg text-on-surface-variant mb-unit-md uppercase tracking-wider"> Luxury &amp; Guest Shuttles</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg max-w-xl">
-                    Your wedding day is one of the most important days of your life, and we want to help make it perfect. We offer a range of wedding transportation services, including limousines and luxury vehicles for the bride and groom, as well as shuttle buses for your guests.
+        @endforeach
+    </div>
+
+    <!-- Our Fleet — Aspen Hourly Rates Table -->
+    <div class="mb-16">
+        <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Our Fleet &mdash; Aspen Hourly Rates</p>
+        <h2 class="font-headline-lg text-headline-lg text-white mb-6">Aspen Chauffeur Hourly Schedule</h2>
+
+        <div class="overflow-x-auto rounded-lg border border-outline/20 bg-surface-container">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-black text-primary text-xs uppercase tracking-wider">
+                        <th class="p-4 border-b border-outline/20">Vehicle</th>
+                        <th class="p-4 border-b border-outline/20">Hourly</th>
+                        <th class="p-4 border-b border-outline/20">Minimum</th>
+                        <th class="p-4 border-b border-outline/20">Full Day &mdash; 8 Hours</th>
+                        <th class="p-4 border-b border-outline/20">Best For</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm text-on-surface divide-y divide-outline/10">
+                    <tr>
+                        <td class="p-4 font-semibold text-white">Luxury SUV &mdash; Escalade / Suburban</td>
+                        <td class="p-4 font-bold text-primary">$150</td>
+                        <td class="p-4">3 hours</td>
+                        <td class="p-4 font-bold">$1,200</td>
+                        <td class="p-4 text-on-surface-variant">The Aspen standard: skis, boots, luggage, all winter conditions</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-white">Executive Sedan</td>
+                        <td class="p-4 font-bold text-primary">$120</td>
+                        <td class="p-4">3 hours</td>
+                        <td class="p-4 font-bold">$950</td>
+                        <td class="p-4 text-on-surface-variant">Airport runs, business, couples</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-white">Mercedes S-Class</td>
+                        <td class="p-4 font-bold text-primary">$230</td>
+                        <td class="p-4">3 hours</td>
+                        <td class="p-4">On request</td>
+                        <td class="p-4 text-on-surface-variant">Special occasions, VIP arrivals</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-white">Sprinter Van &mdash; groups</td>
+                        <td class="p-4 font-bold text-primary">$240</td>
+                        <td class="p-4">3 hours</td>
+                        <td class="p-4">On request</td>
+                        <td class="p-4 text-on-surface-variant">Groups, weddings, event shuttles</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-3">Rates quoted all-in &mdash; gratuity and tax included.</p>
+    </div>
+
+    <!-- Signature Services -->
+    <div>
+        <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Signature Services</p>
+        <h2 class="font-headline-lg text-headline-lg text-white mb-8">Tailored Mountain &amp; Resort Travel</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-lg bg-surface-container border border-outline/20 space-y-3">
+                <h3 class="font-headline-md text-xl text-primary font-bold">ASE Airport Transfers</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                    Commercial and private jet arrivals at Aspen / Pitkin County Airport (ASE) &mdash; flight-tracked, name-sign welcome, car warmed, skis handled. ASE is about 10 minutes from downtown Aspen.
                 </p>
-                <div>
-                    <a href="/contact?subject=event" class="inline-block bg-primary-container text-on-primary-container font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-primary-fixed-dim transition-colors duration-300">
-                        Plan Your Event
-                    </a>
-                </div>
+            </div>
+            <div class="p-6 rounded-lg bg-surface-container border border-outline/20 space-y-3">
+                <h3 class="font-headline-md text-xl text-primary font-bold">Ski-Week Chauffeur</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                    One car and the same chauffeur stay with your family for the entire trip. See our <a href="{{ url('/aspen-rates') }}" class="text-primary underline">$7,500 Ski-Week package</a> on the Aspen Rates page.
+                </p>
+            </div>
+            <div class="p-6 rounded-lg bg-surface-container border border-outline/20 space-y-3">
+                <h3 class="font-headline-md text-xl text-primary font-bold">Weddings &amp; Events</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                    Guest shuttles and late-night returns for weddings and events in Aspen, Snowmass and Denver.
+                </p>
+            </div>
+            <div class="p-6 rounded-lg bg-surface-container border border-outline/20 space-y-3">
+                <h3 class="font-headline-md text-xl text-primary font-bold">Denver &mdash; Aspen &amp; Nightlife</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                    Denver to Aspen runs, plus nightlife and dining safe rides. Late-night service after 11pm is billed at 1.5x the hourly rate.
+                </p>
             </div>
         </div>
 
-
-
-           <!-- Corporate Accounts (Standard Card) -->
-        <div class="md:col-span-6 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[600px]">
-            <div class="relative h-[250px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"  src="{{ asset('assets/img/skip.jpg') }}" alt="Ski Resort and Mountain Trips">
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Ski Resort & Mountain Trips</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Vail, Aspen & Breckenridge</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                  Whether you're headed to Vail, Aspen, or Breckenridge, we offer comfortable and luxurious transportation that will make your trip unforgettable.
-                </p>
-                <div>
-                    <a href="/contact?subject=corporate" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Learn More
-                    </a>
-                </div>
-            </div>
+        <div class="mt-10 flex flex-wrap gap-4">
+            <a href="{{ url('/aspen-rates') }}" class="bg-primary text-on-primary font-label-lg px-6 py-3 rounded font-bold uppercase tracking-wider text-xs">View Aspen Rates</a>
+            <a href="{{ url('/mountain-transfers') }}" class="border border-primary text-primary font-label-lg px-6 py-3 rounded font-bold uppercase tracking-wider text-xs hover:bg-surface-variant">View Mountain Transfers</a>
         </div>
-        
-        <!-- Hourly Directed (Standard Card) -->
-        <div class="md:col-span-6 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[600px]">
-            <div class="relative h-[250px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/Concerts.jpg') }}" alt="Concerts and Red Rocks"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Concerts &amp; Red Rocks</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Red Rocks Amphitheatre is one of the most iconic concert venues in the world</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    Red Rocks Amphitheatre is one of the most iconic concert venues in the world, and our limousine service can take you there in style. We offer transportation to and from concerts and other events at Red Rocks, ensuring you arrive in comfort and style.
-                </p>
-                <div>
-                    <a href="/?service=hourly" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Reserve Hourly
-                    </a>
-                </div>
-            </div>
-        </div>
-
-       
-        <!-- Additional Services Row - 3 per row -->
-
-        <!-- Ski Resort and Mountain Trips -->
-        <!-- <div class="md:col-span-4 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[520px]">
-            <div class="relative h-[220px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/skip.jpg') }}" alt="Ski Resort and Mountain Trips"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Ski Resort &amp; Mountain Trips</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Vail, Aspen &amp; Breckenridge</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    Colorado is home to some of the best ski resorts and mountain destinations in the world, and our limousine service can take you there in style. Whether you're headed to Vail, Aspen, or Breckenridge, we offer comfortable and luxurious transportation that will make your trip unforgettable.
-                </p>
-                <div>
-                    <a href="/?service=ski" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Book Mountain Trip
-                    </a>
-                </div>
-            </div>
-        </div> -->
-
-        <!-- Wedding Transportation -->
-        <!-- <div class="md:col-span-4 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[520px]">
-            <div class="relative h-[220px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/weddingytan.jpg') }}" alt="Wedding Transportation"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Wedding Transportation</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Luxury &amp; Guest Shuttles</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    Your wedding day is one of the most important days of your life, and we want to help make it perfect. We offer a range of wedding transportation services, including limousines and luxury vehicles for the bride and groom, as well as shuttle buses for your guests.
-                </p>
-                <div>
-                    <a href="/contact?subject=wedding" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Plan Your Wedding
-                    </a>
-                </div>
-            </div>
-        </div> -->
-
-        <!-- Executive Transportation -->
-        <!-- <div class="md:col-span-4 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[520px]">
-            <div class="relative h-[220px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/Executive_tran1.jpg') }}" alt="Executive Transportation"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Executive Transportation</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Business Class &amp; VIP</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    Our executive transportation service is perfect for business travelers who demand the best. We offer luxury vehicles and experienced drivers who will get you to your destination on time and in style.
-                </p>
-                <div>
-                    <a href="/?service=executive" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Book Executive Ride
-                    </a>
-                </div>
-            </div>
-        </div> -->
-
-        <!-- Concerts and Red Rocks -->
-        <!-- <div class="md:col-span-4 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[520px]">
-            <div class="relative h-[220px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/Concerts.jpg') }}" alt="Concerts and Red Rocks"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Concerts &amp; Red Rocks</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Events &amp; Entertainment</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    Red Rocks Amphitheatre is one of the most iconic concert venues in the world, and our limousine service can take you there in style. We offer transportation to and from concerts and other events at Red Rocks, ensuring you arrive in comfort and style.
-                </p>
-                <div>
-                    <a href="/?service=concert" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Book Concert Ride
-                    </a>
-                </div>
-            </div>
-        </div> -->
-
-        <!-- School Students Pickup and Drop-off -->
-        <!-- <div class="md:col-span-4 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[520px]">
-            <div class="relative h-[220px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/Students.jpg') }}" alt="School Students Pickup and Drop-off"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Student Pickup &amp; Drop-off</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Safe &amp; Reliable School Transport</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    We understand the importance of safety and reliability when it comes to transporting students. That's why we offer a range of transportation services for schools, including pickup and drop-off services for students of all ages.
-                </p>
-                <div>
-                    <a href="/contact?subject=school" class="inline-block border border-primary text-primary font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-surface-variant transition-colors duration-300">
-                        Enquire Now
-                    </a>
-                </div>
-            </div>
-        </div> -->
-
-        <!-- Hourly Bookings -->
-        <!-- <div class="md:col-span-4 relative group rounded-lg overflow-hidden bg-surface-container border border-outline/10 flex flex-col h-auto md:h-[520px]">
-            <div class="relative h-[220px] overflow-hidden">
-                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ asset('assets/img/dsl_banner.jpg') }}" alt="Hourly Bookings"/>
-                <div class="absolute inset-0 bg-black/40"></div>
-            </div>
-            <div class="p-unit-lg flex flex-col flex-grow bg-surface-container">
-                <h2 class="font-headline-md text-headline-md text-primary mb-unit-sm">Hourly Bookings</h2>
-                <h3 class="font-label-sm text-label-sm text-on-surface-variant mb-unit-md uppercase tracking-widest">Flexible By The Hour</h3>
-                <p class="font-body-md text-body-md text-on-surface mb-unit-lg flex-grow">
-                    Whether you need transportation for a few hours or an entire day, our hourly booking service is perfect for your needs. We offer flexible and affordable transportation options, allowing you to customize your itinerary and make the most of your time in Denver.
-                </p>
-                <div>
-                    <a href="/?service=hourly" class="inline-block bg-primary-container text-on-primary-container font-label-lg text-label-lg px-unit-lg py-unit-sm rounded hover:bg-primary-fixed-dim transition-colors duration-300">
-                        Reserve Hourly
-                    </a>
-                </div>
-            </div>
-        </div> -->
-
     </div>
 </section>
 @endsection

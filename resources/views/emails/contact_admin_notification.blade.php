@@ -30,6 +30,6 @@
 </div>
 
 <div style="text-align:center; margin-top:32px;">
-    <a href="mailto:{{ $email }}?subject=Re:%20Denver%20Limo%20Cars%20Inquiry" class="btn">Reply Directly</a>
+    <a href="mailto:{{ $email }}?subject=Re:%20Colorado%20Mountain%20%26%20Resorts%20Trips%20Inquiry" class="btn">Reply Directly</a>
 </div>
 @endsection

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Booking Confirmation | Denver Limo Cars')
+@section('title', 'Booking Confirmation | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
@@ -66,7 +66,7 @@
             </div>
 
             <!-- 2. Payment Gateway Selection Form -->
-            <form action="/checkout/store" method="POST" class="space-y-8">
+            <form action="{{ url('/checkout/store') }}" method="POST" class="space-y-8">
                 @csrf
                 
                 <div class="bg-surface-container p-6 rounded-xl border border-outline/15 shadow-md space-y-6">
@@ -304,7 +304,7 @@
 
             <!-- Actions -->
             <div class="w-full flex flex-col gap-3 pt-1">
-                <a href="/" class="w-full bg-primary text-on-primary font-label-lg py-3 rounded-md hover:bg-primary-fixed transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(197,160,89,0.35)]">
+                <a href="{{ url('/') }}" class="w-full bg-primary text-on-primary font-label-lg py-3 rounded-md hover:bg-primary-fixed transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(197,160,89,0.35)]">
                     <span class="material-symbols-outlined text-[18px]">home</span>
                     Back to Homepage
                 </a>
@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ── Offline AJAX interception ──────────────────────────────
     if (!IS_OFFLINE) return;
 
-    const form = document.querySelector('form[action="/checkout/store"]');
+    const form = document.querySelector('form[action$="/checkout/store"]');
     if (!form) return;
 
     form.addEventListener('submit', async function (e) {
