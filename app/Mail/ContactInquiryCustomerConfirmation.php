@@ -10,7 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class ContactInquiryCustomerConfirmation extends Mailable
+class ContactInquiryCustomerConfirmation extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
