@@ -140,11 +140,11 @@
     <nav style="background:rgba(0,0,0,.92);position:fixed;top:0;width:100%;z-index:50;border-bottom:1px solid rgba(197,160,89,.12);">
         <div class="flex justify-between items-center px-6 md:px-16 max-w-6xl mx-auto" style="height:68px;">
             
-            <!-- Brand Logo (COLORADO MOUNTAIN / & RESORTS TRIPS) -->
+            <!-- Brand Logo (DENVER LIMO / CARS) -->
             <a href="{{ url('/') }}" class="flex flex-col items-center leading-none text-center" style="text-decoration:none;">
-                <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:#c9a86a;letter-spacing:.14em;text-transform:uppercase;">COLORADO MOUNTAIN</span>
-                <div style="width:170px;height:1px;background:#c9a86a;margin:3px 0;"></div>
-                <span style="font-family:Montserrat,sans-serif;font-size:.55rem;color:#f5f0e6;text-transform:uppercase;letter-spacing:.26em;font-weight:600;">&amp; RESORTS TRIPS</span>
+                <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:#c9a86a;letter-spacing:.14em;text-transform:uppercase;">DENVER LIMO</span>
+                <div style="width:130px;height:1px;background:#c9a86a;margin:3px 0;"></div>
+                <span style="font-family:Montserrat,sans-serif;font-size:.55rem;color:#f5f0e6;text-transform:uppercase;letter-spacing:.26em;font-weight:600;">CARS</span>
             </a>
 
             <!-- Desktop Nav -->
