@@ -15,14 +15,6 @@ class User extends Authenticatable
     use HasFactory, Notifiable, HasRoles;
 
     /**
-     * Send the password reset email through the queue.
-     */
-    public function sendPasswordResetNotification($token): void
-    {
-        $this->notify(new \App\Notifications\QueuedResetPassword($token));
-    }
-
-    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
