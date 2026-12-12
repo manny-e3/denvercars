@@ -1,0 +1,24 @@
+/* Brand overrides for the admin / auth screens: match the public website (black + gold). */
+:root { --brand-gold: #c5a059; --brand-black: #131313; }
+
+/* Sidebar */
+.nk-sidebar.is-dark { background: var(--brand-black); border-right-color: #2a2a2a; }
+.is-dark .nk-sidebar-head { border-color: #2a2a2a; }
+.nk-sidebar.is-dark .nk-sidebar-logo span { color: var(--brand-gold) !important; letter-spacing: .02em; }
+.nk-sidebar.is-dark .overline-title,
+.nk-sidebar.is-dark .nk-menu-heading .overline-title { color: #8a7a5c !important; }
+.nk-sidebar.is-dark .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link .nk-menu-icon,
+.nk-sidebar.is-dark .nk-menu-toggle:after { color: #bdb6a8; }
+.nk-sidebar.is-dark .nk-menu-link:hover,
+.nk-sidebar.is-dark .nk-menu-link:hover .nk-menu-icon,
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link .nk-menu-icon,
+.nk-sidebar.is-dark .nk-menu-item.current-page > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-item.current-page > .nk-menu-link .nk-menu-icon { color: var(--brand-gold); }
+
+/* Header: thin gold line under it, like the website nav */
+.nk-header.is-light { border-bottom: 1px solid rgba(197,160,89,.35); }
+
+/* Page background: warm off-white instead of blue-grey */
+.nk-body.bg-lighter { background-color: #f6f4ef !important; }

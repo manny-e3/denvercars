@@ -7,6 +7,7 @@
     <title>@yield('title', 'Admin Dashboard') | The Curated Archive</title>
     <link rel="stylesheet" href="{{ asset('assets/css/dashlite.css') }}">
     <link id="skin-default" rel="stylesheet" href="{{ asset('assets/css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
@@ -76,18 +77,6 @@
                                      <a href="{{ route('admin.customers.index') }}" class="nk-menu-link">
                                          <span class="nk-menu-icon"><em class="icon ni ni-users-fill"></em></span>
                                          <span class="nk-menu-text">Customers</span>
-                                     </a>
-                                 </li>
-                                 <li class="nk-menu-item">
-                                     <a href="{{ route('admin.drivers.index') }}" class="nk-menu-link">
-                                         <span class="nk-menu-icon"><em class="icon ni ni-user-check"></em></span>
-                                         <span class="nk-menu-text">Driver Profiles</span>
-                                     </a>
-                                 </li>
-                                 <li class="nk-menu-item">
-                                     <a href="{{ route('admin.reports.revenue') }}" class="nk-menu-link">
-                                         <span class="nk-menu-icon"><em class="icon ni ni-bar-chart"></em></span>
-                                         <span class="nk-menu-text">Revenue Reports</span>
                                      </a>
                                  </li>
                                  <li class="nk-menu-heading">

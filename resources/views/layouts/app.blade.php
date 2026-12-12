@@ -197,7 +197,7 @@
                     </li>
                     <li class="flex items-center gap-3">
                         <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">mail</span>
-                        <a href="mailto:info@denvercars.com" class="hover:text-primary transition-colors">info@denvercars.com</a>
+                        <a href="mailto:booking@denverlimocars.com" class="hover:text-primary transition-colors">booking@denverlimocars.com</a>
                     </li>
                     <li class="flex items-center gap-3">
                         <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">location_on</span>

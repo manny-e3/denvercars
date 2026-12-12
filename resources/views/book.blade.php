@@ -8,7 +8,7 @@
         <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Colorado Mountain &amp; Resorts Trips</p>
         <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-3">Book a Resort Trip</h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-            Call or text <a href="tel:+17206714118" class="text-primary font-semibold">+1-720-671-4118</a> &bull; Email <a href="mailto:info@denvercars.com" class="text-primary font-semibold">info@denvercars.com</a> &bull; Available 24/7 by reservation.
+            Call or text <a href="tel:+17206714118" class="text-primary font-semibold">+1-720-671-4118</a> &bull; Email <a href="mailto:booking@denverlimocars.com" class="text-primary font-semibold">booking@denverlimocars.com</a> &bull; Available 24/7 by reservation.
         </p>
     </div>
 
@@ -157,7 +157,7 @@
                 <h2 class="font-headline-md text-xl text-primary font-bold">Direct Concierge</h2>
                 <p class="text-sm text-on-surface-variant">Call or text us directly for immediate confirmation of your resort trip.</p>
                 <a href="tel:+17206714118" class="block w-full text-center bg-primary text-on-primary py-3 rounded font-bold text-xs uppercase tracking-wider">Call +1-720-671-4118</a>
-                <a href="mailto:info@denvercars.com" class="block w-full text-center border border-primary text-primary py-3 rounded font-bold text-xs uppercase tracking-wider">info@denvercars.com</a>
+                <a href="mailto:booking@denverlimocars.com" class="block w-full text-center border border-primary text-primary py-3 rounded font-bold text-xs uppercase tracking-wider">booking@denverlimocars.com</a>
             </div>
             <div class="p-6 rounded-xl bg-surface-container border border-outline/20 space-y-3">
                 <h3 class="font-label-sm text-xs text-primary uppercase tracking-widest font-bold">Resort Prices &mdash; Each Way</h3>
