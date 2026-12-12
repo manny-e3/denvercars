@@ -308,5 +308,46 @@
             }
         }
     </script>
+
+    {{-- Forms marked data-lock-submit: once they submit, lock the button and show a spinner
+         so a double click can't send the request twice. Optional data-loading-text sets the label. --}}
+    <script>
+    (function () {
+        // Bubble-phase listener on document: runs after the form's own submit handlers,
+        // so a form whose script cancels the submit (AJAX, validation) is left alone.
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (!form.matches || !form.matches('form[data-lock-submit]')) return;
+            if (form.dataset.submitting === '1') { e.preventDefault(); return; }  // Enter pressed again
+            if (e.defaultPrevented) return;
+
+            form.dataset.submitting = '1';
+            var btn = form.querySelector('button[type="submit"]');
+            if (!btn) return;
+            btn.dataset.originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
+            btn.style.opacity = '.75';
+            btn.style.cursor = 'not-allowed';
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" style="font-size:20px" aria-hidden="true">progress_activity</span> '
+                + (form.dataset.loadingText || 'Please wait…');
+        });
+
+        // Back button restores the page from cache with the spinner still showing: unlock it.
+        window.addEventListener('pageshow', function () {
+            document.querySelectorAll('form[data-lock-submit]').forEach(function (form) {
+                delete form.dataset.submitting;
+                var btn = form.querySelector('button[type="submit"]');
+                if (btn && btn.dataset.originalHtml) {
+                    btn.innerHTML = btn.dataset.originalHtml;
+                    btn.disabled = false;
+                    btn.removeAttribute('aria-busy');
+                    btn.style.opacity = '';
+                    btn.style.cursor = '';
+                }
+            });
+        });
+    })();
+    </script>
 </body>
 </html>

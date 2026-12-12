@@ -25,6 +25,9 @@
     .widget-row1 > :nth-child(4) { grid-column: span 1; }  /* Luggage + Passengers share row */
     .widget-row2 { grid-template-columns:1fr 1fr; }
     .widget-row2 > :last-child  { grid-column: 1 / -1; }  /* Reserve Now full-width */
+    .btn-spinner { width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;display:inline-block;animation:btn-spin .7s linear infinite; }
+    @keyframes btn-spin { to { transform:rotate(360deg); } }
+    #resort-search-btn:disabled { cursor:not-allowed;opacity:.75 !important; }
     .widget-wrap { margin-top:-60px; }
     .hero-inner  { padding-bottom:100px; }
 }
@@ -101,7 +104,7 @@
             </div>
 
             {{-- Form --}}
-            <form action="{{ url('/search-results') }}" method="GET" class="widget-form" style="padding:20px 24px 22px;">
+            <form id="resort-search-form" action="{{ url('/search-results') }}" method="GET" class="widget-form" style="padding:20px 24px 22px;">
                 <input type="hidden" id="service_type" name="service_type" value="airport">
                 {{-- Distance hidden field — populated by JS before submit --}}
                 <input type="hidden" id="distance_miles" name="distance_miles" value="0">
@@ -224,10 +227,13 @@
 
                     {{-- Reserve Now --}}
                     <div>
-                        <button type="submit" class="widget-btn"
+                        <button type="submit" class="widget-btn" id="resort-search-btn"
                                 style="width:100%;height:100%;padding:10px 20px;background:linear-gradient(to right,#c8a45e,#d9b870);color:#fff;font-family:Montserrat,sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;border:none;border-radius:3px;cursor:pointer;transition:opacity .2s;white-space:nowrap;"
                                 onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">
-                            Reserve Now
+                            <span class="btn-label">Reserve Now</span>
+                            <span class="btn-loading" style="display:none;align-items:center;justify-content:center;gap:10px;">
+                                <span class="btn-spinner" aria-hidden="true"></span> Searching…
+                            </span>
                         </button>
                     </div>
                 </div>
@@ -503,6 +509,31 @@
 </style>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+// Reserve Now: lock the button and show a spinner once the form is submitting,
+// so a double click can't fire two searches.
+(function () {
+    var form = document.getElementById('resort-search-form');
+    var btn  = document.getElementById('resort-search-btn');
+    if (!form || !btn) return;
+
+    function setLoading(on) {
+        btn.disabled = on;
+        btn.setAttribute('aria-busy', on ? 'true' : 'false');
+        btn.querySelector('.btn-label').style.display   = on ? 'none' : '';
+        btn.querySelector('.btn-loading').style.display = on ? 'inline-flex' : 'none';
+    }
+
+    // Fires only after the browser's required-field checks pass.
+    form.addEventListener('submit', function (e) {
+        if (btn.disabled) { e.preventDefault(); return; }
+        setLoading(true);
+    });
+
+    // Coming back with the browser's Back button restores the page from cache: unlock it.
+    window.addEventListener('pageshow', function () { setLoading(false); });
+})();
+</script>
 
 <script>
 $(document).ready(function () {

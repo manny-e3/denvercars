@@ -66,9 +66,13 @@
             </div>
 
             <!-- 2. Payment Gateway Selection Form -->
-            <form action="{{ url('/checkout/store') }}" method="POST" class="space-y-8">
+            <form action="{{ url('/checkout/store') }}" method="POST" class="space-y-8" data-lock-submit data-loading-text="Booking your reservation…">
                 @csrf
                 
+                @if($gateways->isEmpty())
+                    {{-- No payment gateway active: booking is confirmed now, payment arranged by the team. --}}
+                    <input type="hidden" name="payment_method" value="none">
+                @else
                 <div class="bg-surface-container p-6 rounded-xl border border-outline/15 shadow-md space-y-6">
                     <div class="flex justify-between items-center">
                         <h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
@@ -79,16 +83,6 @@
                     </div>
 
                     <!-- Gateway Tabs / Radios -->
-                    @if($gateways->isEmpty())
-                        <div class="p-5 rounded-xl bg-surface border border-outline/10 space-y-4">
-                            <div class="flex items-center gap-2 text-primary">
-                                <span class="material-symbols-outlined">info</span>
-                                <span class="font-semibold text-sm uppercase tracking-wider">Offline Booking Confirmation</span>
-                            </div>
-                            <p class="text-body-sm text-on-surface-variant/80">No payment gateways are currently active. You can confirm your booking reservation now. Our admin team will contact you to coordinate payment details.</p>
-                            <input type="hidden" name="payment_method" value="none">
-                        </div>
-                    @else
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             @foreach($gateways as $gateway)
                                 <label class="relative flex flex-col p-4 rounded-xl border cursor-pointer transition-all duration-300 bg-surface/50 hover:bg-surface select-none {{ $loop->first ? 'border-primary shadow-[0_0_15px_rgba(197,160,89,0.15)]' : 'border-outline/15' }}" id="gateway-label-{{ $gateway->slug }}">
@@ -152,8 +146,8 @@
                                 @endif
                             </div>
                         @endforeach
-                    @endif
                 </div>
+                @endif
 
                 <!-- Secure Confirmation Submit Button -->
                 <div class="pt-4 flex flex-col items-center gap-3">
@@ -288,9 +282,9 @@
                     <span class="material-symbols-outlined text-[18px]">home</span>
                     Back to Homepage
                 </a>
-                <button type="button" onclick="document.getElementById('offline-success-modal').classList.add('hidden')" class="text-on-surface-variant/60 text-body-sm hover:text-white transition-colors">
+                {{-- <button type="button" onclick="document.getElementById('offline-success-modal').classList.add('hidden')" class="text-on-surface-variant/60 text-body-sm hover:text-white transition-colors">
                     Stay on this page
-                </button>
+                </button> --}}
             </div>
         </div>
     </div>

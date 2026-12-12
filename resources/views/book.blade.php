@@ -31,7 +31,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Booking Form -->
         <div class="lg:col-span-8 bg-surface-container p-6 md:p-8 rounded-xl border border-outline/20">
-            <form action="{{ url('/book/submit') }}" method="POST" class="space-y-6">
+            <form action="{{ url('/book/submit') }}" method="POST" class="space-y-6" data-lock-submit data-loading-text="Sending request…">
                 @csrf
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">

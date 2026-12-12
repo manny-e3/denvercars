@@ -21,7 +21,7 @@
         
         <!-- Left: Forms -->
         <div class="lg:col-span-8 space-y-8">
-            <form action="{{ url('/checkout/passenger') }}" method="POST" class="space-y-8">
+            <form action="{{ url('/checkout/passenger') }}" method="POST" class="space-y-8" data-lock-submit data-loading-text="Please wait…">
                 @csrf
                 
                 <!-- Hidden fields to pass booking criteria -->
@@ -90,7 +90,7 @@
                 <!-- Proceed to Confirmation -->
                 <div class="pt-4 flex flex-col items-center gap-3">
                     <button type="submit" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 rounded-md hover:bg-primary-fixed transition-all duration-300 shadow-[0_4px_20px_rgba(197,160,89,0.4)] flex items-center justify-center gap-2">
-                        <span>Proceed to Confirmation &amp; Payment</span>
+                        <span>Proceed to Confirmation</span>
                         <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
                     </button>
                     <p class="font-body-sm text-body-sm text-on-surface-variant opacity-60 text-center flex items-center gap-1.5">
