@@ -3,6 +3,27 @@
 @section('title', 'Available Vehicles | Colorado Mountain & Resorts Trips')
 
 @section('content')
+@php
+    // Trip fields carried to checkout / back to the search form (never the price: the server recomputes it)
+    $isAspen = $search['service_type'] === 'hourly';
+    $tripParams = array_filter([
+        'service_type' => $search['service_type'],
+        'pickup'       => $search['pickup'],
+        'pickup_lat'   => $search['pickup_lat'] ?? null,
+        'pickup_lon'   => $search['pickup_lon'] ?? null,
+        'dropoff'      => $isAspen ? null : $search['dropoff'],
+        'dropoff_resort' => $search['dropoff_resort'] ?? null,
+        'trip_type'    => $search['trip_type'] ?? null,
+        'return_date'  => $search['return_date'] ?? null,
+        'return_time'  => $search['return_time'] ?? null,
+        'package'      => $search['package'] ?? null,
+        'hours'        => ($search['package'] ?? null) === 'hourly' ? $search['hours'] : null,
+        'date'         => $search['date'],
+        'time'         => $search['time'],
+        'passengers'   => $search['passengers'],
+        'luggage'      => $search['luggage'],
+    ], fn ($v) => $v !== null && $v !== '');
+@endphp
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
     
     <!-- Progress Indicator -->
@@ -25,18 +46,24 @@
             </h1>
             <div class="flex flex-wrap gap-x-6 gap-y-1 text-on-surface-variant text-body-md font-body-md">
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">my_location</span> <span class="font-medium text-on-surface">Pickup:</span> {{ $search['pickup'] }}</p>
+                @if($isAspen)
+                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">schedule</span> <span class="font-medium text-on-surface">Aspen Chauffeur:</span> {{ $search['quote']['label'] }}</p>
+                @endif
                 @if($search['service_type'] === 'airport')
-                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">location_on</span> <span class="font-medium text-on-surface">Dropoff:</span> {{ $search['dropoff'] }}</p>
+                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">location_on</span> <span class="font-medium text-on-surface">Dropoff:</span> {{ $search['dropoff'] }}{{ !empty($search['dropoff_resort']) ? ': ' . $search['dropoff_resort'] : '' }}</p>
                     @if(!empty($search['distance_miles']) && $search['distance_miles'] > 0)
                         <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">route</span> <span class="font-medium text-on-surface">Distance:</span> ~{{ number_format($search['distance_miles'], 1) }} miles</p>
                     @endif
                 @endif
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">calendar_month</span> {{ \Carbon\Carbon::parse($search['date'])->format('M d, Y') }} at {{ $search['time'] }}</p>
+                @if(($search['trip_type'] ?? '') === 'round_trip')
+                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">event_repeat</span> <span class="font-medium text-on-surface">Return:</span> {{ \Carbon\Carbon::parse($search['return_date'])->format('M d, Y') }} at {{ $search['return_time'] }}</p>
+                @endif
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">group</span> {{ $search['passengers'] }} passenger(s)</p>
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">luggage</span> {{ $search['luggage'] }} bag(s)</p>
             </div>
         </div>
-        <a href="{{ url('/') }}?pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}" class="border border-primary text-primary px-5 py-3 rounded-md hover:bg-surface-variant text-label-lg font-label-lg transition-colors whitespace-nowrap">
+        <a href="{{ url('/') }}?{{ http_build_query($tripParams) }}#book" class="border border-primary text-primary px-5 py-3 rounded-md hover:bg-surface-variant text-label-lg font-label-lg transition-colors whitespace-nowrap">
             Modify Search
         </a>
     </div>
@@ -82,30 +109,20 @@
                         <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Estimated Total Fare</p>
                         <p class="font-headline-lg text-headline-lg text-primary font-bold">${{ number_format($vehicle['total_fare'], 2) }}</p>
                         <div class="font-body-sm text-body-sm text-on-surface-variant opacity-60 space-y-0.5 mt-1">
-                            @if($search['service_type'] === 'airport' && isset($vehicle['destination_rate']) && $vehicle['destination_rate'] > 0)
-                                <p class="text-primary/90 font-medium">${{ number_format($vehicle['destination_rate'], 2) }} flat one-way ({{ $search['dropoff'] }})</p>
-                                <p>Return at the same rate</p>
+                            @if($isAspen)
+                                @include('partials.aspen-price-lines', ['quote' => $search['quote']])
                             @else
-                                <p>${{ number_format($vehicle['base_rate'], 2) }} base fare</p>
-                            @endif
-                            @if($vehicle['luggage_surcharge'] > 0)
-                                <p>+${{ number_format($vehicle['luggage_surcharge'], 2) }} luggage ({{ max(0, (int)($search['luggage'] ?? 0) - 2) }} extra bag{{ max(0, (int)($search['luggage'] ?? 0) - 2) > 1 ? 's' : '' }})</p>
-                            @endif
-                            @if($vehicle['passenger_surcharge'] > 0)
-                                <p>+${{ number_format($vehicle['passenger_surcharge'], 2) }} extra passengers</p>
-                            @endif
-                            @if(isset($vehicle['peak_surcharge']) && $vehicle['peak_surcharge'] > 0)
-                                <p class="text-primary font-medium">+${{ number_format($vehicle['peak_surcharge'], 2) }} peak surcharge</p>
-                            @endif
-                            @if(($vehicle['gate_fee'] ?? 0) > 0)
-                                <p>+${{ number_format($vehicle['gate_fee'], 2) }} gate fee</p>
+                                @php $round = ($search['legs'] ?? 1) === 2; @endphp
+                                <p class="text-primary/90 font-medium">{{ $round ? 'Round trip' : 'One way' }} &middot; ${{ number_format($search['base_fare'], 2) }} flat each way ({{ $search['dropoff_resort'] ?? $search['dropoff'] }})</p>
+                                @include('partials.pickup-surcharge-note', ['surcharge' => $search['pickup_surcharge'] ?? null])
+                                <p>{{ $round ? 'Both legs included in the total' : 'Add a return at the same rate' }}</p>
                             @endif
                         </div>
                     </div>
 
                     @if($vehicle['eligible'])
                         @php $shownCount++; @endphp
-                        <a href="{{ url('/checkout') }}?vehicle={{ $vehicle['key'] }}&pickup={{ urlencode($search['pickup']) }}&dropoff={{ urlencode($search['dropoff'] ?? '') }}&passengers={{ $search['passengers'] }}&luggage={{ $search['luggage'] }}&date={{ $search['date'] }}&time={{ $search['time'] }}&service_type={{ $search['service_type'] }}&distance_miles={{ $search['distance_miles'] ?? 0 }}&total={{ $vehicle['total_fare'] }}" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 px-6 rounded-md hover:bg-primary-fixed transition-all duration-300 text-center shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
+                        <a href="{{ url('/checkout') }}?{{ http_build_query(['vehicle' => $vehicle['key']] + $tripParams) }}" class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 px-6 rounded-md hover:bg-primary-fixed transition-all duration-300 text-center shadow-[0_4px_14px_rgba(197,160,89,0.3)]">
                             Select &amp; Continue
                         </a>
                     @else

@@ -13,7 +13,7 @@
             We're At Your Service.
         </h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-            Luxury alpine transportation to Vail, Aspen, Winter Park, Breckenridge, Beaver Creek, and Avon. Reach out to coordinate your resort trip.
+            Private chauffeurs in Aspen and Snowmass, and mountain transfers from Denver to Vail, Aspen, Winter Park, Breckenridge, Beaver Creek, Avon and resorts within 120 miles.
         </p>
     </div>
 </section>
@@ -76,7 +76,7 @@
                     <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">mail</span>
                     <div>
                         <h3 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1">Inquiries</h3>
-                        <p class="font-body-md text-body-md text-on-surface">info@coloradomountainresorts.com</p>
+                        <p class="font-body-md text-body-md text-on-surface">booking@denverlimocars.com</p>
                     </div>
                 </div>
             </div>

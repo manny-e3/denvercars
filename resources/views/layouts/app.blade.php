@@ -132,6 +132,50 @@
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
             vertical-align: middle;
         }
+
+        /* ===== Footer ===== */
+        .site-footer { background:#0a0a0a; color:#bfb6a8; font-family:Montserrat,sans-serif; border-top:1px solid rgba(201,168,106,.15); }
+        .ft-wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+        .ft-cta { background:linear-gradient(135deg,#17140f 0%,#0d0d0f 60%); border-bottom:1px solid rgba(201,168,106,.15); }
+        .ft-cta-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; padding-top:44px; padding-bottom:44px; }
+        .ft-eyebrow { font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:#c9a86a; font-weight:600; margin-bottom:8px; }
+        .ft-cta-title { font-family:'Playfair Display',serif; font-size:2rem; line-height:1.15; color:#f5f0e6; font-weight:700; }
+        .ft-cta-text { margin-top:8px; max-width:520px; font-size:.9rem; color:#a59d90; }
+        .ft-cta-actions { display:flex; flex-wrap:wrap; gap:12px; }
+        .ft-btn { display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:3px; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; transition:all .2s; }
+        .ft-btn-gold { background:#c9a86a; color:#0d0d0f; }
+        .ft-btn-gold:hover { background:#d8b97d; }
+        .ft-btn-ghost { border:1px solid rgba(201,168,106,.5); color:#f5f0e6; }
+        .ft-btn-ghost:hover { border-color:#c9a86a; color:#c9a86a; }
+        .ft-grid { display:grid; grid-template-columns:1fr; gap:40px; padding-top:56px; padding-bottom:48px; }
+        @media (min-width:640px) { .ft-grid { grid-template-columns:1fr 1fr; } }
+        @media (min-width:1024px) { .ft-grid { grid-template-columns:1.5fr 1fr 1fr 1.4fr; gap:48px; } }
+        .ft-logo { display:inline-flex; flex-direction:column; align-items:center; text-decoration:none; line-height:1; }
+        .ft-logo-top { font-family:'Playfair Display',serif; font-weight:700; font-size:1.3rem; color:#c9a86a; letter-spacing:.14em; }
+        .ft-logo-line { width:150px; height:1px; background:#c9a86a; margin:4px 0; }
+        .ft-logo-sub { font-size:.6rem; color:#f5f0e6; letter-spacing:.3em; font-weight:600; }
+        .ft-about { margin-top:18px; font-size:.86rem; line-height:1.7; color:#a59d90; max-width:340px; }
+        .ft-social { display:flex; gap:10px; margin-top:20px; }
+        .ft-icon { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(201,168,106,.25); color:#f5f0e6; transition:all .2s; }
+        .ft-icon:hover { border-color:#c9a86a; color:#0d0d0f; background:#c9a86a; }
+        .ft-heading { font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#c9a86a; margin-bottom:18px; padding-bottom:10px; position:relative; }
+        .ft-heading::after { content:""; position:absolute; left:0; bottom:0; width:28px; height:2px; background:#c9a86a; }
+        .ft-links li { margin-bottom:10px; }
+        .ft-links a { font-size:.88rem; color:#bfb6a8; text-decoration:none; transition:color .2s, padding-left .2s; }
+        .ft-links a:hover { color:#c9a86a; padding-left:4px; }
+        .ft-contact li { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; font-size:.88rem; }
+        .ft-contact .material-symbols-outlined { color:#c9a86a; font-size:19px; font-variation-settings:'FILL' 1; }
+        .ft-contact a { color:#bfb6a8; text-decoration:none; word-break:break-all; }
+        .ft-contact a:hover { color:#c9a86a; }
+        .ft-areas-label { margin-top:20px; margin-bottom:10px; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:#7d766b; font-weight:600; }
+        .ft-areas { display:flex; flex-wrap:wrap; gap:6px; }
+        .ft-areas span { font-size:.72rem; padding:4px 10px; border:1px solid rgba(255,255,255,.08); border-radius:999px; color:#bfb6a8; background:rgba(255,255,255,.02); }
+        .ft-bottom { border-top:1px solid rgba(255,255,255,.06); }
+        .ft-bottom-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:22px; padding-bottom:22px; font-size:.76rem; color:#7d766b; }
+        .ft-bottom-right { display:flex; flex-wrap:wrap; align-items:center; gap:18px; }
+        .ft-bottom-right a { color:#a59d90; text-decoration:none; }
+        .ft-bottom-right a:hover { color:#c9a86a; }
+        @media (max-width:640px) { .ft-cta-title { font-size:1.6rem; } .ft-bottom-inner { flex-direction:column; text-align:center; } .ft-bottom-right { justify-content:center; } }
     </style>
 </head>
 <body class="bg-[#131313] text-on-background font-body-md antialiased min-h-screen flex flex-col selection:bg-primary/30 selection:text-primary-fixed">
@@ -151,7 +195,8 @@
             <div class="hidden lg:flex items-center" style="gap:1.5rem;">
                 <a href="{{ url('/') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('/') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('/') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('/') ? '#c9a86a' : '#f5f0e6' }}'">Home</a>
                 <a href="{{ url('/services') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('services') || request()->is('fleet') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('services') || request()->is('fleet') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('services') || request()->is('fleet') ? '#c9a86a' : '#f5f0e6' }}'">Services &amp; Fleet</a>
-                <a href="{{ url('/mountain-transfers') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('mountain-transfers') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }}'">Resort Trip Rates</a>
+                <a href="{{ url('/aspen-chauffeur') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('aspen-chauffeur') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('aspen-chauffeur') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('aspen-chauffeur') ? '#c9a86a' : '#f5f0e6' }}'">Aspen Rates</a>
+                <a href="{{ url('/mountain-transfers') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('mountain-transfers') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }}'">Mountain Transfers</a>
                 <a href="{{ url('/about') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('about') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('about') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('about') ? '#c9a86a' : '#f5f0e6' }}'">About</a>
                 <a href="{{ url('/faq') }}" style="font-family:Montserrat,sans-serif;font-size:.82rem;color:{{ request()->is('faq') ? '#c9a86a' : '#f5f0e6' }};font-weight:{{ request()->is('faq') ? '700' : '500' }};text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#c9a86a'" onmouseout="this.style.color='{{ request()->is('faq') ? '#c9a86a' : '#f5f0e6' }}'">FAQ</a>
                 <a href="{{ url('/book') }}" style="font-family:Montserrat,sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#c9a86a;color:#0d0d0f;padding:9px 18px;border-radius:3px;text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">Book Now</a>
@@ -171,7 +216,8 @@
         <div id="mobile-menu" class="hidden lg:hidden" style="background:#0d0d0f;border-top:1px solid rgba(201,168,106,.15);">
             <a href="{{ url('/') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('/') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Home</a>
             <a href="{{ url('/services') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('services') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Services &amp; Fleet</a>
-            <a href="{{ url('/mountain-transfers') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Resort Trip Rates</a>
+            <a href="{{ url('/aspen-chauffeur') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('aspen-chauffeur') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Aspen Rates</a>
+            <a href="{{ url('/mountain-transfers') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('mountain-transfers') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">Mountain Transfers</a>
             <a href="{{ url('/about') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('about') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">About</a>
             <a href="{{ url('/faq') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:{{ request()->is('faq') ? '#c9a86a' : '#f5f0e6' }};padding:13px 24px;border-bottom:1px solid rgba(255,255,255,.05);">FAQ</a>
             <a href="{{ url('/book') }}" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-size:.92rem;color:#c9a86a;padding:13px 24px;font-weight:700;">Book Now</a>
@@ -184,63 +230,92 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-black text-on-surface-variant w-full pt-16 pb-12 border-t border-outline/10 mt-auto font-body-sm">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-            
-            <!-- Column 1: Contact Info -->
-            <div class="md:col-span-4 space-y-4 text-left">
-                <h3 class="font-label-lg text-label-lg text-primary uppercase tracking-widest font-bold">Contact Info</h3>
-                <ul class="space-y-3 text-on-surface-variant opacity-85">
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">call</span>
-                        <a href="tel:+17206714118" class="hover:text-primary transition-colors">+1-720-671-4118</a>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">mail</span>
-                        <a href="mailto:booking@denverlimocars.com" class="hover:text-primary transition-colors">booking@denverlimocars.com</a>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
-                        <span>Denver to Vail &bull; Aspen &bull; Winter Park &bull; Breckenridge &bull; Beaver Creek &bull; Avon</span>
-                    </li>
-                </ul>
-            </div>
-            
-            <!-- Column 2: Quick Links -->
-            <div class="md:col-span-4 space-y-4 text-left md:pl-12">
-                <h3 class="font-label-lg text-label-lg text-primary uppercase tracking-widest font-bold">Quick Links</h3>
-                <ul class="space-y-2 text-on-surface-variant opacity-85">
-                    <li><a href="{{ url('/services') }}" class="hover:text-primary transition-colors">Services &amp; Fleet</a></li>
-                    <li><a href="{{ url('/mountain-transfers') }}" class="hover:text-primary transition-colors">Resort Trip Rates</a></li>
-                    <li><a href="{{ url('/about') }}" class="hover:text-primary transition-colors">About</a></li>
-                    <li><a href="{{ url('/faq') }}" class="hover:text-primary transition-colors">FAQ</a></li>
-                    <li><a href="{{ url('/book') }}" class="hover:text-primary transition-colors">Book Now</a></li>
-                </ul>
-            </div>
-            
-            <!-- Column 3: Socials & Payments -->
-            <div class="md:col-span-4 space-y-6 text-left md:text-right flex flex-col md:items-end justify-between">
-                <!-- Social media icons -->
-                <div class="space-y-3 w-full">
-                    <div class="flex gap-4 md:justify-end">
-                        <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container border border-outline/10 text-on-surface hover:text-primary hover:border-primary transition-all">
-                            <span class="material-symbols-outlined text-lg">share</span>
-                        </a>
-                    </div>
+    <footer class="site-footer mt-auto">
+        <!-- CTA band -->
+        <div class="ft-cta">
+            <div class="ft-wrap ft-cta-inner">
+                <div>
+                    <p class="ft-eyebrow">Winter 2026-27 &bull; Flat, all-in rates</p>
+                    <h2 class="ft-cta-title">Ready for the mountains?</h2>
+                    <p class="ft-cta-text">Denver airport to Aspen, Vail, Breckenridge and beyond &mdash; or a private chauffeur by the hour in Aspen.</p>
                 </div>
-                
-                <!-- Payment methods -->
-                <div class="flex gap-3 md:justify-end items-center flex-wrap pt-4 border-t border-outline/10 w-full">
-                    <span class="text-xs uppercase tracking-wider text-on-surface-variant opacity-60 mr-2">We Accept:</span>
-                    <span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-widest uppercase">Visa</span>
-                    <span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-widest uppercase">Mastercard</span>
-                    <span class="bg-white/10 px-2 py-1 rounded text-[10px] font-bold text-white tracking-widest uppercase">Amex</span>
+                <div class="ft-cta-actions">
+                    <a href="{{ url('/book') }}" class="ft-btn ft-btn-gold">Book Your Trip</a>
+                    <a href="tel:+17206714118" class="ft-btn ft-btn-ghost">
+                        <span class="material-symbols-outlined" style="font-size:18px;">call</span> +1-720-671-4118
+                    </a>
                 </div>
             </div>
         </div>
-        
-        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-12 pt-8 border-t border-outline/5 text-center text-xs text-on-surface-variant opacity-60">
-            &copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips. Rates effective Winter 2026-27 and subject to availability.
+
+        <!-- Main columns -->
+        <div class="ft-wrap ft-grid">
+            <!-- Brand -->
+            <div class="ft-brand">
+                <a href="{{ url('/') }}" class="ft-logo">
+                    <span class="ft-logo-top">DENVER LIMO</span>
+                    <span class="ft-logo-line"></span>
+                    <span class="ft-logo-sub">CARS</span>
+                </a>
+                <p class="ft-about">Private luxury SUVs and professional chauffeurs for Colorado's mountain resorts. Flight-tracked pickups, ski racks and flat prices &mdash; gratuity included.</p>
+                <div class="ft-social">
+                    <a href="https://wa.me/17206714118" target="_blank" rel="noopener" aria-label="WhatsApp" class="ft-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43a9.4 9.4 0 0 1 9.42 9.44c0 5.2-4.23 9.43-9.44 9.43M20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.79.58.69 5.67.69 11.94c0 2 .52 3.96 1.52 5.68L.6 23.5l6.02-1.58a11.3 11.3 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03"/></svg>
+                    </a>
+                    <a href="mailto:booking@denverlimocars.com" aria-label="Email" class="ft-icon"><span class="material-symbols-outlined" style="font-size:18px;">mail</span></a>
+                    <a href="tel:+17206714118" aria-label="Call" class="ft-icon"><span class="material-symbols-outlined" style="font-size:18px;">call</span></a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="ft-heading">Services</h3>
+                <ul class="ft-links">
+                    <li><a href="{{ url('/aspen-chauffeur') }}">Aspen Private Chauffeur</a></li>
+                    <li><a href="{{ url('/mountain-transfers') }}">Mountain Transfers</a></li>
+                    <li><a href="{{ url('/services') }}">Services &amp; Fleet</a></li>
+                    <li><a href="{{ url('/book?service=Ski+week') }}">Ski Week Packages</a></li>
+                    <li><a href="{{ url('/book?service=Wedding+or+event') }}">Weddings &amp; Events</a></li>
+                </ul>
+            </div>
+
+            <!-- Company -->
+            <div>
+                <h3 class="ft-heading">Company</h3>
+                <ul class="ft-links">
+                    <li><a href="{{ url('/about') }}">About Us</a></li>
+                    <li><a href="{{ url('/faq') }}">FAQ</a></li>
+                    <li><a href="{{ url('/contact') }}">Contact</a></li>
+                    <li><a href="{{ url('/book') }}">Book Now</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3 class="ft-heading">Get in Touch</h3>
+                <ul class="ft-contact">
+                    <li><span class="material-symbols-outlined">call</span><a href="tel:+17206714118">+1-720-671-4118</a></li>
+                    <li><span class="material-symbols-outlined">mail</span><a href="mailto:booking@denverlimocars.com">booking@denverlimocars.com</a></li>
+                    <li><span class="material-symbols-outlined">schedule</span><span>Available 24/7 &bull; Flight-tracked pickups</span></li>
+                </ul>
+                <p class="ft-areas-label">Areas we serve</p>
+                <div class="ft-areas">
+                    @foreach (['Denver','Aspen','Snowmass','Vail','Beaver Creek','Avon','Breckenridge','Winter Park'] as $area)
+                        <span>{{ $area }}</span>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="ft-bottom">
+            <div class="ft-wrap ft-bottom-inner">
+                <p>&copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips. Rates effective Winter 2026-27, subject to availability.</p>
+                <div class="ft-bottom-right">
+                    <a href="{{ url('/privacy') }}">Privacy Policy</a>
+                    <a href="{{ url('/terms') }}">Terms</a>
+                </div>
+            </div>
         </div>
     </footer>
 

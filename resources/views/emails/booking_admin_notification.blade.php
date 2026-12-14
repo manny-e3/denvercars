@@ -50,7 +50,7 @@
 <table class="detail-table">
     <tr>
         <td>Service Type</td>
-        <td>Resort Trip</td>
+        <td>{{ $booking->service_type === 'hourly' ? 'Aspen Private Chauffeur' : 'Resort Trip — ' . ($booking->isRoundTrip() ? 'Round Trip' : 'One Way') }}</td>
     </tr>
     <tr>
         <td>Vehicle</td>
@@ -61,13 +61,19 @@
         <td>{{ $booking->pickup }}</td>
     </tr>
     <tr>
-        <td>Drop-off Location</td>
+        <td>{{ $booking->service_type === 'hourly' ? 'Service' : 'Drop-off Location' }}</td>
         <td>{{ $booking->dropoff }}</td>
     </tr>
     <tr>
         <td>Date &amp; Time</td>
         <td>{{ $booking->date->format('l, F j, Y') }} at {{ $booking->time }}</td>
     </tr>
+    @if($booking->isRoundTrip())
+    <tr>
+        <td>Return Trip</td>
+        <td>{{ $booking->return_date->format('l, F j, Y') }} at {{ $booking->return_time }} &mdash; back to {{ $booking->pickup }}</td>
+    </tr>
+    @endif
     <tr>
         <td>Passengers</td>
         <td>{{ $booking->passengers }}</td>

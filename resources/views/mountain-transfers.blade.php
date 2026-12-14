@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Denver to Vail, Aspen, Breckenridge & More — Resort Trip Rates | Colorado Mountain & Resorts Trips')
+@section('title', 'Denver to Aspen, Vail & Breckenridge Transfers — Flat Rates | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
     <div class="mb-10">
         <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Colorado Mountain &amp; Resorts Trips &bull; Winter 2026-27</p>
-        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-4">Resort Trip Rates from Denver</h1>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-4">Mountain Transfers from Denver</h1>
         <p class="font-body-lg text-body-lg text-primary italic" style="font-family:'Playfair Display',serif;">
             &ldquo;Denver to the mountains, door to door &mdash; one flat price, each way.&rdquo;
         </p>
@@ -29,10 +29,10 @@
                 @foreach($destinations as $city => $meta)
                 <tr>
                     <td class="p-4">
-                        <span class="font-semibold text-white">Denver to {{ $city }}</span>
+                        <span class="font-semibold text-white">Denver to {{ !empty($meta['other']) ? 'any resort within 120 miles' : $city }}</span>
                         <span class="block text-xs text-on-surface-variant">{{ $meta['tagline'] }}</span>
                     </td>
-                    <td class="p-4 text-on-surface-variant whitespace-nowrap">~{{ $meta['miles'] }} mi &bull; {{ $meta['drive_time'] }}</td>
+                    <td class="p-4 text-on-surface-variant whitespace-nowrap">@if(!empty($meta['other'])) Up to {{ $meta['miles'] }} mi from Denver @else ~{{ $meta['miles'] }} mi &bull; {{ $meta['drive_time'] }} @endif</td>
                     <td class="p-4 font-bold text-primary">${{ number_format($meta['rate'], 0) }}</td>
                     <td class="p-4 font-bold text-primary">${{ number_format($meta['rate'], 0) }}</td>
                     <td class="p-4 font-bold">${{ number_format($meta['rate'] * 2, 0) }}</td>
@@ -53,7 +53,7 @@
         <div class="p-6 rounded-lg bg-surface-container border border-primary/25 space-y-3">
             <h2 class="font-headline-md text-xl text-primary font-bold">How It Works</h2>
             <ul class="space-y-2 text-sm text-on-surface-variant list-disc pl-5">
-                <li><strong>A price for every resort</strong> &mdash; each resort city has its own flat price, each way.</li>
+                <li><strong>Flat price per trip</strong> &mdash; the price for your destination is the price, each way.</li>
                 <li><strong>Return at the same price</strong> &mdash; book your ride back for exactly the same rate.</li>
                 <li><strong>Door to door</strong> &mdash; pickup in Denver, dropped at your resort, hotel or home.</li>
             </ul>
@@ -61,8 +61,8 @@
         <div class="p-6 rounded-lg bg-surface-container border border-primary/25 space-y-3">
             <h2 class="font-headline-md text-xl text-primary font-bold">Good to Know</h2>
             <ul class="space-y-2 text-sm text-on-surface-variant list-disc pl-5">
-                <li><strong>Six resorts only</strong> &mdash; we take bookings to {{ implode(', ', array_slice(array_keys($destinations), 0, -1)) }} and {{ array_key_last($destinations) }}.</li>
-                <li><strong>Same price in every vehicle</strong> &mdash; pick the vehicle that fits your group, skis and luggage.</li>
+                <li><strong>120-mile flat rate</strong> &mdash; any resort not more than 120 miles from Denver is ${{ number_format($destinations[\App\Models\PricingRate::ANY_RESORT]['rate'], 0) }} each way.</li>
+                <li><strong>Aspen is the long run</strong> &mdash; priced separately at ${{ number_format($destinations['Aspen']['rate'], 0) }} each way. Need a chauffeur once you are there? See <a href="{{ url('/aspen-chauffeur') }}" class="text-primary underline">Aspen rates</a>.</li>
                 <li><strong>Christmas &ndash; New Year and Presidents&rsquo; Week</strong> sell out first &mdash; please book early.</li>
             </ul>
         </div>
@@ -79,7 +79,7 @@
 
     <div class="flex flex-wrap gap-4 items-center">
         <a href="{{ url('/book') }}" class="bg-primary text-on-primary font-label-lg px-8 py-3.5 rounded font-bold uppercase tracking-wider text-xs">
-            Book a Resort Trip
+            Book a Mountain Transfer
         </a>
     </div>
 </section>

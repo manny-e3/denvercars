@@ -27,14 +27,27 @@
                 <!-- Hidden fields to pass booking criteria -->
                 <input type="hidden" name="vehicle" value="{{ $vehicle['key'] }}">
                 <input type="hidden" name="pickup" value="{{ $search['pickup'] }}">
-                <input type="hidden" name="dropoff" value="{{ $search['dropoff'] ?? '' }}">
+                @if(isset($search['pickup_lat'], $search['pickup_lon']))
+                    <input type="hidden" name="pickup_lat" value="{{ $search['pickup_lat'] }}">
+                    <input type="hidden" name="pickup_lon" value="{{ $search['pickup_lon'] }}">
+                @endif
+                @if($search['service_type'] === 'hourly')
+                    <input type="hidden" name="package" value="{{ $search['package'] }}">
+                    @if($search['package'] === 'hourly')<input type="hidden" name="hours" value="{{ $search['hours'] }}">@endif
+                @else
+                    <input type="hidden" name="dropoff" value="{{ $search['dropoff'] }}">
+                    @if(!empty($search['dropoff_resort']))<input type="hidden" name="dropoff_resort" value="{{ $search['dropoff_resort'] }}">@endif
+                    <input type="hidden" name="trip_type" value="{{ $search['trip_type'] ?? 'one_way' }}">
+                    @if(($search['trip_type'] ?? '') === 'round_trip')
+                        <input type="hidden" name="return_date" value="{{ $search['return_date'] }}">
+                        <input type="hidden" name="return_time" value="{{ $search['return_time'] }}">
+                    @endif
+                @endif
                 <input type="hidden" name="date" value="{{ $search['date'] }}">
                 <input type="hidden" name="time" value="{{ $search['time'] }}">
                 <input type="hidden" name="passengers" value="{{ $search['passengers'] }}">
                 <input type="hidden" name="luggage" value="{{ $search['luggage'] }}">
                 <input type="hidden" name="service_type" value="{{ $search['service_type'] }}">
-                <input type="hidden" name="duration" value="{{ $search['duration'] ?? '' }}">
-                <input type="hidden" name="total" value="{{ $total }}">
 
                 <!-- 1. Passenger Details -->
                 <div class="bg-surface-container p-6 rounded-xl border border-outline/15 shadow-md space-y-6">
@@ -73,13 +86,14 @@
                         Flight Tracking &amp; Notes
                     </h2>
                     
-                    @if($search['service_type'] === 'airport')
-                        <div>
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2" for="flight_number">Airline &amp; Flight Number (Optional)</label>
-                            <input class="w-full luxury-input px-4 py-3 text-on-surface placeholder:text-on-surface-variant/30" type="text" id="flight_number" name="flight_number" placeholder="e.g. United Airlines UA1234"/>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant opacity-60 mt-1">We track flights dynamically to align chauffeur arrival with landing.</p>
-                        </div>
-                    @endif
+                    {{-- Flight number: DEN arrivals for resort trips, ASE arrivals for Aspen chauffeur --}}
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2" for="flight_number">Airline &amp; Flight Number (Optional)</label>
+                        <input class="w-full luxury-input px-4 py-3 text-on-surface placeholder:text-on-surface-variant/30" type="text" id="flight_number" name="flight_number" placeholder="e.g. United Airlines UA1234"/>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant opacity-60 mt-1">
+                            {{ $search['service_type'] === 'hourly' ? 'Flying into Aspen (ASE), commercial or private jet? We track your flight and meet you with a name sign.' : 'We track flights dynamically to align chauffeur arrival with landing.' }}
+                        </p>
+                    </div>
                     
                     <div>
                         <label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2" for="notes">Special Instructions (Optional)</label>
@@ -128,6 +142,15 @@
                         <p class="font-body-md text-body-md text-white">{{ \Carbon\Carbon::parse($search['date'])->format('M d, Y') }} at {{ $search['time'] }}</p>
                     </div>
                 </div>
+                @if(($search['trip_type'] ?? '') === 'round_trip')
+                <div class="flex gap-3">
+                    <span class="material-symbols-outlined text-primary text-xl">event_repeat</span>
+                    <div>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Return Trip</p>
+                        <p class="font-body-md text-body-md text-white">{{ \Carbon\Carbon::parse($search['return_date'])->format('M d, Y') }} at {{ $search['return_time'] }} &mdash; back to {{ $search['pickup'] }}</p>
+                    </div>
+                </div>
+                @endif
                 
                 <div class="flex gap-3">
                     <span class="material-symbols-outlined text-primary text-xl">my_location</span>
@@ -137,12 +160,22 @@
                     </div>
                 </div>
 
+                @if($search['service_type'] === 'hourly' && !empty($search['quote']))
+                    <div class="flex gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">schedule</span>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Aspen Chauffeur</p>
+                            <p class="font-body-md text-body-md text-white">{{ $search['quote']['label'] }}</p>
+                        </div>
+                    </div>
+                @endif
+
                 @if($search['service_type'] === 'airport')
                     <div class="flex gap-3">
                         <span class="material-symbols-outlined text-primary text-xl">location_on</span>
                         <div>
                             <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dropoff</p>
-                            <p class="font-body-md text-body-md text-white">{{ $search['dropoff'] }}</p>
+                            <p class="font-body-md text-body-md text-white">{{ $search['dropoff'] }}{{ !empty($search['dropoff_resort']) ? ': ' . $search['dropoff_resort'] : '' }}</p>
                         </div>
                     </div>
                 @endif
@@ -157,18 +190,7 @@
             </div>
 
             <!-- Cost Breakdown -->
-            <div class="space-y-3 font-body-md">
-                <div class="flex justify-between text-on-surface-variant">
-                    <span>Flat Resort Rate &mdash; Denver to {{ $search['dropoff'] }} (one way)</span>
-                    <span class="text-white">${{ number_format($total, 2) }}</span>
-                </div>
-                <p class="text-xs text-on-surface-variant">One flat price per trip. Return trips are booked at the same price.</p>
-                
-                <div class="flex justify-between border-t border-outline/20 pt-4 font-headline-md text-headline-md">
-                    <span class="text-white font-semibold">Total Cost</span>
-                    <span class="text-primary font-bold">${{ number_format($total, 2) }}</span>
-                </div>
-            </div>
+            @include('partials.trip-cost-breakdown', ['trip' => $search + ['total' => $total]])
         </aside>
     </div>
 </div>

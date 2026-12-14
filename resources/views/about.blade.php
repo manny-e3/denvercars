@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About | Colorado Mountain & Resorts Trips')
+@section('title', 'About — Private Chauffeur for Denver, Aspen & the Colorado Mountains | Colorado Mountain & Resorts Trips')
 
 @section('content')
 <!-- Hero Section -->
@@ -10,7 +10,7 @@
     <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto translate-y-4">
         <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">Colorado Mountain &amp; Resorts Trips</p>
         <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background max-w-4xl mx-auto leading-tight">
-            Private Trips from Denver to Colorado&rsquo;s Mountain Resorts.
+            Private Chauffeur Service for Denver, Aspen and the Colorado Mountains.
         </h1>
     </div>
 </header>
@@ -30,11 +30,11 @@
                 <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Est. 2014</span>
             </div>
             <h2 class="font-headline-lg text-headline-lg text-on-background">Our Story</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">Colorado Mountain &amp; Resorts Trips is a Colorado luxury transportation company running private trips from Denver to six mountain resorts: Vail, Aspen, Winter Park, Breckenridge, Beaver Creek and Avon. Each resort has its own flat price, each way, and the return costs the same.</p>
-            <p class="font-body-md text-body-md text-on-surface-variant">Our standard vehicle is the luxury SUV &mdash; room for skis, boots and luggage in all winter conditions &mdash; from a fleet of GMC Yukon, Cadillac Escalade, Chevrolet Suburban and Jeep Wagoneer, each seating up to 6 or 7 passengers.</p>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Colorado Mountain &amp; Resorts Trips is a Colorado luxury transportation company serving Denver, Aspen, Snowmass and the mountain resorts. We provide private chauffeurs by the hour, by the day and by the ski week, and flat-rate transfers from Denver to the resorts.</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Our standard vehicle is the luxury SUV &mdash; room for skis, boots and luggage in all winter conditions &mdash; from a fleet of GMC Yukon, Cadillac Escalade, Chevrolet Suburban and Jeep Wagoneer, with executive sedan, Mercedes S-Class and Sprinter van options for couples, VIP arrivals and groups.</p>
             <div class="p-4 rounded border border-primary/30 bg-surface-container">
                 <p class="font-label-sm text-xs text-primary uppercase tracking-widest mb-1">Service Area</p>
-                <p class="text-sm text-on-surface-variant">Pickups in Denver and at Denver International (DEN) &bull; Drop-offs in Vail, Aspen, Winter Park, Breckenridge, Beaver Creek and Avon.</p>
+                <p class="text-sm text-on-surface-variant">Denver &bull; Aspen &bull; Snowmass &bull; Vail &bull; Beaver Creek &bull; Avon &bull; Breckenridge &bull; Winter Park &bull; Resorts within 120 miles of Denver &bull; ASE and Denver airports.</p>
             </div>
         </div>
     </div>
@@ -52,7 +52,7 @@
                     <span class="material-symbols-outlined text-[24px]">directions_car</span>
                     Our Fleet
                 </h3>
-                <p class="font-body-md text-body-md text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">An impeccable collection of late-model luxury vehicles, meticulously maintained to ensure flawless performance. From elegant executive sedans to spacious commanding SUVs, our fleet represents the absolute pinnacle of modern automotive comfort.</p>
+                <p class="font-body-md text-body-md text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">An impeccable collection of late-model luxury vehicles, meticulously maintained to ensure flawless performance. Winter-ready luxury SUVs as standard, with executive sedans, the Mercedes S-Class and Sprinter vans on request.</p>
                 <a href="{{ url('/fleet') }}" class="inline-block mt-4 text-primary hover:text-primary-fixed font-semibold transition-colors duration-300">View Fleet details &rarr;</a>
             </div>
         </div>
@@ -79,7 +79,7 @@
     <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center max-w-4xl relative z-10 font-body-md">
         <span class="material-symbols-outlined text-primary mb-unit-lg text-[48px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
         <h2 class="font-headline-lg text-headline-lg text-on-background mb-unit-lg">Commitment to Mountain Excellence</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-xl max-w-3xl mx-auto">At Colorado Mountain &amp; Resorts Trips, every alpine transfer is held to the highest safety and hospitality standards. From Vail and Aspen to Winter Park, Breckenridge, Beaver Creek, and Avon, we turn every mountain drive into part of your vacation.</p>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-xl max-w-3xl mx-auto">At Colorado Mountain &amp; Resorts Trips, every alpine transfer is held to the highest safety and hospitality standards. From a ski day in Aspen to a transfer from Denver to Vail, Breckenridge, Winter Park, Beaver Creek or Avon, we turn every mountain drive into part of your vacation.</p>
         <a href="{{ url('/contact') }}" class="inline-block bg-primary text-on-primary px-10 py-4 font-label-lg text-label-lg hover:bg-primary-fixed transition-colors duration-300">
             Experience the Difference
         </a>

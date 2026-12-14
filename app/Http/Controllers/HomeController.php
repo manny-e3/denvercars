@@ -16,6 +16,9 @@ class HomeController extends Controller
         $destinations = PricingRate::getResortDestinationsWithRates();
         $minVehicleRate = 0.0;
 
-        return view('welcome', compact('vehicles', 'destinations', 'minVehicleRate'));
+        $aspenPackages = PricingRate::aspenPackages();
+        $aspenRates    = PricingRate::aspenRates();
+
+        return view('welcome', compact('vehicles', 'destinations', 'minVehicleRate', 'aspenPackages', 'aspenRates'));
     }
 }

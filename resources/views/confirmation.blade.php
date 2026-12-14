@@ -200,6 +200,15 @@
                         <p class="font-body-md text-body-md text-white">{{ \Carbon\Carbon::parse($booking['date'])->format('M d, Y') }} at {{ $booking['time'] }}</p>
                     </div>
                 </div>
+                @if(($booking['trip_type'] ?? '') === 'round_trip')
+                <div class="flex gap-3">
+                    <span class="material-symbols-outlined text-primary text-xl">event_repeat</span>
+                    <div>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Return Trip</p>
+                        <p class="font-body-md text-body-md text-white">{{ \Carbon\Carbon::parse($booking['return_date'])->format('M d, Y') }} at {{ $booking['return_time'] }} &mdash; back to {{ $booking['pickup'] }}</p>
+                    </div>
+                </div>
+                @endif
                 
                 <div class="flex gap-3">
                     <span class="material-symbols-outlined text-primary text-xl">my_location</span>
@@ -209,30 +218,29 @@
                     </div>
                 </div>
 
+                @if($booking['service_type'] === 'hourly' && !empty($booking['quote']))
+                    <div class="flex gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">schedule</span>
+                        <div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Aspen Chauffeur</p>
+                            <p class="font-body-md text-body-md text-white">{{ $booking['quote']['label'] }}</p>
+                        </div>
+                    </div>
+                @endif
+
                 @if($booking['service_type'] === 'airport')
                     <div class="flex gap-3">
                         <span class="material-symbols-outlined text-primary text-xl">location_on</span>
                         <div>
                             <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dropoff</p>
-                            <p class="font-body-md text-body-md text-white">{{ $booking['dropoff'] }}</p>
+                            <p class="font-body-md text-body-md text-white">{{ $booking['dropoff'] }}{{ !empty($booking['dropoff_resort']) ? ': ' . $booking['dropoff_resort'] : '' }}</p>
                         </div>
                     </div>
                 @endif
             </div>
 
             <!-- Cost Breakdown -->
-            <div class="space-y-3 font-body-md">
-                <div class="flex justify-between text-on-surface-variant">
-                    <span>Flat Resort Rate &mdash; Denver to {{ $booking['dropoff'] }} (one way)</span>
-                    <span class="text-white">${{ number_format($booking['total'], 2) }}</span>
-                </div>
-                <p class="text-xs text-on-surface-variant">One flat price per trip. Return trips are booked at the same price.</p>
-                
-                <div class="flex justify-between border-t border-outline/20 pt-4 font-headline-md text-headline-md">
-                    <span class="text-white font-semibold">Total Cost</span>
-                    <span class="text-primary font-bold">${{ number_format($booking['total'], 2) }}</span>
-                </div>
-            </div>
+            @include('partials.trip-cost-breakdown', ['trip' => $booking])
         </aside>
     </div>
 </div>

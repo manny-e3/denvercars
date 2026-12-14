@@ -126,13 +126,20 @@ Route::get('/services', function () {
     return view('services');
 });
 
-// Aspen hourly/package service retired — site sells resort trips only
-Route::redirect('/aspen-rates', '/mountain-transfers', 301);
+// Aspen private chauffeur: hourly + packages (Winter 2026-27 rate card)
+Route::get('/aspen-chauffeur', function () {
+    $rates = \App\Models\PricingRate::aspenRates();
+    return view('aspen-chauffeur', compact('rates'));
+});
+Route::redirect('/aspen-rates', '/aspen-chauffeur', 301);
 
 Route::get('/mountain-transfers', function () {
     $destinations = \App\Models\PricingRate::getResortDestinationsWithRates();
     return view('mountain-transfers', compact('destinations'));
 });
+
+Route::view('/privacy', 'legal.privacy');
+Route::view('/terms', 'legal.terms');
 
 Route::get('/about', function () {
     return view('about');

@@ -39,7 +39,7 @@
                                     <div class="row gy-3">
                                         <div class="col-sm-6">
                                             <div class="text-soft overline-title mb-1">Service Type</div>
-                                            <div class="fw-medium">{{ $ride->service_type === 'airport' ? '✈ Airport Transfer' : '⏱ Hourly Directed' }}</div>
+                                            <div class="fw-medium">{{ $ride->service_type === 'airport' ? '✈ Resort Trip — ' . ($ride->isRoundTrip() ? 'Round Trip' : 'One Way') : '⏱ Aspen Chauffeur' }}</div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="text-soft overline-title mb-1">Vehicle</div>
@@ -51,7 +51,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="text-soft overline-title mb-1">Drop-off Location</div>
-                                            <div>{{ $ride->dropoff ?? '— As-Directed Hourly —' }}</div>
+                                            <div>{{ $ride->dropoff ?? '—' }}</div>
                                         </div>
                                         <div class="col-sm-3">
                                             <div class="text-soft overline-title mb-1">Date</div>
@@ -61,6 +61,12 @@
                                             <div class="text-soft overline-title mb-1">Time</div>
                                             <div>{{ $ride->time }}</div>
                                         </div>
+                                        @if($ride->isRoundTrip())
+                                        <div class="col-sm-6">
+                                            <div class="text-soft overline-title mb-1">Return Trip</div>
+                                            <div>{{ $ride->return_date->format('M d, Y') }} at {{ $ride->return_time }}</div>
+                                        </div>
+                                        @endif
                                         <div class="col-sm-3">
                                             <div class="text-soft overline-title mb-1">Passengers</div>
                                             <div>{{ $ride->passengers }}</div>

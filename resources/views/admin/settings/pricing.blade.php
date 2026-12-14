@@ -55,6 +55,10 @@
                                                         <em class="icon ni ni-alarm-alt-fill mr-1"></em> Peak-Hour Rules
                                                     @elseif($category === 'destinations')
                                                         <em class="icon ni ni-map-pin-fill mr-1"></em> Colorado Resort Destination Rates
+                                                    @elseif($category === 'pickup_distance')
+                                                        <em class="icon ni ni-map-fill mr-1"></em> Pickup Distance Surcharge (Resort Trips)
+                                                    @elseif($category === 'aspen_chauffeur')
+                                                        <em class="icon ni ni-user-check-fill mr-1"></em> Aspen Private Chauffeur Rates
                                                     @else
                                                         {{ str_replace('_', ' ', $category) }} Rules
                                                     @endif
@@ -69,8 +73,12 @@
                                                     <div class="form-control-wrap">
                                                         @php
                                                             $unit = 'USD';
-                                                            if (strpos($rate->key, 'discount') !== false) {
+                                                            if (strpos($rate->key, 'multiplier') !== false) {
+                                                                $unit = 'x';
+                                                            } elseif (strpos($rate->key, 'discount') !== false) {
                                                                 $unit = '%';
+                                                            } elseif (strpos($rate->key, 'per_mile') !== false) {
+                                                                $unit = 'USD / mile';
                                                             } elseif (strpos($rate->key, 'distance') !== false || strpos($rate->key, 'mile') !== false) {
                                                                 $unit = 'Miles';
                                                             } elseif (strpos($rate->key, 'hours') !== false) {

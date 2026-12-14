@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Colorado Mountain & Resorts Trips | Denver to Vail, Aspen, Breckenridge & More')
+@section('title', 'Private Chauffeur in Aspen & Denver Mountain Transfers | Colorado Mountain & Resorts Trips')
 
 @section('content')
 
@@ -11,6 +11,26 @@
 /* ---- Widget grids ---- */
 .widget-row1 { display:grid; grid-template-columns:1.55fr 1.55fr 115px 115px; gap:10px; margin-bottom:10px; align-items:start; }
 .widget-row2 { display:grid; grid-template-columns:185px 1fr 1.1fr; gap:10px; align-items:end; }
+.widget-row2.is-round { grid-template-columns:150px 1fr 150px 1fr 1.1fr; }
+.trip-type { display:inline-flex; gap:4px; margin-bottom:14px; padding:3px; background:#f3f4f6; border-radius:999px; }
+.trip-type label { cursor:pointer; margin:0; }
+.trip-type input { position:absolute; opacity:0; pointer-events:none; }
+.trip-type span { display:block; padding:6px 16px; border-radius:999px; font-family:Montserrat,sans-serif; font-size:.76rem; font-weight:600; color:#6b7280; transition:all .15s; }
+.trip-type input:checked + span { background:#fff; color:#111; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.trip-type input:focus-visible + span { outline:2px solid #c5a059; outline-offset:1px; }
+
+/* ---- Reserve Now spinner ---- */
+.btn-spinner { width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;display:inline-block;animation:btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform:rotate(360deg); } }
+#resort-search-btn:disabled { cursor:not-allowed;opacity:.75 !important; }
+
+/* ---- Service tabs ---- */
+.svc-tab { padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#6b7280;background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.01em; }
+.svc-tab.is-active { color:#111;background:#fff;border-bottom-color:#c5a059; }
+.pkg-grid { display:grid;grid-template-columns:1fr 92px;gap:8px; }
+.pkg-grid.no-hours { grid-template-columns:1fr; }
+.pkg-grid.hours-only { grid-template-columns:1fr; }
+.pkg-grid.hours-only #pkg-col { display:none; }
 
 /* ---- Hero ---- */
 .hero-inner  { min-height:560px; padding-top:96px; padding-bottom:180px; }
@@ -23,11 +43,8 @@
     .widget-row1 { grid-template-columns:1fr 1fr; }
     .widget-row1 > :nth-child(3),
     .widget-row1 > :nth-child(4) { grid-column: span 1; }  /* Luggage + Passengers share row */
-    .widget-row2 { grid-template-columns:1fr 1fr; }
+    .widget-row2, .widget-row2.is-round { grid-template-columns:1fr 1fr; }
     .widget-row2 > :last-child  { grid-column: 1 / -1; }  /* Reserve Now full-width */
-    .btn-spinner { width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;display:inline-block;animation:btn-spin .7s linear infinite; }
-    @keyframes btn-spin { to { transform:rotate(360deg); } }
-    #resort-search-btn:disabled { cursor:not-allowed;opacity:.75 !important; }
     .widget-wrap { margin-top:-60px; }
     .hero-inner  { padding-bottom:100px; }
 }
@@ -35,12 +52,12 @@
 /* ---- Mobile (≤600px) ---- */
 @media (max-width:600px) {
     .widget-row1 { grid-template-columns:1fr; gap:8px; margin-bottom:8px; }
-    .widget-row2 { grid-template-columns:1fr; gap:8px; }
+    .widget-row2, .widget-row2.is-round { grid-template-columns:1fr; gap:8px; }
     .widget-wrap { margin-top:0; padding:0 1rem; }
     .widget-box  { max-width:100%; border-radius:12px; }
     .hero-inner  { min-height:420px; padding-top:80px; padding-bottom:32px; }
     .hero-text   { max-width:100%; }
-    #tab-airport { padding:12px 18px !important; font-size:.8rem !important; }
+    .svc-tab { padding:12px 6px !important; font-size:.76rem !important; flex:1; }
     .widget-form { padding:16px !important; }
     /* Ensure button is tall enough to tap */
     .widget-btn  { padding:13px 20px !important; font-size:.85rem !important; }
@@ -67,16 +84,16 @@
     {{-- Hero content --}}
     <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-16 flex items-center hero-inner">
         <div class="hero-text" style="max-width:600px;">
-            <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Vail &bull; Aspen &bull; Winter Park &bull; Breckenridge &bull; Beaver Creek &bull; Avon</p>
+            <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Denver &bull; Aspen &bull; Colorado Mountains &bull; Winter 2026-27</p>
             <h1 class="font-serif font-bold leading-tight text-white"
                 style="font-size:clamp(2.2rem,5vw,3.6rem);font-family:'Playfair Display',serif;">
                 Colorado Mountain <span style="color:#c9a86a;">&amp; Resorts Trips</span>
             </h1>
             <p class="mt-3 italic" style="color:#f5f0e6;font-size:1.15rem;font-family:'Playfair Display',serif;">
-                &ldquo;Denver to the mountains, door to door &mdash; one flat price, each way.&rdquo;
+                &ldquo;Wheels down at Aspen &mdash; fireside in ten minutes. One car, one chauffeur, all day.&rdquo;
             </p>
             <p class="mt-4 text-gray-300" style="font-size:.98rem;max-width:520px;font-family:Montserrat,sans-serif;line-height:1.6;">
-                Private resort trips from Denver to Vail, Aspen, Winter Park, Breckenridge, Beaver Creek and Avon. Each resort has its own flat price, and the return trip costs the same.
+                Private chauffeur service in Aspen and Snowmass, and flat-rate mountain transfers from Denver to Colorado&rsquo;s ski resorts. Flight-tracked airport pickups, ski-day chauffeurs, ski-week packages, weddings and events.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{{ url('/book') }}" style="padding:12px 26px;background:#c9a86a;color:#0d0d0f;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;text-decoration:none;">Book Now</a>
@@ -90,16 +107,20 @@
 {{-- ============================================================
      BOOKING WIDGET — sits below hero, overlapping upward via negative margin
      ============================================================ --}}
-<div class="relative z-20 bg-transparent px-6 md:px-16 widget-wrap">
+<div id="book" class="relative z-20 bg-transparent px-6 md:px-16 widget-wrap" style="scroll-margin-top:110px;">
     <div class="widget-box">
         <div class="bg-white rounded-xl shadow-2xl border border-gray-200" style="overflow:visible;">
 
             {{-- Tabs --}}
             <div style="display:flex;border-bottom:1px solid #e5e7eb;background:#f9fafb;border-radius:12px 12px 0 0;overflow:hidden;">
-                <button type="button" id="tab-airport"
-                        onclick="setServiceMode('airport')"
-                        style="padding:14px 28px;font-family:Montserrat,sans-serif;font-size:.88rem;font-weight:600;color:#111;background:#fff;border:none;border-bottom:2px solid #c5a059;cursor:pointer;letter-spacing:.01em;">
+                <button type="button" id="tab-airport" class="svc-tab is-active" onclick="setServiceMode('airport')">
                     Book a Resort Trip
+                </button>
+                <button type="button" id="tab-by-hour" class="svc-tab" onclick="setServiceMode('by_hour')">
+                    Hourly
+                </button>
+                <button type="button" id="tab-hourly" class="svc-tab" onclick="setServiceMode('hourly')">
+                    Aspen Chauffeur
                 </button>
             </div>
 
@@ -108,6 +129,15 @@
                 <input type="hidden" id="service_type" name="service_type" value="airport">
                 {{-- Distance hidden field — populated by JS before submit --}}
                 <input type="hidden" id="distance_miles" name="distance_miles" value="0">
+                {{-- Pickup position from the autocomplete (the server re-checks it for the distance charge) --}}
+                <input type="hidden" id="pickup_lat" name="pickup_lat" value="{{ request('pickup_lat', '') }}" {{ request('pickup_lat') ? '' : 'disabled' }}>
+                <input type="hidden" id="pickup_lon" name="pickup_lon" value="{{ request('pickup_lon', '') }}" {{ request('pickup_lon') ? '' : 'disabled' }}>
+
+                {{-- One way / round trip (resort trips only) --}}
+                <div id="trip-type-wrap" class="trip-type" role="radiogroup" aria-label="Trip type">
+                    <label><input type="radio" name="trip_type" value="one_way" {{ request('trip_type') === 'round_trip' ? '' : 'checked' }}><span>One way</span></label>
+                    <label><input type="radio" name="trip_type" value="round_trip" {{ request('trip_type') === 'round_trip' ? 'checked' : '' }}><span>Round trip</span></label>
+                </div>
 
                 {{-- Row 1: Pickup | Drop-Off | Passengers --}}
                 <div class="widget-row1">
@@ -126,7 +156,8 @@
                         </div>
                     </div>
 
-                    {{-- Drop-Off Resort Destination (Restricted to 6 Colorado Resort Cities) --}}
+                    {{-- Grid cell 2: resort destination (resort trips) OR package + hours (Aspen chauffeur) --}}
+                    <div>
                     <div id="dropoff-wrapper">
                         <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Resort Destination</label>
                         <div style="position:relative;">
@@ -139,6 +170,7 @@
                                             data-miles="{{ $meta['miles'] }}"
                                             data-rate="{{ $meta['rate'] }}"
                                             data-time="{{ $meta['drive_time'] }}"
+                                            data-other="{{ !empty($meta['other']) ? 1 : 0 }}"
                                             {{ request('dropoff') === $city ? 'selected' : '' }}>
                                         {{ $city }} &mdash; ${{ number_format($meta['rate'], 0) }} each way
                                     </option>
@@ -146,6 +178,39 @@
                             </select>
                             <span class="material-symbols-outlined" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:15px;color:#9ca3af;pointer-events:none;">expand_more</span>
                         </div>
+                    </div>
+
+                    {{-- Aspen chauffeur: package + hours (hours only for the hourly option) --}}
+                    <div id="package-wrapper" style="display:none;">
+                        <div class="pkg-grid" id="pkg-grid">
+                            <div id="pkg-col">
+                                <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Aspen Service</label>
+                                <div style="position:relative;">
+                                    <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">schedule</span>
+                                    <select id="package" name="package" disabled style="width:100%;height:40px;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                        @foreach($aspenPackages as $key => $pkg)
+                                            <option value="{{ $key }}" data-price="{{ $pkg['price'] }}" data-hours="{{ $pkg['hours'] }}" data-days="{{ $pkg['days'] }}"
+                                                    {{ request('package', 'hourly') === $key ? 'selected' : '' }}>
+                                                {{ $pkg['short'] }}{{ $pkg['price'] ? ' — $' . number_format($pkg['price']) : ' — $' . number_format($aspenRates['aspen_suv_hourly']) . '/hr' }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <span class="material-symbols-outlined" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:15px;color:#9ca3af;pointer-events:none;">expand_more</span>
+                                </div>
+                            </div>
+                            <div id="hours-wrapper">
+                                <label id="hours-label" style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Hours</label>
+                                <div style="position:relative;">
+                                    <select id="hours" name="hours" disabled style="width:100%;height:40px;padding:9px 24px 9px 12px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                        @for($h = (int) $aspenRates['aspen_minimum_hours']; $h <= \App\Models\PricingRate::ASPEN_MAX_HOURS; $h++)
+                                            <option value="{{ $h }}" {{ (int) request('hours', (int) $aspenRates['aspen_minimum_hours']) === $h ? 'selected' : '' }}>{{ $h }} hrs</option>
+                                        @endfor
+                                    </select>
+                                    <span class="material-symbols-outlined" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:15px;color:#9ca3af;pointer-events:none;">expand_more</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     </div>
 
                         {{-- Luggage --}}
@@ -194,6 +259,14 @@
                     <span id="distance-text"></span>
                 </div>
 
+                {{-- "Any resort within 120 miles": which resort? --}}
+                <div id="resort-name-wrap" style="display:none;margin-bottom:10px;">
+                    <label for="dropoff_resort" style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Which resort? (within 120 miles of Denver)</label>
+                    <input type="text" id="dropoff_resort" name="dropoff_resort" maxlength="120" disabled
+                           value="{{ request('dropoff_resort', '') }}" placeholder="e.g. Keystone, Copper Mountain, Loveland"
+                           style="width:100%;height:40px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
+                </div>
+
                 {{-- Row 2: Date | Time | Reserve Now --}}
                 <div class="widget-row2">
 
@@ -217,8 +290,33 @@
                             <select name="time" id="time"
                                     style="width:100%;padding:9px 32px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#9ca3af;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
                                 <option value="" disabled selected>Time</option>
-                                @foreach(['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','14:30','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00'] as $t)
-                                    <option value="{{ $t }}">{{ $t }}</option>
+                                @foreach(['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','14:30','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00'] as $t)
+                                    <option value="{{ $t }}" {{ request('time') === $t ? 'selected' : '' }}>{{ $t }}</option>
+                                @endforeach
+                            </select>
+                            <span class="material-symbols-outlined" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;color:#9ca3af;pointer-events:none;">expand_more</span>
+                        </div>
+                    </div>
+
+                    {{-- Return date + time (round trip only) --}}
+                    <div class="return-field" style="display:none;">
+                        <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Return Date</label>
+                        <div style="position:relative;">
+                            <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">event_repeat</span>
+                            <input type="date" id="return_date" name="return_date" disabled
+                                   value="{{ request('return_date', '') }}"
+                                   style="width:100%;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
+                        </div>
+                    </div>
+                    <div class="return-field" style="display:none;">
+                        <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Return Time</label>
+                        <div style="position:relative;">
+                            <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">schedule</span>
+                            <select name="return_time" id="return_time" disabled
+                                    style="width:100%;padding:9px 32px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
+                                <option value="" disabled {{ request('return_time') ? '' : 'selected' }}>Time</option>
+                                @foreach(['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','14:30','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00'] as $t)
+                                    <option value="{{ $t }}" {{ request('return_time') === $t ? 'selected' : '' }}>{{ $t }}</option>
                                 @endforeach
                             </select>
                             <span class="material-symbols-outlined" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;color:#9ca3af;pointer-events:none;">expand_more</span>
@@ -249,17 +347,17 @@
     <div class="max-w-6xl mx-auto px-6 md:px-16">
         <div class="text-center mb-12">
             <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Why Colorado Mountain &amp; Resorts Trips</p>
-            <h2 class="font-bold text-white" style="font-size:2rem;font-family:'Playfair Display',serif;">Flat-Rate Trips from Denver to Six Colorado Resorts</h2>
+            <h2 class="font-bold text-white" style="font-size:2rem;font-family:'Playfair Display',serif;">Aspen Chauffeurs &amp; Flat-Rate Mountain Transfers</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
-                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">A Price for Every Resort</h3>
-                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Each resort city has its own flat price, shown before you book.</p>
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">All-in Aspen Rates</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Aspen chauffeur rates are quoted all-in &mdash; gratuity and tax included.</p>
             </div>
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
-                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Return at the Same Price</h3>
-                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">One flat price per trip from Denver, each way. Your ride back costs exactly the same.</p>
+                <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Flat Mountain Prices</h3>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">One flat price per trip from Denver, each way. Return at the same price.</p>
             </div>
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
                 <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Built for Ski Trips</h3>
@@ -267,15 +365,52 @@
             </div>
             <div class="p-6 rounded-lg border" style="background:#151518;border-color:rgba(201,168,106,.25);">
                 <h3 class="font-bold text-lg mb-2" style="color:#c9a86a;font-family:'Playfair Display',serif;">Flight-Tracked Pickups</h3>
-                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">Denver airport pickups for commercial and private jet arrivals, with name-sign welcome.</p>
+                <p class="text-sm text-gray-300" style="font-family:Montserrat,sans-serif;line-height:1.6;">ASE airport transfers for commercial and private jet arrivals, with name-sign welcome.</p>
             </div>
         </div>
 
+        {{-- Services preview (each card links to its page) --}}
+        @php
+            $previews = [
+                ['Aspen Private Chauffeur', 'From $' . number_format($aspenRates['aspen_suv_hourly']) . '/hr', url('/aspen-chauffeur')],
+                ['Mountain Transfers from Denver', 'From $' . number_format(min(array_column($destinations, 'rate'))) . ' each way', url('/mountain-transfers')],
+                ['Airport Transfers — ASE', 'Flight-tracked, name-sign welcome', url('/services')],
+                ['Ski-Week Chauffeur', '$' . number_format($aspenRates['aspen_ski_week_7']) . ' / 7 days', url('/aspen-chauffeur')],
+                ['Weddings & Events', 'Guest shuttles and late-night returns', url('/book') . '?service=Wedding+or+event'],
+                ['Nightlife & Dining Safe Rides', 'Aspen, Snowmass and Denver', url('/services')],
+            ];
+        @endphp
+        <p class="text-xs font-bold uppercase tracking-widest mb-4 text-center" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Our Services</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-14">
+            @foreach($previews as [$title, $sub, $href])
+            <a href="{{ $href }}" class="p-5 rounded-lg border transition-colors hover:border-[#c9a86a] flex items-center justify-between gap-4" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
+                <span>
+                    <span class="block text-white font-bold" style="font-family:'Playfair Display',serif;">{{ $title }}</span>
+                    <span class="block text-xs text-gray-400 mt-1" style="font-family:Montserrat,sans-serif;">{{ $sub }}</span>
+                </span>
+                <span class="material-symbols-outlined" style="color:#c9a86a;">arrow_forward</span>
+            </a>
+            @endforeach
+        </div>
+
+        {{-- Featured Aspen rates --}}
+        <p class="text-xs font-bold uppercase tracking-widest mb-4 text-center" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Aspen Chauffeur &mdash; Luxury SUV, All-In</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+            @foreach([['Hourly', $aspenRates['aspen_suv_hourly'], (int) $aspenRates['aspen_minimum_hours'] . '-hour minimum', 'hourly'], ['Ski Day · 6 hrs', $aspenRates['aspen_ski_day_6'], 'Slopes, lunch & après-ski', 'ski_day'], ['Full Day · 10 hrs', $aspenRates['aspen_full_day_10'], 'Start to finish', 'full_day'], ['Ski Week · 7 days', $aspenRates['aspen_ski_week_7'], 'Same chauffeur all week', 'ski_week']] as [$label, $price, $note, $pkg])
+            <a href="{{ url('/') }}?service_type=hourly&package={{ $pkg }}#book" class="p-4 rounded-lg border transition-colors hover:border-[#c9a86a] text-center" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
+                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">{{ $label }}</p>
+                <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">${{ number_format($price) }}{{ $pkg === 'hourly' ? '/hr' : '' }}</p>
+                <p class="text-[10px] uppercase tracking-wider text-gray-400" style="font-family:Montserrat,sans-serif;">{{ $note }}</p>
+            </a>
+            @endforeach
+        </div>
+
         {{-- Resort Price Strip --}}
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-14">
+        <p class="text-xs font-bold uppercase tracking-widest mb-4 text-center" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Mountain Transfers from Denver &mdash; Each Way</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-14">
             @foreach($destinations as $city => $meta)
             <a href="{{ url('/mountain-transfers') }}" class="p-4 rounded-lg border transition-colors hover:border-[#c9a86a] text-center" style="background:#151518;border-color:rgba(201,168,106,.2);text-decoration:none;">
-                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">{{ $city }}</p>
+                <p class="text-xs uppercase tracking-widest mb-1" style="color:#c9a86a;font-family:Montserrat,sans-serif;">{{ !empty($meta['other']) ? 'Any resort ≤120 mi' : $city }}</p>
                 <p class="text-white font-bold text-lg" style="font-family:'Playfair Display',serif;">${{ number_format($meta['rate'], 0) }}</p>
                 <p class="text-[10px] uppercase tracking-wider text-gray-400" style="font-family:Montserrat,sans-serif;">each way</p>
             </a>
@@ -310,7 +445,7 @@
     <div class="max-w-6xl mx-auto px-6 md:px-16">
         <div class="text-center mb-12">
             <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c5a059;font-family:Montserrat,sans-serif;">Door to Door &bull; Winter 2026-27</p>
-            <h2 class="font-bold text-gray-900" style="font-size:2rem;font-family:'Playfair Display',serif;">Colorado Resort Trips from Denver</h2>
+            <h2 class="font-bold text-gray-900" style="font-size:2rem;font-family:'Playfair Display',serif;">Mountain Transfers from Denver</h2>
             <p class="text-gray-500 text-sm mt-2 max-w-2xl mx-auto" style="font-family:Montserrat,sans-serif;">
                 Denver to the mountains, door to door &mdash; one flat price, each way. Return trips are the exact same rate.
             </p>
@@ -321,14 +456,14 @@
             <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                     <div class="flex items-start justify-between gap-3 mb-2">
-                        <h3 class="font-bold text-gray-900 text-lg" style="font-family:'Playfair Display',serif;">Denver to {{ $city }}</h3>
+                        <h3 class="font-bold text-gray-900 text-lg" style="font-family:'Playfair Display',serif;">Denver to {{ !empty($meta['other']) ? 'Any Resort Within 120 Miles' : $city }}</h3>
                         <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded" style="background:rgba(197,160,89,0.14);color:#9a7632;font-family:Montserrat,sans-serif;">
                             Flat Rate
                         </span>
                     </div>
                     <p class="text-xs text-gray-500 mb-3" style="font-family:Montserrat,sans-serif;">{{ $meta['tagline'] }}</p>
                     <div class="flex items-center gap-4 text-xs text-gray-600 mb-4" style="font-family:Montserrat,sans-serif;">
-                        <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">route</span> ~{{ $meta['miles'] }} mi</span>
+                        <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">route</span> {{ \App\Models\PricingRate::distanceLabel($meta) }}</span>
                         <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">sync_alt</span> Round trip ${{ number_format($meta['rate'] * 2, 0) }}</span>
                     </div>
                 </div>
@@ -340,7 +475,7 @@
                     <button type="button" onclick="selectResortDestination('{{ $city }}')"
                             class="px-4 py-2 rounded text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
                             style="background:#c5a059;font-family:Montserrat,sans-serif;border:none;cursor:pointer;">
-                        Book {{ $city }}
+                        {{ !empty($meta['other']) ? 'Book a Resort' : 'Book ' . $city }}
                     </button>
                 </div>
             </div>
@@ -423,9 +558,9 @@
                     <circle cx="38" cy="38" r="7" fill="white" stroke="#c5a059" stroke-width="1.5"/>
                     <path d="M35 38l2 2 4-4" stroke="#c5a059" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Transparent Resort Pricing</h3>
+                <h3 class="font-bold text-gray-900 text-base" style="font-family:Montserrat,sans-serif;">Transparent Pricing</h3>
                 <p class="text-gray-500 text-sm leading-relaxed" style="font-family:Montserrat,sans-serif;max-width:260px;">
-                    City-specific flat resort rates for Vail, Aspen, Winter Park, Breckenridge, Beaver Creek, and Avon with instant confirmation.
+                    Flat transfer prices from Denver, and all-in Aspen chauffeur rates &mdash; gratuity and tax included.
                 </p>
             </div>
         </div>
@@ -538,11 +673,141 @@
 <script>
 $(document).ready(function () {
 
-    /* ---- Resort trips are the only service ---- */
-    window.setServiceMode = function() {
-        document.getElementById('service_type').value = 'airport';
-        updateResortDestination();
+    /* ---- Service tabs: resort trip (airport) or Aspen chauffeur (hourly) ---- */
+    const ASPEN = {
+        hourly:    {{ (float) $aspenRates['aspen_suv_hourly'] }},
+        lateMult:  {{ (float) $aspenRates['aspen_late_night_multiplier'] }},
+        lateStart: {{ \App\Models\PricingRate::LATE_NIGHT_START }},
+        lateEnd:   {{ \App\Models\PricingRate::LATE_NIGHT_END }}
     };
+    let serviceMode = 'airport';
+    const PICKUP = {
+        lat: {{ \App\Models\PricingRate::DENVER_LAT }},
+        lon: {{ \App\Models\PricingRate::DENVER_LON }},
+        freeRadius: {{ (float) \App\Models\PricingRate::pickupRates()['pickup_free_radius_miles'] }},
+        perMile: {{ (float) \App\Models\PricingRate::pickupRates()['pickup_surcharge_per_mile'] }}
+    };
+
+    /** Estimated pickup-distance charge (mirrors PricingRate::pickupSurcharge); null if the pickup has no position. */
+    function pickupSurcharge() {
+        const lat = parseFloat($('#pickup_lat').val()), lon = parseFloat($('#pickup_lon').val());
+        if ($('#pickup_lat').prop('disabled') || isNaN(lat) || isNaN(lon)) return null;
+        const r = d => d * Math.PI / 180;
+        const a = Math.sin(r(lat - PICKUP.lat) / 2) ** 2 + Math.cos(r(PICKUP.lat)) * Math.cos(r(lat)) * Math.sin(r(lon - PICKUP.lon) / 2) ** 2;
+        const miles = 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        const extra = Math.round(Math.max(0, miles - PICKUP.freeRadius));
+        return { miles: miles, extra: extra, amount: extra * PICKUP.perMile };
+    }
+    window.setPickupPoint = function (lat, lon) {
+        const ok = !isNaN(lat) && !isNaN(lon);
+        $('#pickup_lat').val(ok ? lat : '').prop('disabled', !ok);
+        $('#pickup_lon').val(ok ? lon : '').prop('disabled', !ok);
+        if (serviceMode !== 'hourly') updateResortDestination();
+    };
+    let tabMode = 'airport';   // airport | by_hour (hours only) | hourly (Aspen packages)
+    window.getServiceMode = function () { return serviceMode; };
+
+    window.setServiceMode = function (mode) {
+        tabMode = ['hourly', 'by_hour'].includes(mode) ? mode : 'airport';
+        serviceMode = tabMode === 'airport' ? 'airport' : 'hourly';
+        const aspen = serviceMode === 'hourly';
+        const byHour = tabMode === 'by_hour';
+        document.getElementById('service_type').value = serviceMode;
+        $('#tab-airport').toggleClass('is-active', tabMode === 'airport');
+        $('#tab-by-hour').toggleClass('is-active', byHour);
+        $('#tab-hourly').toggleClass('is-active', tabMode === 'hourly');
+
+        // Hourly tab: the package is fixed to hourly and only the hours picker shows
+        if (byHour) $('#package').val('hourly');
+        $('#pkg-grid').toggleClass('hours-only', byHour);
+        $('#hours-label').text(byHour ? 'How many hours?' : 'Hours');
+
+        // Only the active service's fields are required and submitted
+        $('#dropoff-wrapper').toggle(!aspen);
+        $('#package-wrapper').toggle(aspen);
+        $('#dropoff').prop({ disabled: aspen, required: !aspen });
+        $('#package').prop('disabled', !aspen);
+        $('#distance_miles').prop('disabled', aspen);
+        $('#pickup').attr('placeholder', byHour ? 'Pickup address or hotel' : (aspen ? 'Aspen hotel, address or ASE airport' : 'DEN Airport or Pickup Address'));
+
+        updateHoursVisibility();
+        updateTripType();            // one way / round trip only applies to resort trips
+        updateResortDestination();   // hides the which-resort box on the Aspen tab
+        updateBadge();
+    };
+
+    function isRoundTrip() {
+        return serviceMode !== 'hourly' && $('input[name="trip_type"]:checked').val() === 'round_trip';
+    }
+
+    function updateTripType() {
+        const resort = serviceMode !== 'hourly';
+        const round  = isRoundTrip();
+        $('#trip-type-wrap').toggle(resort);
+        $('input[name="trip_type"]').prop('disabled', !resort);
+        $('.return-field').toggle(round);
+        $('.widget-row2').toggleClass('is-round', round);
+        $('#return_date, #return_time').prop({ disabled: !round, required: round });
+        $('#return_date').attr('min', $('#date').val() || null);
+    }
+
+    function updateHoursVisibility() {
+        const showHours = serviceMode === 'hourly' && $('#package').val() === 'hourly';
+        $('#hours-wrapper').toggle(showHours);
+        $('#pkg-grid').toggleClass('no-hours', !showHours);
+        $('#hours').prop('disabled', !showHours);
+    }
+
+    /** Booked hours starting in the late-night window (mirrors PricingRate::lateNightHours). */
+    function lateNightHours(time, hours) {
+        const m = /^(\d{1,2}):(\d{2})/.exec(time || '');
+        if (!m || !hours) return 0;
+        const start = (+m[1]) * 60 + (+m[2]);
+        let late = 0;
+        for (let i = 0; i < hours; i++) {
+            const h = Math.floor(((start + i * 60) % 1440) / 60);
+            if (h >= ASPEN.lateStart || h < ASPEN.lateEnd) late++;
+        }
+        return late;
+    }
+
+    function money(n) { return '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+
+    /** Estimate shown under the fields; the server recalculates the real price. */
+    function updateAspenBadge() {
+        const $opt  = $('#package option:selected');
+        const pkg   = $opt.val();
+        const days  = parseInt($opt.data('days'), 10) || 0;
+        let hours, base, label;
+        if (pkg === 'hourly') {
+            hours = parseInt($('#hours').val(), 10) || 0;
+            base  = hours * ASPEN.hourly;
+            label = hours + ' hrs × ' + money(ASPEN.hourly);
+        } else {
+            hours = parseInt($opt.data('hours'), 10) || 0;
+            base  = parseFloat($opt.data('price')) || 0;
+            label = $opt.text().split('—')[0].trim();
+        }
+        const late = days ? 0 : lateNightHours($('#time').val(), hours);
+        const lateFee = late * ASPEN.hourly * (ASPEN.lateMult - 1);
+        let text = (tabMode === 'by_hour' ? 'Luxury SUV with chauffeur • ' + label + ' (' + $('#hours option:first').val() + '-hr minimum)' : 'Aspen Luxury SUV • ' + label) + ' • ' + money(base + lateFee);
+        if (lateFee > 0) text += ' (incl. ' + money(lateFee) + ' late night after 11 PM)';
+        text += ' • gratuity & tax included';
+        $distanceText.text(text);
+        $distanceBadge.css('display', 'flex');
+    }
+
+    function updateBadge() {
+        if (serviceMode === 'hourly') updateAspenBadge(); else updateResortDestination();
+    }
+
+    $('#package').on('change', function () { updateHoursVisibility(); updateBadge(); });
+    $('#hours, #time').on('change', updateBadge);
+    $('input[name="trip_type"]').on('change', function () { updateTripType(); updateBadge(); });
+    $('#date').on('change', function () {
+        $('#return_date').attr('min', this.value || null);
+        if ($('#return_date').val() && $('#return_date').val() < this.value) $('#return_date').val(this.value);
+    });
 
     /* ---- Resort Destination Select Helper ---- */
     const $distanceInput = $('#distance_miles');
@@ -557,13 +822,24 @@ $(document).ready(function () {
     }
 
     function updateResortDestination() {
+        const isOther = serviceMode !== 'hourly' && String($dropoffSelect.find('option:selected').data('other')) === '1';
+        $('#resort-name-wrap').toggle(isOther);
+        $('#dropoff_resort').prop({ disabled: !isOther, required: isOther });
+        if (serviceMode === 'hourly') return;
         const $opt = $dropoffSelect.find('option:selected');
         const miles = parseFloat($opt.data('miles'));
         const time  = $opt.data('time');
         const rate  = parseFloat($opt.data('rate'));
         if (!isNaN(miles) && miles > 0) {
             $distanceInput.val(miles);
-            $distanceText.text('~' + miles + ' mi • ' + time + ' • $' + rate + ' flat each way');
+            const ps = pickupSurcharge();
+            const extra = ps && ps.amount > 0 ? ps.amount : 0;
+            const perLeg = rate + extra;
+            const round = isRoundTrip();
+            let priceText = money(perLeg) + (round ? ' each way' : ' one way');
+            if (extra) priceText += ' ($' + rate + ' flat + ' + money(extra) + ' pickup distance, ~' + Math.round(ps.miles) + ' mi from Denver)';
+            if (round) priceText = money(perLeg * 2) + ' round trip • ' + priceText;
+            $distanceText.text((isOther ? time : '~' + miles + ' mi • ' + time) + ' • ' + priceText + (isOther ? ' • we confirm the distance' : ''));
             $distanceBadge.css('display', 'flex');
         } else {
             clearDistance();
@@ -571,7 +847,9 @@ $(document).ready(function () {
     }
 
     $dropoffSelect.on('change', updateResortDestination);
-    updateResortDestination();
+
+    // Open on the tab from the URL (e.g. /?service_type=hourly&package=ski_day#book from the Aspen page)
+    setServiceMode(@json(request('tab') === 'hourly' ? 'by_hour' : (request('service_type') === 'hourly' ? 'hourly' : 'airport')));
 
     window.selectResortDestination = function(cityName) {
         setServiceMode('airport');
@@ -626,6 +904,7 @@ $(document).ready(function () {
             </div>`;
 
         $input.on('input', function () {
+            if (window.setPickupPoint) window.setPickupPoint(NaN, NaN);   // typed text: no map position yet
             const term = $(this).val().trim();
             clearTimeout(searchTimeout);
 
@@ -637,13 +916,16 @@ $(document).ready(function () {
             $box.html(loadingHtml).removeClass('d-none').addClass('show');
 
             searchTimeout = setTimeout(function () {
-                // Results limited to Colorado and ranked by distance from Denver.
-                // bbox is minLon,minLat,maxLon,maxLat (Colorado); lat/lon ranks Denver results higher.
+                // Results limited to Colorado and ranked by distance from Denver (resort trips)
+                // or from Aspen (Aspen chauffeur). bbox is minLon,minLat,maxLon,maxLat (Colorado).
+                const bias = window.getServiceMode && window.getServiceMode() === 'hourly'
+                           ? '&lat=39.1911&lon=-106.8175'   // Aspen
+                           : '&lat=39.7392&lon=-104.9903';  // Denver
                 const url = 'https://photon.komoot.io/api/'
                           + '?q='    + encodeURIComponent(term)
                           + '&limit=8&lang=en'
-                          + '&lat=39.7392&lon=-104.9903&zoom=10'   // rank Denver-area results first
-                          + '&bbox=-109.06,36.99,-102.04,41.01'; // all trips start in Colorado
+                          + bias + '&zoom=10'
+                          + '&bbox=-109.06,36.99,-102.04,41.01'; // all trips are in Colorado
 
                 fetch(url)
                     .then(r => r.json())
@@ -691,6 +973,7 @@ $(document).ready(function () {
             const lon  = parseFloat($item.data('lon'));
             if (!text) return;
             $input.val(text);
+            if (window.setPickupPoint) window.setPickupPoint(lat, lon);
             $box.removeClass('show').addClass('d-none').html('');
         });
 
@@ -725,6 +1008,7 @@ $(document).ready(function () {
                     const lat  = parseFloat($active.data('lat'));
                     const lon  = parseFloat($active.data('lon'));
                     $input.val(text);
+                    if (window.setPickupPoint) window.setPickupPoint(lat, lon);
                     $box.removeClass('show').addClass('d-none').html('');
                 }
             } else if (e.key === 'Escape') {

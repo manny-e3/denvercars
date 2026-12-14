@@ -15,10 +15,13 @@ class RideBooking extends Model
         'vehicle_id',
         'vehicle_name',
         'service_type',
+        'trip_type',
         'pickup',
         'dropoff',
         'date',
         'time',
+        'return_date',
+        'return_time',
         'passengers',
         'luggage',
         'duration',
@@ -32,7 +35,13 @@ class RideBooking extends Model
 
     protected $casts = [
         'date' => 'date',
+        'return_date' => 'date',
     ];
+
+    public function isRoundTrip(): bool
+    {
+        return $this->trip_type === 'round_trip' && $this->return_date !== null;
+    }
 
     /**
      * Status badge color map.
