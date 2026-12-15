@@ -30,7 +30,7 @@
 <table class="detail-table">
     <tr>
         <td>Service</td>
-        <td>{{ $booking->service_type === 'hourly' ? 'Aspen Private Chauffeur' : 'Resort Trip — ' . ($booking->isRoundTrip() ? 'Round Trip' : 'One Way') }}</td>
+        <td>{{ $booking->serviceLabel() }}</td>
     </tr>
     <tr>
         <td>Date</td>

@@ -14,24 +14,26 @@ use App\Mail\CustomerBookingConfirmation;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class BookingController extends Controller
 {
     /**
-     * Trip fields shared by search, checkout and passenger steps, for both services:
-     *  - airport: Denver → resort city at the city's flat rate
-     *  - hourly : Aspen private chauffeur (hourly or package), priced by PricingRate::aspenQuote()
+     * Trip fields shared by search, checkout and passenger steps, for all three services:
+     *  - airport : Denver → resort city at the city's flat rate (+ pickup-distance charge)
+     *  - transfer: point-to-point ride, any pickup → any drop-off address, priced by road miles
+     *  - hourly  : chauffeur by the hour or an Aspen package, priced by PricingRate::aspenQuote()
      */
     private function tripRules(Request $request): array
     {
         $rules = [
-            'service_type' => 'required|in:airport,hourly',
+            'service_type' => 'required|in:airport,transfer,hourly',
             'pickup'       => 'required|string|max:255',
             'date'         => 'required|date|after_or_equal:today',
             'time'         => ['required', 'string', 'regex:/^([01]\d|2[0-3]):[0-5]\d$/'],
             'passengers'   => 'required|integer|min:1|max:7',
             'luggage'      => 'required|integer|min:0|max:7',
-            // Position picked in the address autocomplete (fallback only; the server geocodes the address)
+            // Positions picked in the address autocomplete (the server re-checks them)
             'pickup_lat'   => 'nullable|numeric|between:-90,90',
             'pickup_lon'   => 'nullable|numeric|between:-180,180',
         ];
@@ -40,31 +42,38 @@ class BookingController extends Controller
             $min = (int) PricingRate::aspenRates()['aspen_minimum_hours'];
             $rules['package'] = ['required', Rule::in(array_keys(PricingRate::aspenPackages()))];
             $rules['hours']   = ['nullable', 'required_if:package,hourly', 'integer', 'min:' . $min, 'max:' . PricingRate::ASPEN_MAX_HOURS];
-        } else {
-            $rules['dropoff'] = ['required', 'string', Rule::in(PricingRate::allowedDestinationNames())];
-            // "Any resort within 120 miles": the customer names the resort
-            $rules['dropoff_resort'] = ['nullable', 'required_if:dropoff,' . PricingRate::ANY_RESORT, 'string', 'max:120'];
 
-            // One way, or round trip back from the resort to the original pickup
-            $rules['trip_type']   = ['nullable', 'in:one_way,round_trip'];
-            $rules['return_date'] = ['nullable', 'required_if:trip_type,round_trip', 'date', 'after_or_equal:date'];
-            $rules['return_time'] = ['nullable', 'required_if:trip_type,round_trip', 'string', 'regex:/^([01]\d|2[0-3]):[0-5]\d$/',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($request->input('trip_type') === 'round_trip'
-                        && $request->input('return_date') === $request->input('date')
-                        && $value <= (string) $request->input('time')) {
-                        $fail('For a same-day return, the return time must be after the pickup time.');
-                    }
-                },
-            ];
+            return $rules;
         }
+
+        if ($request->input('service_type') === 'airport') {
+            $rules['dropoff'] = ['required', 'string', Rule::in(PricingRate::allowedDestinationNames())];
+        }
+        // Hotel or street address at the destination
+        $rules['dropoff_address'] = ['required', 'string', 'max:255'];
+        $rules['dropoff_lat']     = 'nullable|numeric|between:-90,90';
+        $rules['dropoff_lon']     = 'nullable|numeric|between:-180,180';
+
+        // One way, or round trip back to the original pickup
+        $rules['trip_type']   = ['nullable', 'in:one_way,round_trip'];
+        $rules['return_date'] = ['nullable', 'required_if:trip_type,round_trip', 'date', 'after_or_equal:date'];
+        $rules['return_time'] = ['nullable', 'required_if:trip_type,round_trip', 'string', 'regex:/^([01]\d|2[0-3]):[0-5]\d$/',
+            function ($attribute, $value, $fail) use ($request) {
+                if ($request->input('trip_type') === 'round_trip'
+                    && $request->input('return_date') === $request->input('date')
+                    && $value <= (string) $request->input('time')) {
+                    $fail('For a same-day return, the return time must be after the pickup time.');
+                }
+            },
+        ];
 
         return $rules;
     }
 
     /**
      * Server-side price for a validated trip. Never trust a client-supplied total.
-     * Adds: total, quote (Aspen breakdown or null), dropoff/duration for Aspen bookings.
+     * Adds: total, dropoff_label, and per service: quote (hourly), base_fare + pickup_surcharge (airport),
+     * base_fare + transfer (point-to-point), legs (airport/transfer).
      */
     private function priceTrip(array $trip): array
     {
@@ -72,33 +81,80 @@ class BookingController extends Controller
             $quote = PricingRate::aspenQuote($trip['package'], isset($trip['hours']) ? (int) $trip['hours'] : null, $trip['time']);
             $trip['hours']    = $quote['hours'];
             $trip['duration'] = $quote['hours'];
-            $trip['dropoff']  = 'Aspen / Snowmass — ' . $quote['label'];
-            unset($trip['trip_type'], $trip['return_date'], $trip['return_time']);
+            $trip['dropoff']  = $trip['package'] === 'hourly' ? $quote['label'] : 'Aspen / Snowmass — ' . $quote['label'];
+            $trip['dropoff_label'] = $trip['dropoff'];
+            unset($trip['trip_type'], $trip['return_date'], $trip['return_time'], $trip['dropoff_address'], $trip['dropoff_lat'], $trip['dropoff_lon']);
             $trip['total']    = $quote['total'];
             $trip['quote']    = $quote;
+
+            return $trip;
+        }
+
+        if ($trip['service_type'] === 'transfer') {
+            // Point-to-point: priced by estimated road miles between the two addresses
+            $trip['transfer']      = PricingRate::transferQuote($this->rideMiles($trip));
+            $trip['base_fare']     = $trip['transfer']['fare'];
+            $trip['distance_miles'] = $trip['transfer']['road_miles'];
+            $trip['dropoff']       = $trip['dropoff_address'];
+            $trip['dropoff_label'] = $trip['dropoff_address'];
+            unset($trip['pickup_surcharge']);
         } else {
             // Flat resort rate + pickup-distance charge for pickups far from Denver
             $trip['base_fare']        = PricingRate::rateFor($trip['dropoff']);
             $trip['pickup_surcharge'] = PricingRate::pickupSurcharge(
                 PickupLocator::locate($trip['pickup'], $trip['pickup_lat'] ?? null, $trip['pickup_lon'] ?? null)
             );
-            $trip['total'] = round($trip['base_fare'] + $trip['pickup_surcharge']['amount'], 2);
-            $trip['quote'] = null;
-            if ($trip['dropoff'] !== PricingRate::ANY_RESORT) {
-                unset($trip['dropoff_resort']);
-            }
-            unset($trip['package'], $trip['hours'], $trip['duration']);
-
-            // Round trip: the return leg is the same flat rate (and the same pickup-distance charge)
-            $trip['trip_type'] = ($trip['trip_type'] ?? 'one_way') === 'round_trip' ? 'round_trip' : 'one_way';
-            $trip['legs']      = $trip['trip_type'] === 'round_trip' ? 2 : 1;
-            if ($trip['legs'] === 1) {
-                unset($trip['return_date'], $trip['return_time']);
-            }
-            $trip['total'] = round($trip['total'] * $trip['legs'], 2);
+            $trip['dropoff_label'] = ($trip['dropoff'] === PricingRate::ANY_RESORT ? 'Resort within 120 miles' : $trip['dropoff'])
+                . ' — ' . $trip['dropoff_address'];
         }
 
+        $perLeg = $trip['base_fare'] + ($trip['pickup_surcharge']['amount'] ?? 0);
+        $trip['quote'] = null;
+        unset($trip['package'], $trip['hours'], $trip['duration']);
+
+        // Round trip: the return leg costs the same as the outbound
+        $trip['trip_type'] = ($trip['trip_type'] ?? 'one_way') === 'round_trip' ? 'round_trip' : 'one_way';
+        $trip['legs']      = $trip['trip_type'] === 'round_trip' ? 2 : 1;
+        if ($trip['legs'] === 1) {
+            unset($trip['return_date'], $trip['return_time']);
+        }
+        $trip['total'] = round($perLeg * $trip['legs'], 2);
+
         return $trip;
+    }
+
+    /**
+     * Straight-line miles between pickup and drop-off for a point-to-point ride.
+     * Uses the places picked in the autocomplete; if the server's own lookup of both
+     * addresses is clearly farther apart, that wins (so edited coordinates can't lower the price).
+     */
+    private function rideMiles(array $trip): float
+    {
+        $from = PickupLocator::candidates($trip['pickup'], $trip['pickup_lat'] ?? null, $trip['pickup_lon'] ?? null);
+        $to   = PickupLocator::candidates($trip['dropoff_address'], $trip['dropoff_lat'] ?? null, $trip['dropoff_lon'] ?? null);
+
+        $a = $from['client'] ?? $from['server'];
+        $b = $to['client'] ?? $to['server'];
+        $errors = [];
+        if (!$a) {
+            $errors['pickup'] = "We couldn't find the pickup address on the map. Please choose it from the suggestions.";
+        }
+        if (!$b) {
+            $errors['dropoff_address'] = "We couldn't find the drop-off address on the map. Please choose it from the suggestions.";
+        }
+        if ($errors) {
+            throw ValidationException::withMessages($errors);
+        }
+
+        $miles = PricingRate::milesBetween($a['lat'], $a['lon'], $b['lat'], $b['lon']);
+        if ($from['server'] && $to['server']) {
+            $check = PricingRate::milesBetween($from['server']['lat'], $from['server']['lon'], $to['server']['lat'], $to['server']['lon']);
+            if ($check > $miles + 10) {
+                $miles = $check;
+            }
+        }
+
+        return $miles;
     }
 
     /** Booking-note line explaining the pickup-distance charge (empty for Aspen trips). */
@@ -300,7 +356,7 @@ class BookingController extends Controller
                 'return_date'    => $pendingBooking['return_date'] ?? null,
                 'return_time'    => $pendingBooking['return_time'] ?? null,
                 'pickup'         => $pendingBooking['pickup'],
-                'dropoff'        => trim(($pendingBooking['dropoff'] ?? '') . (!empty($pendingBooking['dropoff_resort']) ? ': ' . $pendingBooking['dropoff_resort'] : '')) ?: null,
+                'dropoff'        => mb_substr($pendingBooking['dropoff_label'] ?? $pendingBooking['dropoff'] ?? '', 0, 255) ?: null,
                 'date'           => $pendingBooking['date'],
                 'time'           => $pendingBooking['time'],
                 'passengers'     => $pendingBooking['passengers'],
@@ -312,9 +368,14 @@ class BookingController extends Controller
                 'notes'          => trim(
                     (!empty($pendingBooking['quote']) ? '[Aspen Chauffeur] ' . $pendingBooking['quote']['summary'] . "\n" : '')
                     . (($pendingBooking['trip_type'] ?? '') === 'round_trip'
-                        ? '[Round trip] Return ' . $pendingBooking['return_date'] . ' at ' . $pendingBooking['return_time'] . ' from ' . trim(($pendingBooking['dropoff_resort'] ?? '') ?: $pendingBooking['dropoff']) . ' back to ' . $pendingBooking['pickup'] . "\n"
+                        ? '[Round trip] Return ' . $pendingBooking['return_date'] . ' at ' . $pendingBooking['return_time'] . ' from ' . ($pendingBooking['dropoff_address'] ?? $pendingBooking['dropoff']) . ' back to ' . $pendingBooking['pickup'] . "\n"
                         : '')
                     . $this->pickupSurchargeNote($pendingBooking)
+                    . (!empty($pendingBooking['transfer'])
+                        ? sprintf("[Point-to-point] ~%d road mi (est.) x $%s + $%s base = $%s per leg\n",
+                            $pendingBooking['transfer']['road_miles'], number_format($pendingBooking['transfer']['per_mile'], 2),
+                            number_format($pendingBooking['transfer']['base'], 2), number_format($pendingBooking['transfer']['fare'], 2))
+                        : '')
                     . ($pendingBooking['notes'] ?? '')
                 ) ?: null,
                 'payment_method' => $request->payment_method,

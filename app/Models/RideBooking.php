@@ -43,6 +43,18 @@ class RideBooking extends Model
         return $this->trip_type === 'round_trip' && $this->return_date !== null;
     }
 
+    /** Customer-facing service name, e.g. "Resort Trip — Round Trip". */
+    public function serviceLabel(): string
+    {
+        $legs = $this->isRoundTrip() ? 'Round Trip' : 'One Way';
+
+        return match ($this->service_type) {
+            'hourly'   => 'Hourly Chauffeur',
+            'transfer' => 'Point-to-Point Ride — ' . $legs,
+            default    => 'Resort Trip — ' . $legs,
+        };
+    }
+
     /**
      * Status badge color map.
      */

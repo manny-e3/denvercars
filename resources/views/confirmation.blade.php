@@ -222,18 +222,18 @@
                     <div class="flex gap-3">
                         <span class="material-symbols-outlined text-primary text-xl">schedule</span>
                         <div>
-                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Aspen Chauffeur</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Chauffeur Service</p>
                             <p class="font-body-md text-body-md text-white">{{ $booking['quote']['label'] }}</p>
                         </div>
                     </div>
                 @endif
 
-                @if($booking['service_type'] === 'airport')
+                @if($booking['service_type'] !== 'hourly')
                     <div class="flex gap-3">
                         <span class="material-symbols-outlined text-primary text-xl">location_on</span>
                         <div>
                             <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dropoff</p>
-                            <p class="font-body-md text-body-md text-white">{{ $booking['dropoff'] }}{{ !empty($booking['dropoff_resort']) ? ': ' . $booking['dropoff_resort'] : '' }}</p>
+                            <p class="font-body-md text-body-md text-white">{{ $booking['dropoff_label'] ?? $booking['dropoff'] }}</p>
                         </div>
                     </div>
                 @endif

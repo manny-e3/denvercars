@@ -39,7 +39,7 @@
                                     <div class="row gy-3">
                                         <div class="col-sm-6">
                                             <div class="text-soft overline-title mb-1">Service Type</div>
-                                            <div class="fw-medium">{{ $ride->service_type === 'airport' ? '✈ Resort Trip — ' . ($ride->isRoundTrip() ? 'Round Trip' : 'One Way') : '⏱ Aspen Chauffeur' }}</div>
+                                            <div class="fw-medium">{{ $ride->serviceLabel() }}</div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="text-soft overline-title mb-1">Vehicle</div>

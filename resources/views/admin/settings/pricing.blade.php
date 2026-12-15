@@ -55,6 +55,8 @@
                                                         <em class="icon ni ni-alarm-alt-fill mr-1"></em> Peak-Hour Rules
                                                     @elseif($category === 'destinations')
                                                         <em class="icon ni ni-map-pin-fill mr-1"></em> Colorado Resort Destination Rates
+                                                    @elseif($category === 'transfer')
+                                                        <em class="icon ni ni-navigate-fill mr-1"></em> Point-to-Point Ride Rates (Book a Ride)
                                                     @elseif($category === 'pickup_distance')
                                                         <em class="icon ni ni-map-fill mr-1"></em> Pickup Distance Surcharge (Resort Trips)
                                                     @elseif($category === 'aspen_chauffeur')

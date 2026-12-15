@@ -35,8 +35,12 @@
                     <input type="hidden" name="package" value="{{ $search['package'] }}">
                     @if($search['package'] === 'hourly')<input type="hidden" name="hours" value="{{ $search['hours'] }}">@endif
                 @else
-                    <input type="hidden" name="dropoff" value="{{ $search['dropoff'] }}">
-                    @if(!empty($search['dropoff_resort']))<input type="hidden" name="dropoff_resort" value="{{ $search['dropoff_resort'] }}">@endif
+                    @if($search['service_type'] === 'airport')<input type="hidden" name="dropoff" value="{{ $search['dropoff'] }}">@endif
+                    <input type="hidden" name="dropoff_address" value="{{ $search['dropoff_address'] }}">
+                    @if(isset($search['dropoff_lat'], $search['dropoff_lon']))
+                        <input type="hidden" name="dropoff_lat" value="{{ $search['dropoff_lat'] }}">
+                        <input type="hidden" name="dropoff_lon" value="{{ $search['dropoff_lon'] }}">
+                    @endif
                     <input type="hidden" name="trip_type" value="{{ $search['trip_type'] ?? 'one_way' }}">
                     @if(($search['trip_type'] ?? '') === 'round_trip')
                         <input type="hidden" name="return_date" value="{{ $search['return_date'] }}">
@@ -164,18 +168,18 @@
                     <div class="flex gap-3">
                         <span class="material-symbols-outlined text-primary text-xl">schedule</span>
                         <div>
-                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Aspen Chauffeur</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Chauffeur Service</p>
                             <p class="font-body-md text-body-md text-white">{{ $search['quote']['label'] }}</p>
                         </div>
                     </div>
                 @endif
 
-                @if($search['service_type'] === 'airport')
+                @if($search['service_type'] !== 'hourly')
                     <div class="flex gap-3">
                         <span class="material-symbols-outlined text-primary text-xl">location_on</span>
                         <div>
                             <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dropoff</p>
-                            <p class="font-body-md text-body-md text-white">{{ $search['dropoff'] }}{{ !empty($search['dropoff_resort']) ? ': ' . $search['dropoff_resort'] : '' }}</p>
+                            <p class="font-body-md text-body-md text-white">{{ $search['dropoff_label'] ?? $search['dropoff'] }}</p>
                         </div>
                     </div>
                 @endif

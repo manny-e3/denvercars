@@ -116,11 +116,11 @@
                 <button type="button" id="tab-airport" class="svc-tab is-active" onclick="setServiceMode('airport')">
                     Book a Resort Trip
                 </button>
-                <button type="button" id="tab-by-hour" class="svc-tab" onclick="setServiceMode('by_hour')">
-                    Hourly
+                <button type="button" id="tab-transfer" class="svc-tab" onclick="setServiceMode('transfer')">
+                    Book a Ride
                 </button>
                 <button type="button" id="tab-hourly" class="svc-tab" onclick="setServiceMode('hourly')">
-                    Aspen Chauffeur
+                    Hourly
                 </button>
             </div>
 
@@ -132,6 +132,14 @@
                 {{-- Pickup position from the autocomplete (the server re-checks it for the distance charge) --}}
                 <input type="hidden" id="pickup_lat" name="pickup_lat" value="{{ request('pickup_lat', '') }}" {{ request('pickup_lat') ? '' : 'disabled' }}>
                 <input type="hidden" id="pickup_lon" name="pickup_lon" value="{{ request('pickup_lon', '') }}" {{ request('pickup_lon') ? '' : 'disabled' }}>
+                <input type="hidden" id="dropoff_lat" name="dropoff_lat" value="{{ request('dropoff_lat', '') }}" {{ request('dropoff_lat') ? '' : 'disabled' }}>
+                <input type="hidden" id="dropoff_lon" name="dropoff_lon" value="{{ request('dropoff_lon', '') }}" {{ request('dropoff_lon') ? '' : 'disabled' }}>
+
+                @if($errors->any())
+                    <div role="alert" style="margin-bottom:14px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.78rem;color:#b91c1c;">
+                        @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+                    </div>
+                @endif
 
                 {{-- One way / round trip (resort trips only) --}}
                 <div id="trip-type-wrap" class="trip-type" role="radiogroup" aria-label="Trip type">
@@ -184,14 +192,14 @@
                     <div id="package-wrapper" style="display:none;">
                         <div class="pkg-grid" id="pkg-grid">
                             <div id="pkg-col">
-                                <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Aspen Service</label>
+                                <label style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Service</label>
                                 <div style="position:relative;">
                                     <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">schedule</span>
                                     <select id="package" name="package" disabled style="width:100%;height:40px;padding:9px 28px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;background:#fff;box-sizing:border-box;appearance:none;">
                                         @foreach($aspenPackages as $key => $pkg)
                                             <option value="{{ $key }}" data-price="{{ $pkg['price'] }}" data-hours="{{ $pkg['hours'] }}" data-days="{{ $pkg['days'] }}"
                                                     {{ request('package', 'hourly') === $key ? 'selected' : '' }}>
-                                                {{ $pkg['short'] }}{{ $pkg['price'] ? ' — $' . number_format($pkg['price']) : ' — $' . number_format($aspenRates['aspen_suv_hourly']) . '/hr' }}
+                                                {{ $key === 'hourly' ? 'By the hour — $' . number_format($aspenRates['aspen_suv_hourly']) . '/hr' : 'Aspen ' . $pkg['short'] . ' — $' . number_format($pkg['price']) }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -211,6 +219,9 @@
                             </div>
                         </div>
                     </div>
+
+                    {{-- Book a Ride: the drop-off address block moves here (see setServiceMode) --}}
+                    <div id="dropoff-addr-cell" style="display:none;"></div>
                     </div>
 
                         {{-- Luggage --}}
@@ -253,18 +264,24 @@
                     </div>
                 </div>
 
+                {{-- Drop-off address: shown under row 1 on the resort trip tab --}}
+                <div id="dropoff-addr-row" style="display:none;margin-bottom:10px;">
+                    <div id="dropoff-addr-block">
+                        <label for="dropoff_address" id="dropoff-addr-label" style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Drop-off Address</label>
+                        <div style="position:relative;">
+                            <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:17px;color:#c5a059;">location_on</span>
+                            <input type="text" id="dropoff_address" name="dropoff_address" maxlength="255" autocomplete="off" disabled
+                                   value="{{ request('dropoff_address', '') }}" placeholder="Hotel or address"
+                                   style="width:100%;height:40px;padding:9px 12px 9px 34px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
+                            <div id="dropoff-suggestions" class="dv-suggestions d-none" role="listbox"></div>
+                        </div>
+                    </div>
+                </div>
+
                 {{-- Route & Resort Rate Summary Bar (shown below Row 1 so inputs never shift) --}}
                 <div id="distance-badge" style="display:none;margin-bottom:10px;padding:7px 12px;background:#fffbf2;border:1px solid rgba(197,160,89,0.35);border-radius:4px;font-family:Montserrat,sans-serif;font-size:.75rem;color:#9a7632;font-weight:600;align-items:center;gap:6px;">
                     <span class="material-symbols-outlined" style="font-size:15px;color:#c5a059;">route</span>
                     <span id="distance-text"></span>
-                </div>
-
-                {{-- "Any resort within 120 miles": which resort? --}}
-                <div id="resort-name-wrap" style="display:none;margin-bottom:10px;">
-                    <label for="dropoff_resort" style="display:block;font-family:Montserrat,sans-serif;font-size:.67rem;font-weight:600;color:#9ca3af;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;">Which resort? (within 120 miles of Denver)</label>
-                    <input type="text" id="dropoff_resort" name="dropoff_resort" maxlength="120" disabled
-                           value="{{ request('dropoff_resort', '') }}" placeholder="e.g. Keystone, Copper Mountain, Loveland"
-                           style="width:100%;height:40px;padding:9px 12px;border:1px solid #e5e7eb;border-radius:4px;font-family:Montserrat,sans-serif;font-size:.83rem;color:#374151;outline:none;box-sizing:border-box;">
                 </div>
 
                 {{-- Row 2: Date | Time | Reserve Now --}}
@@ -702,39 +719,85 @@ $(document).ready(function () {
         const ok = !isNaN(lat) && !isNaN(lon);
         $('#pickup_lat').val(ok ? lat : '').prop('disabled', !ok);
         $('#pickup_lon').val(ok ? lon : '').prop('disabled', !ok);
-        if (serviceMode !== 'hourly') updateResortDestination();
+        updateBadge();
     };
-    let tabMode = 'airport';   // airport | by_hour (hours only) | hourly (Aspen packages)
+    window.setDropoffPoint = function (lat, lon) {
+        const ok = !isNaN(lat) && !isNaN(lon);
+        $('#dropoff_lat').val(ok ? lat : '').prop('disabled', !ok);
+        $('#dropoff_lon').val(ok ? lon : '').prop('disabled', !ok);
+        updateBadge();
+    };
+    const TRANSFER = {
+        base:    {{ (float) \App\Models\PricingRate::transferRates()['transfer_base_fare'] }},
+        perMile: {{ (float) \App\Models\PricingRate::transferRates()['transfer_per_mile'] }},
+        minimum: {{ (float) \App\Models\PricingRate::transferRates()['transfer_minimum_fare'] }},
+        roadFactor: {{ \App\Models\PricingRate::ROAD_FACTOR }}
+    };
+    function pointOf(latSel, lonSel) {
+        const lat = parseFloat($(latSel).val()), lon = parseFloat($(lonSel).val());
+        return ($(latSel).prop('disabled') || isNaN(lat) || isNaN(lon)) ? null : { lat: lat, lon: lon };
+    }
+    function haversine(a, b) {
+        const r = d => d * Math.PI / 180;
+        const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lon - a.lon) / 2) ** 2;
+        return 3958.8 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    }
     window.getServiceMode = function () { return serviceMode; };
 
     window.setServiceMode = function (mode) {
-        tabMode = ['hourly', 'by_hour'].includes(mode) ? mode : 'airport';
-        serviceMode = tabMode === 'airport' ? 'airport' : 'hourly';
-        const aspen = serviceMode === 'hourly';
-        const byHour = tabMode === 'by_hour';
+        serviceMode = ['transfer', 'hourly'].includes(mode) ? mode : 'airport';
+        const hourly = serviceMode === 'hourly', transfer = serviceMode === 'transfer', resort = serviceMode === 'airport';
         document.getElementById('service_type').value = serviceMode;
-        $('#tab-airport').toggleClass('is-active', tabMode === 'airport');
-        $('#tab-by-hour').toggleClass('is-active', byHour);
-        $('#tab-hourly').toggleClass('is-active', tabMode === 'hourly');
-
-        // Hourly tab: the package is fixed to hourly and only the hours picker shows
-        if (byHour) $('#package').val('hourly');
-        $('#pkg-grid').toggleClass('hours-only', byHour);
-        $('#hours-label').text(byHour ? 'How many hours?' : 'Hours');
+        $('#tab-airport').toggleClass('is-active', resort);
+        $('#tab-transfer').toggleClass('is-active', transfer);
+        $('#tab-hourly').toggleClass('is-active', hourly);
 
         // Only the active service's fields are required and submitted
-        $('#dropoff-wrapper').toggle(!aspen);
-        $('#package-wrapper').toggle(aspen);
-        $('#dropoff').prop({ disabled: aspen, required: !aspen });
-        $('#package').prop('disabled', !aspen);
-        $('#distance_miles').prop('disabled', aspen);
-        $('#pickup').attr('placeholder', byHour ? 'Pickup address or hotel' : (aspen ? 'Aspen hotel, address or ASE airport' : 'DEN Airport or Pickup Address'));
+        $('#dropoff-wrapper').toggle(resort);
+        $('#package-wrapper').toggle(hourly);
+        $('#dropoff').prop({ disabled: !resort, required: resort });
+        $('#package').prop('disabled', !hourly);
+        $('#distance_miles').prop('disabled', !resort);
+        $('#pickup').attr('placeholder', transfer ? 'Pickup address, hotel or airport' : (hourly ? 'Hotel, address or airport' : 'DEN Airport or Pickup Address'));
+
+        // Drop-off address: in row 1 for a ride, under row 1 for a resort trip
+        $('#dropoff-addr-block').appendTo(transfer ? '#dropoff-addr-cell' : '#dropoff-addr-row');
+        $('#dropoff-addr-cell').toggle(transfer);
 
         updateHoursVisibility();
-        updateTripType();            // one way / round trip only applies to resort trips
-        updateResortDestination();   // hides the which-resort box on the Aspen tab
+        updateTripType();            // one way / round trip: resort trips and rides
+        updateDropoffAddress();
         updateBadge();
     };
+
+    function updateDropoffAddress() {
+        const transfer = serviceMode === 'transfer';
+        const city = serviceMode === 'airport' ? ($dropoffSelect.val() || '') : '';
+        const anyResort = String($dropoffSelect.find('option:selected').data('other')) === '1';
+        const resort = serviceMode === 'airport';
+        const show = transfer || resort;   // always shown for resort trips and rides
+        $('#dropoff-addr-row').toggle(resort);
+        $('#dropoff_address').prop({ disabled: !show, required: show });
+        $('#dropoff-addr-label').text(transfer || !city ? 'Drop-off Address' : (anyResort ? 'Drop-off Address — resort & hotel (within 120 miles)' : 'Drop-off Address in ' + city));
+        $('#dropoff_address').attr('placeholder', transfer ? 'Hotel, address or airport' : (!city ? 'Hotel or address at your resort' : (anyResort ? 'e.g. Keystone Lodge, Keystone' : 'Hotel or address in ' + city)));
+    }
+
+    /** Estimated point-to-point fare (mirrors PricingRate::transferQuote). */
+    function updateTransferBadge() {
+        const a = pointOf('#pickup_lat', '#pickup_lon'), b = pointOf('#dropoff_lat', '#dropoff_lon');
+        if (!a || !b) {
+            $distanceText.text('Choose the pickup and drop-off from the suggestions to see your price • Luxury SUV');
+            $distanceBadge.css('display', 'flex');
+            return;
+        }
+        const road = Math.max(1, Math.round(haversine(a, b) * TRANSFER.roadFactor));
+        const fare = Math.round(Math.max(TRANSFER.minimum, TRANSFER.base + road * TRANSFER.perMile));
+        const text = isRoundTrip()
+            ? money(fare * 2) + ' round trip • ' + money(fare) + ' each way'
+            : money(fare) + ' one way';
+        $distanceText.text('~' + road + ' road mi • ' + text + ' • Luxury SUV');
+        $distanceBadge.css('display', 'flex');
+    }
 
     function isRoundTrip() {
         return serviceMode !== 'hourly' && $('input[name="trip_type"]:checked').val() === 'round_trip';
@@ -790,7 +853,7 @@ $(document).ready(function () {
         }
         const late = days ? 0 : lateNightHours($('#time').val(), hours);
         const lateFee = late * ASPEN.hourly * (ASPEN.lateMult - 1);
-        let text = (tabMode === 'by_hour' ? 'Luxury SUV with chauffeur • ' + label + ' (' + $('#hours option:first').val() + '-hr minimum)' : 'Aspen Luxury SUV • ' + label) + ' • ' + money(base + lateFee);
+        let text = (pkg === 'hourly' ? 'Luxury SUV with chauffeur • ' + label + ' (' + $('#hours option:first').val() + '-hr minimum)' : 'Aspen Luxury SUV • ' + label) + ' • ' + money(base + lateFee);
         if (lateFee > 0) text += ' (incl. ' + money(lateFee) + ' late night after 11 PM)';
         text += ' • gratuity & tax included';
         $distanceText.text(text);
@@ -798,7 +861,9 @@ $(document).ready(function () {
     }
 
     function updateBadge() {
-        if (serviceMode === 'hourly') updateAspenBadge(); else updateResortDestination();
+        if (serviceMode === 'hourly') updateAspenBadge();
+        else if (serviceMode === 'transfer') updateTransferBadge();
+        else updateResortDestination();
     }
 
     $('#package').on('change', function () { updateHoursVisibility(); updateBadge(); });
@@ -822,10 +887,8 @@ $(document).ready(function () {
     }
 
     function updateResortDestination() {
-        const isOther = serviceMode !== 'hourly' && String($dropoffSelect.find('option:selected').data('other')) === '1';
-        $('#resort-name-wrap').toggle(isOther);
-        $('#dropoff_resort').prop({ disabled: !isOther, required: isOther });
-        if (serviceMode === 'hourly') return;
+        if (serviceMode !== 'airport') return;
+        const isOther = String($dropoffSelect.find('option:selected').data('other')) === '1';
         const $opt = $dropoffSelect.find('option:selected');
         const miles = parseFloat($opt.data('miles'));
         const time  = $opt.data('time');
@@ -846,10 +909,10 @@ $(document).ready(function () {
         }
     }
 
-    $dropoffSelect.on('change', updateResortDestination);
+    $dropoffSelect.on('change', function () { updateDropoffAddress(); updateResortDestination(); });
 
     // Open on the tab from the URL (e.g. /?service_type=hourly&package=ski_day#book from the Aspen page)
-    setServiceMode(@json(request('tab') === 'hourly' ? 'by_hour' : (request('service_type') === 'hourly' ? 'hourly' : 'airport')));
+    setServiceMode(@json(request('tab') === 'hourly' || request('service_type') === 'hourly' ? 'hourly' : (request('service_type') === 'transfer' || request('tab') === 'ride' ? 'transfer' : 'airport')));
 
     window.selectResortDestination = function(cityName) {
         setServiceMode('airport');
@@ -892,7 +955,7 @@ $(document).ready(function () {
     }
 
     /* ---- Photon autocomplete setup ---- */
-    function setupLocationSearch(inputId, suggestionsId) {
+    function setupLocationSearch(inputId, suggestionsId, onPoint) {
         let searchTimeout;
         const $input = $(inputId);
         const $box   = $(suggestionsId);
@@ -904,7 +967,7 @@ $(document).ready(function () {
             </div>`;
 
         $input.on('input', function () {
-            if (window.setPickupPoint) window.setPickupPoint(NaN, NaN);   // typed text: no map position yet
+            if (onPoint) onPoint(NaN, NaN);   // typed text: no map position yet
             const term = $(this).val().trim();
             clearTimeout(searchTimeout);
 
@@ -918,7 +981,7 @@ $(document).ready(function () {
             searchTimeout = setTimeout(function () {
                 // Results limited to Colorado and ranked by distance from Denver (resort trips)
                 // or from Aspen (Aspen chauffeur). bbox is minLon,minLat,maxLon,maxLat (Colorado).
-                const bias = window.getServiceMode && window.getServiceMode() === 'hourly'
+                const bias = window.getServiceMode && window.getServiceMode() === 'hourly' && $('#package').val() !== 'hourly'
                            ? '&lat=39.1911&lon=-106.8175'   // Aspen
                            : '&lat=39.7392&lon=-104.9903';  // Denver
                 const url = 'https://photon.komoot.io/api/'
@@ -973,7 +1036,7 @@ $(document).ready(function () {
             const lon  = parseFloat($item.data('lon'));
             if (!text) return;
             $input.val(text);
-            if (window.setPickupPoint) window.setPickupPoint(lat, lon);
+            if (onPoint) onPoint(lat, lon);
             $box.removeClass('show').addClass('d-none').html('');
         });
 
@@ -1008,7 +1071,7 @@ $(document).ready(function () {
                     const lat  = parseFloat($active.data('lat'));
                     const lon  = parseFloat($active.data('lon'));
                     $input.val(text);
-                    if (window.setPickupPoint) window.setPickupPoint(lat, lon);
+                    if (onPoint) onPoint(lat, lon);
                     $box.removeClass('show').addClass('d-none').html('');
                 }
             } else if (e.key === 'Escape') {
@@ -1024,7 +1087,8 @@ $(document).ready(function () {
         });
     }
 
-    setupLocationSearch('#pickup',  '#pickup-suggestions');
+    setupLocationSearch('#pickup',  '#pickup-suggestions', window.setPickupPoint);
+    setupLocationSearch('#dropoff_address', '#dropoff-suggestions', window.setDropoffPoint);
 
 });
 </script>

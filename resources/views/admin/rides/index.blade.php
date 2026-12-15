@@ -54,7 +54,8 @@
                                     <select name="service_type" class="form-select form-select-sm">
                                         <option value="">All</option>
                                         <option value="airport" {{ request('service_type')==='airport' ? 'selected' : '' }}>Resort Trip</option>
-                                        <option value="hourly"  {{ request('service_type')==='hourly'  ? 'selected' : '' }}>Aspen Chauffeur</option>
+                                        <option value="transfer" {{ request('service_type')==='transfer' ? 'selected' : '' }}>Point-to-Point Ride</option>
+                                        <option value="hourly"  {{ request('service_type')==='hourly'  ? 'selected' : '' }}>Hourly Chauffeur</option>
                                     </select>
                                 </div>
                                 <div class="col-md-2">
@@ -107,7 +108,7 @@
                                     </div>
                                     <div class="nk-tb-col tb-col-md">
                                         <span class="badge badge-dot badge-{{ $ride->service_type === 'airport' ? 'primary' : 'info' }}">
-                                            {{ $ride->service_type === 'airport' ? 'Resort Trip' . ($ride->isRoundTrip() ? ' · Round Trip' : '') : 'Aspen Chauffeur' }}
+                                            {{ $ride->serviceLabel() }}
                                         </span>
                                     </div>
                                     <div class="nk-tb-col tb-col-lg">

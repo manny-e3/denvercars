@@ -11,8 +11,10 @@
         'pickup'       => $search['pickup'],
         'pickup_lat'   => $search['pickup_lat'] ?? null,
         'pickup_lon'   => $search['pickup_lon'] ?? null,
-        'dropoff'      => $isAspen ? null : $search['dropoff'],
-        'dropoff_resort' => $search['dropoff_resort'] ?? null,
+        'dropoff'      => $search['service_type'] === 'airport' ? $search['dropoff'] : null,
+        'dropoff_address' => $search['dropoff_address'] ?? null,
+        'dropoff_lat'  => $search['dropoff_lat'] ?? null,
+        'dropoff_lon'  => $search['dropoff_lon'] ?? null,
         'trip_type'    => $search['trip_type'] ?? null,
         'return_date'  => $search['return_date'] ?? null,
         'return_time'  => $search['return_time'] ?? null,
@@ -47,10 +49,10 @@
             <div class="flex flex-wrap gap-x-6 gap-y-1 text-on-surface-variant text-body-md font-body-md">
                 <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">my_location</span> <span class="font-medium text-on-surface">Pickup:</span> {{ $search['pickup'] }}</p>
                 @if($isAspen)
-                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">schedule</span> <span class="font-medium text-on-surface">Aspen Chauffeur:</span> {{ $search['quote']['label'] }}</p>
+                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">schedule</span> <span class="font-medium text-on-surface">Chauffeur:</span> {{ $search['quote']['label'] }}</p>
                 @endif
-                @if($search['service_type'] === 'airport')
-                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">location_on</span> <span class="font-medium text-on-surface">Dropoff:</span> {{ $search['dropoff'] }}{{ !empty($search['dropoff_resort']) ? ': ' . $search['dropoff_resort'] : '' }}</p>
+                @if(!$isAspen)
+                    <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">location_on</span> <span class="font-medium text-on-surface">Dropoff:</span> {{ $search['dropoff_label'] }}</p>
                     @if(!empty($search['distance_miles']) && $search['distance_miles'] > 0)
                         <p class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">route</span> <span class="font-medium text-on-surface">Distance:</span> ~{{ number_format($search['distance_miles'], 1) }} miles</p>
                     @endif
@@ -113,7 +115,11 @@
                                 @include('partials.aspen-price-lines', ['quote' => $search['quote']])
                             @else
                                 @php $round = ($search['legs'] ?? 1) === 2; @endphp
-                                <p class="text-primary/90 font-medium">{{ $round ? 'Round trip' : 'One way' }} &middot; ${{ number_format($search['base_fare'], 2) }} flat each way ({{ $search['dropoff_resort'] ?? $search['dropoff'] }})</p>
+                                @if($search['service_type'] === 'transfer')
+                                    <p class="text-primary/90 font-medium">{{ $round ? 'Round trip' : 'One way' }} &middot; ${{ number_format($search['base_fare'], 2) }} each way (~{{ $search['transfer']['road_miles'] }} road miles)</p>
+                                @else
+                                    <p class="text-primary/90 font-medium">{{ $round ? 'Round trip' : 'One way' }} &middot; ${{ number_format($search['base_fare'], 2) }} flat each way ({{ $search['dropoff'] === \App\Models\PricingRate::ANY_RESORT ? 'resort within 120 miles' : $search['dropoff'] }})</p>
+                                @endif
                                 @include('partials.pickup-surcharge-note', ['surcharge' => $search['pickup_surcharge'] ?? null])
                                 <p>{{ $round ? 'Both legs included in the total' : 'Add a return at the same rate' }}</p>
                             @endif

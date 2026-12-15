@@ -3,7 +3,7 @@
     @if($trip['service_type'] === 'hourly' && !empty($trip['quote']))
         @php $q = $trip['quote']; @endphp
         <div class="flex justify-between text-on-surface-variant gap-4">
-            <span>Aspen Chauffeur &mdash; {{ $q['label'] }}</span>
+            <span>{{ ($trip['package'] ?? '') === 'hourly' ? 'Chauffeur' : 'Aspen Chauffeur' }} &mdash; {{ $q['label'] }}</span>
             <span class="text-white">${{ number_format($q['base'], 2) }}</span>
         </div>
         @if($q['late_surcharge'] > 0)
@@ -16,7 +16,11 @@
     @else
         @php $legs = $trip['legs'] ?? 1; $ps = $trip['pickup_surcharge'] ?? null; @endphp
         <div class="flex justify-between text-on-surface-variant gap-4">
-            <span>Flat Resort Rate &mdash; Denver to {{ $trip['dropoff_resort'] ?? $trip['dropoff'] }}{{ !empty($trip['dropoff_resort']) ? ' (within 120 miles)' : '' }} ({{ $legs === 2 ? 'outbound' : 'one way' }})</span>
+            @if($trip['service_type'] === 'transfer')
+                <span>Point-to-point ride &mdash; ~{{ $trip['transfer']['road_miles'] }} road mi{{ $trip['transfer']['fare'] <= $trip['transfer']['minimum'] ? ' (minimum fare)' : '' }} ({{ $legs === 2 ? 'outbound' : 'one way' }})</span>
+            @else
+                <span>Flat Resort Rate &mdash; Denver to {{ $trip['dropoff'] === \App\Models\PricingRate::ANY_RESORT ? 'a resort within 120 miles' : $trip['dropoff'] }} ({{ $legs === 2 ? 'outbound' : 'one way' }})</span>
+            @endif
             <span class="text-white">${{ number_format($trip['base_fare'] ?? $trip['total'], 2) }}</span>
         </div>
         @if($ps && $ps['amount'] > 0)
@@ -27,11 +31,15 @@
         @endif
         @if($legs === 2)
             <div class="flex justify-between text-on-surface-variant gap-4">
-                <span>Return trip &mdash; {{ $trip['dropoff_resort'] ?? $trip['dropoff'] }} back to your pickup{{ $ps && $ps['amount'] > 0 ? ', incl. pickup distance' : '' }}</span>
+                <span>Return trip &mdash; {{ $trip['dropoff_address'] ?? $trip['dropoff'] }} back to your pickup{{ $ps && $ps['amount'] > 0 ? ', incl. pickup distance' : '' }}</span>
                 <span class="text-white">${{ number_format(($trip['base_fare'] ?? 0) + ($ps['amount'] ?? 0), 2) }}</span>
             </div>
         @endif
+        @if($trip['service_type'] === 'transfer')
+        <p class="text-xs text-on-surface-variant">Priced by estimated road miles: ${{ number_format($trip['transfer']['base'], 0) }} base + ${{ number_format($trip['transfer']['per_mile'], 2) }}/mile, ${{ number_format($trip['transfer']['minimum'], 0) }} minimum.{{ $legs === 2 ? ' The return is the same price.' : '' }}</p>
+        @else
         <p class="text-xs text-on-surface-variant">One flat price per trip from the Denver area{{ $ps && $ps['amount'] > 0 ? ', plus the pickup distance charge' : '' }}. {{ $legs === 2 ? 'Round trip: the return is the same price as the outbound.' : 'Return trips are booked at the same price.' }}</p>
+        @endif
     @endif
 
     <div class="flex justify-between border-t border-outline/20 pt-4 font-headline-md text-headline-md">

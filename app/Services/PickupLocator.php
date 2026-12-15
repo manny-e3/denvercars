@@ -22,13 +22,25 @@ class PickupLocator
     /** Server position must be this many miles farther from Denver to override the browser's. */
     private const OVERRIDE_MARGIN_MILES = 10;
 
-    /** @return array{lat: float, lon: float, source: string}|null */
-    public static function locate(string $pickup, $clientLat = null, $clientLon = null): ?array
+    /**
+     * Both positions for an address: what the browser picked (client) and the server's own lookup (server).
+     * @return array{client: ?array, server: ?array}
+     */
+    public static function candidates(string $address, $clientLat = null, $clientLon = null): array
     {
         $lat = is_numeric($clientLat) ? (float) $clientLat : null;
         $lon = is_numeric($clientLon) ? (float) $clientLon : null;
-        $client = PricingRate::inColorado($lat, $lon) ? ['lat' => $lat, 'lon' => $lon] : null;
-        $server = static::geocodeCached(trim($pickup));
+
+        return [
+            'client' => PricingRate::inColorado($lat, $lon) ? ['lat' => $lat, 'lon' => $lon] : null,
+            'server' => static::geocodeCached(trim($address)),
+        ];
+    }
+
+    /** @return array{lat: float, lon: float, source: string}|null */
+    public static function locate(string $pickup, $clientLat = null, $clientLon = null): ?array
+    {
+        ['client' => $client, 'server' => $server] = static::candidates($pickup, $clientLat, $clientLon);
 
         if ($client && $server
             && static::milesFromDenver($server) > static::milesFromDenver($client) + self::OVERRIDE_MARGIN_MILES) {

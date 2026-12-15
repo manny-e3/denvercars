@@ -339,4 +339,58 @@ class PricingRate extends Model
 
         return $result;
     }
+
+    /* ======================================================================
+     |  Point-to-point rides ("Book a Ride"): any pickup to any drop-off address
+     |  in Colorado, priced by estimated road miles. Live values: Admin →
+     |  Settings → Pricing (category "transfer").
+     * ====================================================================== */
+
+    /** Road miles ≈ straight-line miles × this factor (mountain roads wind). */
+    public const ROAD_FACTOR = 1.3;
+
+    public static function transferRateDefaults(): array
+    {
+        return [
+            'transfer_base_fare'    => ['label' => 'Point-to-Point Ride — Base Fare ($)',          'value' => 100],
+            'transfer_per_mile'     => ['label' => 'Point-to-Point Ride — Per Road Mile ($)',      'value' => 4],
+            'transfer_minimum_fare' => ['label' => 'Point-to-Point Ride — Minimum Fare ($)',       'value' => 150],
+        ];
+    }
+
+    public static function transferRates(): array
+    {
+        $rates = array_map(fn ($r) => (float) $r['value'], static::transferRateDefaults());
+        try {
+            $db = static::where('category', 'transfer')->pluck('value', 'key');
+            foreach ($rates as $key => $value) {
+                if (isset($db[$key])) {
+                    $rates[$key] = (float) $db[$key];
+                }
+            }
+        } catch (\Throwable $e) {
+        }
+
+        return $rates;
+    }
+
+    /**
+     * One-way fare for a point-to-point ride, from the straight-line miles between pickup and drop-off.
+     * Returns straight_miles, road_miles, base, per_mile, minimum, fare.
+     */
+    public static function transferQuote(float $straightMiles): array
+    {
+        $r = static::transferRates();
+        $roadMiles = (int) max(1, round($straightMiles * static::ROAD_FACTOR));
+        $fare = max($r['transfer_minimum_fare'], $r['transfer_base_fare'] + $roadMiles * $r['transfer_per_mile']);
+
+        return [
+            'straight_miles' => round($straightMiles, 1),
+            'road_miles'     => $roadMiles,
+            'base'           => $r['transfer_base_fare'],
+            'per_mile'       => $r['transfer_per_mile'],
+            'minimum'        => $r['transfer_minimum_fare'],
+            'fare'           => round($fare),
+        ];
+    }
 }
