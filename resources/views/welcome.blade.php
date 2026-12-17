@@ -87,8 +87,11 @@
             <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Denver &bull; Aspen &bull; Colorado Mountains &bull; Winter 2026-27</p>
             <h1 class="font-serif font-bold leading-tight text-white"
                 style="font-size:clamp(2.2rem,5vw,3.6rem);font-family:'Playfair Display',serif;">
-                Colorado Mountain <span style="color:#c9a86a;">&amp; Resorts Trips</span>
+                DenverLimo <span style="color:#c9a86a;">Car Services LLC</span>
             </h1>
+            <p class="mt-2 font-serif font-semibold" style="color:#f5f0e6;font-size:clamp(1.25rem,2.4vw,1.65rem);font-family:'Playfair Display',serif;">
+                Colorado Mountain &amp; Resorts Trips
+            </p>
             <p class="mt-3 italic" style="color:#f5f0e6;font-size:1.15rem;font-family:'Playfair Display',serif;">
                 &ldquo;Wheels down at Aspen &mdash; fireside in ten minutes. One car, one chauffeur, all day.&rdquo;
             </p>
