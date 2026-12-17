@@ -153,7 +153,7 @@
         .ft-logo { display:inline-flex; flex-direction:column; align-items:center; text-decoration:none; line-height:1; }
         .ft-logo-top { font-family:'Playfair Display',serif; font-weight:700; font-size:1.3rem; color:#c9a86a; letter-spacing:.14em; }
         .ft-logo-line { width:150px; height:1px; background:#c9a86a; margin:4px 0; }
-        .ft-logo-sub { font-size:.6rem; color:#f5f0e6; letter-spacing:.3em; font-weight:600; }
+        .ft-logo-sub { font-size:.6rem; color:#f5f0e6; letter-spacing:.18em; font-weight:600; }
         .ft-about { margin-top:18px; font-size:.86rem; line-height:1.7; color:#a59d90; max-width:340px; }
         .ft-social { display:flex; gap:10px; margin-top:20px; }
         .ft-icon { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(201,168,106,.25); color:#f5f0e6; transition:all .2s; }
@@ -184,11 +184,14 @@
     <nav style="background:rgba(0,0,0,.92);position:fixed;top:0;width:100%;z-index:50;border-bottom:1px solid rgba(197,160,89,.12);">
         <div class="flex justify-between items-center px-6 md:px-16 max-w-6xl mx-auto" style="height:68px;">
             
-            <!-- Brand Logo (DENVER LIMO / CARS) -->
-            <a href="{{ url('/') }}" class="flex flex-col items-center leading-none text-center" style="text-decoration:none;">
-                <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:#c9a86a;letter-spacing:.14em;text-transform:uppercase;">DENVER LIMO</span>
-                <div style="width:130px;height:1px;background:#c9a86a;margin:3px 0;"></div>
-                <span style="font-family:Montserrat,sans-serif;font-size:.55rem;color:#f5f0e6;text-transform:uppercase;letter-spacing:.26em;font-weight:600;">CARS</span>
+            <!-- Brand Logo -->
+            <a href="{{ url('/') }}" class="flex items-center gap-3" style="text-decoration:none;" aria-label="DenverLimo Car Services LLC home">
+                <img src="{{ asset('assets/img/denverlimo-mark.jpg') }}?v=2" alt="DenverLimo Car Services LLC" style="height:48px;width:auto;object-fit:contain;display:block;mix-blend-mode:lighten;">
+                <span class="flex flex-col items-center leading-none text-center">
+                    <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.08rem;color:#c9a86a;letter-spacing:.14em;text-transform:uppercase;">DENVERLIMO</span>
+                    <span style="width:100%;height:1px;background:#c9a86a;margin:3px 0;display:block;"></span>
+                    <span style="font-family:Montserrat,sans-serif;font-size:.5rem;color:#f5f0e6;text-transform:uppercase;letter-spacing:.16em;font-weight:600;">CAR SERVICES LLC</span>
+                </span>
             </a>
 
             <!-- Desktop Nav -->
@@ -252,10 +255,8 @@
         <div class="ft-wrap ft-grid">
             <!-- Brand -->
             <div class="ft-brand">
-                <a href="{{ url('/') }}" class="ft-logo">
-                    <span class="ft-logo-top">DENVER LIMO</span>
-                    <span class="ft-logo-line"></span>
-                    <span class="ft-logo-sub">CARS</span>
+                <a href="{{ url('/') }}" class="ft-logo" aria-label="DenverLimo Car Services LLC home">
+                    <img src="{{ asset('assets/img/denverlimo-logo.jpg') }}?v=2" alt="DenverLimo Car Services LLC" style="height:110px;width:auto;object-fit:contain;display:block;mix-blend-mode:lighten;">
                 </a>
                 <p class="ft-about">Private luxury SUVs and professional chauffeurs for Colorado's mountain resorts. Flight-tracked pickups, ski racks and flat prices &mdash; gratuity included.</p>
                 <div class="ft-social">

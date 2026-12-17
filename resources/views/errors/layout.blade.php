@@ -9,7 +9,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>@yield('code') · @yield('title') | Denver Limo Cars</title>
+    <title>@yield('code') · @yield('title') | DenverLimo Car Services LLC</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
         .logo { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; line-height: 1; }
         .logo-main { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--gold); letter-spacing: .14em; text-transform: uppercase; }
         .logo-rule { width: 130px; height: 1px; background: var(--gold); margin: 4px 0; }
-        .logo-sub { font-size: .55rem; color: #f5f0e6; letter-spacing: .26em; font-weight: 600; text-transform: uppercase; }
+        .logo-sub { font-size: .55rem; color: #f5f0e6; letter-spacing: .18em; font-weight: 600; text-transform: uppercase; }
 
         main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
         .card { max-width: 560px; width: 100%; text-align: center; }
@@ -56,10 +56,8 @@
 </head>
 <body>
     <header>
-        <a href="{{ url('/') }}" class="logo" aria-label="Denver Limo Cars home">
-            <span class="logo-main">Denver Limo</span>
-            <span class="logo-rule"></span>
-            <span class="logo-sub">Cars</span>
+        <a href="{{ url('/') }}" class="logo" aria-label="DenverLimo Car Services LLC home">
+            <img src="{{ asset('assets/img/denverlimo-logo.jpg') }}?v=2" alt="DenverLimo Car Services LLC" style="height:88px;width:auto;object-fit:contain;display:block;mix-blend-mode:lighten;">
         </a>
     </header>
 
@@ -83,6 +81,6 @@
         </div>
     </main>
 
-    <footer>&copy; {{ date('Y') }} Denver Limo Cars</footer>
+    <footer>&copy; {{ date('Y') }} DenverLimo Car Services LLC</footer>
 </body>
 </html>

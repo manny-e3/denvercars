@@ -8,7 +8,7 @@
                 <!-- Header -->
                 <div class="bg-dark p-4 text-center">
                     <div class="mb-2">
-                        <img src="{{ asset('assets/landing/logo-white.svg') }}" alt="Logo" style="height: 40px;">
+                        <img src="{{ asset('assets/img/denverlimo-logo.jpg') }}?v=2" alt="DenverLimo Car Services LLC" style="height: 72px; width: auto; object-fit: contain; mix-blend-mode: lighten;">
                     </div>
                     <h4 class="text-white mb-0">Invoice #{{ $invoice->invoice_number }}</h4>
                     <p class="text-secondary small mb-0">{{ $invoice->prospect->name }}</p>

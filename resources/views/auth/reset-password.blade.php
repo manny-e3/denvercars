@@ -7,7 +7,7 @@
     <!-- Visual Side -->
     <div class="auth-split-visual">
         <div class="auth-split-content">
-            <h1 class="brand-logo-text font-serif">Denver Limo Cars</h1>
+            <h1 class="brand-logo-text font-serif">DenverLimo Car Services LLC</h1>
             <p class="fs-18px italic font-serif mb-4">"Your journey, elevated."</p>
             <div style="width: 40px; height: 4px; background: #eab308;"></div>
         </div>

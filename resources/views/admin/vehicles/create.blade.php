@@ -10,7 +10,7 @@
                         <div class="nk-block-head-content">
                             <h3 class="nk-block-title page-title">Add Vehicle</h3>
                             <div class="nk-block-des text-soft">
-                                <p>Add a new vehicle to the Denver Limo Cars fleet.</p>
+                                <p>Add a new vehicle to the DenverLimo Car Services LLC fleet.</p>
                             </div>
                         </div>
                         <div class="nk-block-head-content">
