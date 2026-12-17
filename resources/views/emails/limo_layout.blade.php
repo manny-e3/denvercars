@@ -48,7 +48,7 @@
                 <p>
                     &copy; {{ date('Y') }} DenverLimo Car Services LLC. All rights reserved.<br>
                     Vail · Aspen · Winter Park · Breckenridge · Beaver Creek · Avon<br>
-                    <a href="mailto:info@coloradomountainresorts.com">info@coloradomountainresorts.com</a>
+                    <a href="mailto:booking@denverlimocars.com">booking@denverlimocars.com</a>
                 </p>
             </div>
         </div>

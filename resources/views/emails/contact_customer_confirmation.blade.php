@@ -24,6 +24,6 @@
 <hr style="border:none; border-top:1px solid #1e1e1e; margin:28px 0;">
 <p style="font-size:13px; color:#888; text-align:center; line-height:1.8;">
     Questions or updates?<br>
-    Reply to this email or contact us at <a href="mailto:info@coloradomountainresorts.com" style="color:#c9a84c; text-decoration:none;">info@coloradomountainresorts.com</a>.
+    Reply to this email or contact us at <a href="mailto:booking@denverlimocars.com" style="color:#c9a84c; text-decoration:none;">booking@denverlimocars.com</a>.
 </p>
 @endsection

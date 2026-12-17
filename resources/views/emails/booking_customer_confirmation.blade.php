@@ -144,7 +144,7 @@
 <hr style="border:none; border-top:1px solid #1e1e1e; margin:28px 0;">
 <p style="font-size:13px; color:#888; text-align:center; line-height:1.8;">
     Questions about your reservation?<br>
-    Contact us at <a href="mailto:info@coloradomountainresorts.com" style="color:#c9a84c; text-decoration:none;">info@coloradomountainresorts.com</a><br>
+    Contact us at <a href="mailto:booking@denverlimocars.com" style="color:#c9a84c; text-decoration:none;">booking@denverlimocars.com</a><br>
     or call us anytime — we're available 24/7.
 </p>
 
