@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Luxury Mountain Fleet | Colorado Mountain & Resorts Trips')
+@section('title', 'Luxury Mountain Fleet | DenverLimo Car Services LLC')
 
 @section('content')
 <!-- Hero Section -->

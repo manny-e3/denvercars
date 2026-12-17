@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Secure Checkout | Colorado Mountain & Resorts Trips')
+@section('title', 'Secure Checkout | DenverLimo Car Services LLC')
 
 @section('content')
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">

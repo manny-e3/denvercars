@@ -166,7 +166,7 @@
                 <div class="nk-footer">
                     <div class="container-fluid">
                         <div class="nk-footer-wrap">
-                            <div class="nk-footer-copyright"> &copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips.</div>
+                            <div class="nk-footer-copyright"> &copy; {{ date('Y') }} DenverLimo Car Services LLC.</div>
                         </div>
                     </div>
                 </div>

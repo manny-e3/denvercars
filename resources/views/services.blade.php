@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Services & Fleet — Aspen Chauffeur & Mountain Transfers | Colorado Mountain & Resorts Trips')
+@section('title', 'Services & Fleet — Aspen Chauffeur & Mountain Transfers | DenverLimo Car Services LLC')
 
 @section('content')
 @php

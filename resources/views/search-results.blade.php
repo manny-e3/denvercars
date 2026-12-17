@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Available Vehicles | Colorado Mountain & Resorts Trips')
+@section('title', 'Available Vehicles | DenverLimo Car Services LLC')
 
 @section('content')
 @php

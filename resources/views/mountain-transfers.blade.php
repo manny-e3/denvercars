@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Denver to Aspen, Vail & Breckenridge Transfers — Flat Rates | Colorado Mountain & Resorts Trips')
+@section('title', 'Denver to Aspen, Vail & Breckenridge Transfers — Flat Rates | DenverLimo Car Services LLC')
 
 @section('content')
 <section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">

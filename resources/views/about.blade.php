@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About — Private Chauffeur for Denver, Aspen & the Colorado Mountains | Colorado Mountain & Resorts Trips')
+@section('title', 'About — Private Chauffeur for Denver, Aspen & the Colorado Mountains | DenverLimo Car Services LLC')
 
 @section('content')
 <!-- Hero Section -->

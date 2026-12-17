@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>@yield('title', 'Colorado Mountain & Resorts Trips | Denver to Colorado Resort Trips')</title>
+    <title>@yield('title', 'DenverLimo Car Services LLC | Denver to Colorado Resort Trips')</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -311,7 +311,7 @@
         <!-- Bottom bar -->
         <div class="ft-bottom">
             <div class="ft-wrap ft-bottom-inner">
-                <p>&copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips. Rates effective Winter 2026-27, subject to availability.</p>
+                <p>&copy; {{ date('Y') }} DenverLimo Car Services LLC. Rates effective Winter 2026-27, subject to availability.</p>
                 <div class="ft-bottom-right">
                     <a href="{{ url('/privacy') }}">Privacy Policy</a>
                     <a href="{{ url('/terms') }}">Terms</a>
@@ -329,7 +329,7 @@
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
             </span>
             <div class="flex flex-col">
-                <span class="font-bold text-[#c5a059] uppercase tracking-wider text-[9px] mb-0.5">Colorado Mountain &amp; Resorts Trips</span>
+                <span class="font-bold text-[#c5a059] uppercase tracking-wider text-[9px] mb-0.5">DenverLimo Car Services LLC</span>
                 <span class="font-body-md text-gray-200">Resort trips from Denver — How can we help?</span>
             </div>
             <!-- Close Button for Bubble -->

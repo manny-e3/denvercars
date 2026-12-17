@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title')
-Aspen Private Chauffeur Rates | SUV ${{ number_format(\App\Models\PricingRate::aspenRates()['aspen_suv_hourly']) }}/hr — Colorado Mountain &amp; Resorts Trips
+Aspen Private Chauffeur Rates | SUV ${{ number_format(\App\Models\PricingRate::aspenRates()['aspen_suv_hourly']) }}/hr | DenverLimo Car Services LLC
 @endsection
 
 @section('content')

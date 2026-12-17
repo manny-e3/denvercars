@@ -46,7 +46,7 @@
             </div>
             <div class="footer">
                 <p>
-                    &copy; {{ date('Y') }} Colorado Mountain &amp; Resorts Trips. All rights reserved.<br>
+                    &copy; {{ date('Y') }} DenverLimo Car Services LLC. All rights reserved.<br>
                     Vail · Aspen · Winter Park · Breckenridge · Beaver Creek · Avon<br>
                     <a href="mailto:info@coloradomountainresorts.com">info@coloradomountainresorts.com</a>
                 </p>

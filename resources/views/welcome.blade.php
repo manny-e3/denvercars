@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Private Chauffeur in Aspen & Denver Mountain Transfers | Colorado Mountain & Resorts Trips')
+@section('title', 'Private Chauffeur in Aspen & Denver Mountain Transfers | DenverLimo Car Services LLC')
 
 @section('content')
 
@@ -369,7 +369,7 @@
 <section class="bg-[#0d0d0f] py-20 border-b border-outline/10">
     <div class="max-w-6xl mx-auto px-6 md:px-16">
         <div class="text-center mb-12">
-            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Why Colorado Mountain &amp; Resorts Trips</p>
+            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#c9a86a;font-family:Montserrat,sans-serif;">Why DenverLimo Car Services LLC</p>
             <h2 class="font-bold text-white" style="font-size:2rem;font-family:'Playfair Display',serif;">Aspen Chauffeurs &amp; Flat-Rate Mountain Transfers</h2>
         </div>
 
