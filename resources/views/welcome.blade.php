@@ -95,6 +95,9 @@
             <p class="mt-4 text-gray-300" style="font-size:.98rem;max-width:520px;font-family:Montserrat,sans-serif;line-height:1.6;">
                 Private chauffeur service in Aspen and Snowmass, and flat-rate mountain transfers from Denver to Colorado&rsquo;s ski resorts. Flight-tracked airport pickups, ski-day chauffeurs, ski-week packages, weddings and events.
             </p>
+            <p class="mt-2" style="font-size:.88rem;max-width:520px;color:#c9a86a;font-family:Montserrat,sans-serif;font-weight:600;line-height:1.5;">
+                Licensed and commercially insured Colorado chauffeur service.
+            </p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="{{ url('/book') }}" style="padding:12px 26px;background:#c9a86a;color:#0d0d0f;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;text-decoration:none;">Book Now</a>
                 <a href="tel:+17206714118" style="padding:12px 26px;background:#0d0d0f;color:#f5f0e6;border:1px solid rgba(201,168,106,.5);font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;text-decoration:none;">Call +1-720-671-4118</a>
