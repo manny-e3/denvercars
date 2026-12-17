@@ -5,10 +5,10 @@
 @section('content')
 <!-- Hero Section -->
 <header class="relative w-full h-[500px] flex items-center justify-center overflow-hidden border-b border-outline/10">
-    <img alt="Colorado Mountain & Resorts Trips Hero" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC"/>
+    <img alt="DenverLimo Car Services LLC Hero" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsyejjO2p3XWJPueL65eaD1Dz8MPeDiPZFAxinPzwoXjq-34JFjXV7nI8gSZUvH-4H-_3MuTqr7-y6asXq76Mvy1FOa0ytqnVIEIocux9BP9jzRpsLcOPzC0CPsGRnXjIOAY6okz1GW8sz_pZKdQLxSHscgkssInfC7gqEuj_fP8P29qZCIbVmv5p1pF7JuuCTwNQAtblBzHTdTyeBtvrhNzucbDu9L-b2aJPI9T6rkM8-4e_7bhs3IOnbYqMsg2xqWsmVh5NdlJPC"/>
     <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
     <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto translate-y-4">
-        <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">Colorado Mountain &amp; Resorts Trips</p>
+        <p class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-unit-md opacity-80">DenverLimo Car Services LLC</p>
         <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background max-w-4xl mx-auto leading-tight">
             Private Chauffeur Service for Denver, Aspen and the Colorado Mountains.
         </h1>
@@ -30,7 +30,7 @@
                 <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Est. 2014</span>
             </div>
             <h2 class="font-headline-lg text-headline-lg text-on-background">Our Story</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">Colorado Mountain &amp; Resorts Trips is a Colorado luxury transportation company serving Denver, Aspen, Snowmass and the mountain resorts. We provide private chauffeurs by the hour, by the day and by the ski week, and flat-rate transfers from Denver to the resorts.</p>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">DenverLimo Car Services LLC is a Colorado luxury transportation company serving Denver, Aspen, Snowmass and the mountain resorts. We provide private chauffeurs by the hour, by the day and by the ski week, and flat-rate transfers from Denver to the resorts.</p>
             <p class="font-body-md text-body-md text-on-surface-variant">Our standard vehicle is the luxury SUV &mdash; room for skis, boots and luggage in all winter conditions &mdash; from a fleet of GMC Yukon, Cadillac Escalade, Chevrolet Suburban and Jeep Wagoneer, with executive sedan, Mercedes S-Class and Sprinter van options for couples, VIP arrivals and groups.</p>
             <div class="p-4 rounded border border-primary/30 bg-surface-container">
                 <p class="font-label-sm text-xs text-primary uppercase tracking-widest mb-1">Service Area</p>
@@ -45,7 +45,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
         <!-- Fleet Card -->
         <div class="bg-surface border border-outline/20 p-unit-xl flex flex-col justify-end min-h-[500px] relative overflow-hidden group">
-            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="{{ asset('images/fleet/gmc-yukon.jpg') }}" alt="Colorado Mountain & Resorts Trips luxury SUV"/>
+            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="{{ asset('images/fleet/gmc-yukon.jpg') }}" alt="DenverLimo Car Services LLC luxury SUV"/>
             <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
             <div class="relative z-10 transform transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
                 <h3 class="font-headline-md text-headline-md text-primary mb-unit-sm flex items-center gap-2">
@@ -58,7 +58,7 @@
         </div>
         <!-- Chauffeurs Card -->
         <div class="bg-surface border border-outline/20 p-unit-xl flex flex-col justify-end min-h-[500px] relative overflow-hidden group">
-            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAogFEebYJY9v29FtddMqli3oerqS_vRnj0lSRITgCbtUzht6g-jXGvoTdQ0X3W2xd6hiM1kvC7Xl7Hh9efhcg43NO_cGvlPLU8v9wZTs4XiWb9WKY3LPEuK-Op5QEQAA_V8YT_9-1MfkFIE8PEtsmszbBjrAU2lT1xw2AXgwxdPuQMaZCl0-4VmzkoEnofH8SXb66JSjLza5TLYvYsosAyWIFN03llBo6TZXUI1-ESBYg_lunZVa0nrAvL_iQstGfqxsTJfM_XjKUK" alt="Colorado Mountain & Resorts Trips chauffeur"/>
+            <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-700 mix-blend-luminosity scale-100 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAogFEebYJY9v29FtddMqli3oerqS_vRnj0lSRITgCbtUzht6g-jXGvoTdQ0X3W2xd6hiM1kvC7Xl7Hh9efhcg43NO_cGvlPLU8v9wZTs4XiWb9WKY3LPEuK-Op5QEQAA_V8YT_9-1MfkFIE8PEtsmszbBjrAU2lT1xw2AXgwxdPuQMaZCl0-4VmzkoEnofH8SXb66JSjLza5TLYvYsosAyWIFN03llBo6TZXUI1-ESBYg_lunZVa0nrAvL_iQstGfqxsTJfM_XjKUK" alt="DenverLimo Car Services LLC chauffeur"/>
             <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
             <div class="relative z-10 transform transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
                 <h3 class="font-headline-md text-headline-md text-primary mb-unit-sm flex items-center gap-2">
@@ -79,7 +79,7 @@
     <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center max-w-4xl relative z-10 font-body-md">
         <span class="material-symbols-outlined text-primary mb-unit-lg text-[48px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
         <h2 class="font-headline-lg text-headline-lg text-on-background mb-unit-lg">Commitment to Mountain Excellence</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-xl max-w-3xl mx-auto">At Colorado Mountain &amp; Resorts Trips, every alpine transfer is held to the highest safety and hospitality standards. From a ski day in Aspen to a transfer from Denver to Vail, Breckenridge, Winter Park, Beaver Creek or Avon, we turn every mountain drive into part of your vacation.</p>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-xl max-w-3xl mx-auto">At DenverLimo Car Services LLC, every alpine transfer is held to the highest safety and hospitality standards. From a ski day in Aspen to a transfer from Denver to Vail, Breckenridge, Winter Park, Beaver Creek or Avon, we turn every mountain drive into part of your vacation.</p>
         <a href="{{ url('/contact') }}" class="inline-block bg-primary text-on-primary px-10 py-4 font-label-lg text-label-lg hover:bg-primary-fixed transition-colors duration-300">
             Experience the Difference
         </a>
